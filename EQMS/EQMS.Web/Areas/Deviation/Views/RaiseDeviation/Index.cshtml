@@ -1,0 +1,368 @@
+﻿@using System.Reflection
+@{
+    var buildNumber = Assembly.GetEntryAssembly().GetName().Version.ToString();
+    ViewData["Title"] = "Raise Deviation";
+    Layout = "_Layout";
+}
+<link href="/Design/vendor/select2/dist/css/select2.min.css" rel="stylesheet" type="text/css">
+
+<div class="container-fluid" id="container-wrapper" ng-app="ngApp" ng-controller="ngGridCtrl">
+    <div ng-show="!listBlockShow">
+        <div class="d-sm-flex align-items-center justify-content-between mb-4 sm-breadcrumb">
+            <h4 class="h3 mb-0 text-gray-600">
+                @ViewData["Title"]?.ToString()
+                <span ng-show="model.IS_SUBMIT != undefined">
+                    <strong>({{model.IS_SUBMIT == 'Y'? 'Submitted': 'Draft'}})</strong>
+                </span>
+            </h4>
+            <ol class="breadcrumb">
+                <li><button class="breadcrumb-button btn btn-danger mb-1" ng-click="ResetForm()">Reset</button></li>
+                <li ng-show="!(model.IS_SUBMIT =='Y')">
+                    <button class="breadcrumb-button btn btn-success mb-1" type="button" ng-click="SaveData()">{{SaveBtnText}}</button>
+                </li>
+                <li ng-hide="model.ID == 0 || model.IS_SUBMIT == 'Y'">
+                    <button class="breadcrumb-button btn btn-warning mb-1" type="button" ng-click="Submit()">Submit</button>
+                </li>
+                <li ng-show="model.ID !== 0">
+                    <button class="breadcrumb-button btn btn-info mb-1" ng-click="Print()">Print</button>
+                </li>
+                <li><button class="breadcrumb-button btn btn-primary mb-1" ng-click="Search()">Search</button></li>
+            </ol>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                <form>
+                    <div class="row">
+                        <!-- First Row -->
+                        <div class="col-md-6">
+                            <div class="form-group row">
+                                <label class="col-sm-4 col-form-label">Deviation No.:</label>
+                                <div class="col-sm-8">
+                                    <input type="text" class="form-control" ng-model="model.DEVIATION_NO" disabled>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group row">
+                                <label class="col-sm-4 col-form-label">Date Raised:</label>
+                                <div class="col-sm-8">
+                                    <input type="text" class="form-control" ng-model="model.ENTRY_DATE_VW" disabled>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Second Row -->
+                        <div class="col-md-6">
+                            <div class="form-group row">
+                                <label class="col-sm-4 col-form-label">Raised by:</label>
+                                <div class="col-sm-8">
+                                    <input type="text" class="form-control" ng-model="model.RAISE_BY_NAME" disabled>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group row">
+                                <label class="col-sm-4 col-form-label">Department:</label>
+                                <div class="col-sm-8">
+                                    <input type="text" class="form-control" ng-model="model.DEPARTMENT" disabled>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Title Row -->
+                        <div class="col-md-12">
+                            <div class="form-group row">
+                                <label class="col-sm-2 col-form-label">Title of Deviation:<sup class="text-danger">*</sup></label>
+                                <div class="col-sm-10">
+                                    <input type="text" class="form-control" ng-model="model.TITLE_OF_DEVIATION" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Fourth Row -->
+                        <div class="col-md-12">
+                            <div class="form-group row">
+                                @* <div class="col-md-8"> *@
+                                <label for="OCCURRENCE_DATE_VW" class="col-sm-2 col-form-label">Date of Occurrence:<sup class="text-danger">*</sup></label>
+                                @*  </div> *@
+                                <div class="col-sm-4 simple-date2">
+                                    <div class="input-group date">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text"><i class="fas fa-calendar"></i></span>
+                                        </div>
+                                        <input type="text" class="form-control" ng-model="model.OCCURRENCE_DATE_VW">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Fifth Row -->
+                        <div class="col-md-6">
+                            <div class="form-group row">
+                                <label class="col-sm-4 col-form-label">Classification:</label>
+                                <div class="col-sm-8">
+                                    <select class="form-control select2-single" ng-model="model.CLASSIFICATION">
+                                        <option value="Planned">Planned</option>
+                                        <option value="Unplanned">Unplanned</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group row">
+                                <label class="col-sm-4 col-form-label">Nature of the Deviation:</label>
+                                <div class="col-sm-8">
+                                    <select class="form-control select2-single" ng-model="model.DEVIATION_TYPE">
+                                        <option ng-repeat="item in Deviations" value="{{item.NAME}}">{{item.NAME}}</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sixth Row -->
+                        <div class="col-md-6">
+                            <div class="form-group row">
+                                <label class="col-sm-4 col-form-label">Department (where occured):<sup class="text-danger">*</sup></label>
+                                <div class="col-sm-8">
+                                    <select class="form-control select2-single" ng-model="model.DEPARTMENT">
+                                        <option ng-repeat="item in Factories" value="{{item.NAME}}">{{item.NAME}}</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        @* <div class="col-md-6">
+                            <div class="form-group row">
+                                <label class="col-sm-4 col-form-label">Department (where occured):</label>
+                                <div class="col-sm-8">
+                                    <select class="form-control select2-single" ng-model="model.DEPARTMENT">
+                                        <option ng-repeat="item in Departments" value="{{item.NAME}}">{{item.NAME}}</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>  *@
+
+                        <div class="col-md-6">
+                            <div class="form-group row">
+                                <label class="col-sm-4 col-form-label">Location/Area:</label>
+                                <div class="col-sm-8">
+                                    <input type="text" class="form-control" ng-model="model.FACTORY">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="col-md-12">
+                            <div class="form-group row">
+                                <label class="col-sm-2 col-form-label">Description of the Deviation:<sup class="text-danger">*</sup></label>
+                                <div class="col-sm-10">
+                                    <textarea class="form-control" rows="5" ng-model="model.DESCRIPTION" required></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product Information Section -->
+                        <div class="col-md-12">
+                            <h5 class="mt-4 mb-3">Affected Product/ Material Information (If Applicable):</h5>
+                        </div>
+
+                        <div class="col-md-12">
+                            <div class="form-group row">
+                                <label class="col-sm-2 col-form-label">Affected Product/ Material Name:</label>
+                                <div class="col-sm-10">
+                                    <select class="form-control select2-single" ng-model="model.PRODUCT_CODE">
+                                        <option ng-repeat="item in Products" value="{{item.PRODUCT_NAME}}">{{item.PRODUCT_NAME}}</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+                        <div class="col-md-6">
+                            <div class="form-group row">
+                                <label class="col-sm-4 col-form-label">Batch/ Lot Number:</label>
+                                <div class="col-sm-8">
+                                    <input type="text" class="form-control" ng-model="model.BATCH_NO">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group row">
+                                <label class="col-sm-4 col-form-label">Affected Quantity:</label>
+                                <div class="col-sm-8">
+                                    <div class="row">
+                                        <div class="col-md-8 pr-0">
+                                            <input type="number" class="form-control" ng-model="model.QUANTITY">
+                                        </div>
+                                        <div class="col-md-4 pl-0">
+                                            <select class="form-control" ng-model="model.UNIT" placeholder="unit">
+                                                <option ng-repeat="unit in Units" value="{{unit.NAME}}">{{unit.NAME}}</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group row">
+                                @* <div class="col-md-8"> *@
+                                <label for="MFG_DATE_VW" class="col-sm-4 col-form-label">Mfg Date:</label>
+                                @*  </div> *@
+                                <div class="col-sm-8 simple-date2">
+                                    <div class="input-group date">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text"><i class="fas fa-calendar"></i></span>
+                                        </div>
+                                        <input type="text" class="form-control" ng-model="model.MFG_DATE_VW">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group row">
+                                @* <div class="col-md-8"> *@
+                                <label for="EXP_DATE_VW" class="col-sm-4 col-form-label">Exp. Date:</label>
+                                @*  </div> *@
+                                <div class="col-sm-8 simple-date2">
+                                    <div class="input-group date">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text"><i class="fas fa-calendar"></i></span>
+                                        </div>
+                                        <input type="text" class="form-control" ng-model="model.EXP_DATE_VW">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group row">
+                                <label class="col-sm-4 col-form-label">Site:</label>
+                                <div class="col-sm-8">
+                                    <select class="form-control select2-single" ng-model="model.MANUFACTURED_BY">
+                                        <option ng-repeat="item in Manufacturers" value="{{item.MANUFACTURING_SITE_CODE}}">{{item.MANUFACTURING_SITE_NAME}}</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group row">
+                                <label class="col-sm-4 col-form-label">Supplier:</label>
+                                <div class="col-sm-8">
+                                    <input type="text" class="form-control" ng-model="model.SUPPLIER">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group row">
+                                <label class="col-sm-4 col-form-label">Contract Manufacturer:</label>
+                                <div class="col-sm-8">
+                                    <input type="text" class="form-control" ng-model="model.CONTRACT_MANUFACTURER">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Section -->
+                        <div class="col-md-12">
+                            <div class="form-group row">
+                                <label class="col-sm-2 col-form-label">Immediate Action Taken (If Any):</label>
+                                <div class="col-sm-10">
+                                    <textarea class="form-control" rows="3" ng-model="model.IMMEDIATE_ACTION"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Attachment Section -->
+                        <div class="col-md-12">
+                            <div class="form-group row">
+                                <label class="col-sm-2 col-form-label">Attachment (if any):</label>
+                                <div class="col-sm-10">
+                                    <input type="file" class="form-control" id="FILES" multiple ng-model="model.FILES">
+                                    <div id="attachments" class="attachment-links mt-3">
+                                        <div class="row attachment-container">
+                                            <div class="d-flex">
+                                                <div class="attachment" ng-repeat="e in Attachments | filter:ATTACHMENT_FROM='DVRAISE'">
+                                                    <a href={{e.ATTACHMENT_LINK}} target="_blank">{{e.ATTACHMENT_NAME}}</a>
+                                                    <i ng-show="!disableSubmitBtn" class="fa fa-trash float-right" ng-click="DeleteAttachment(e.ATTACHMENT_ID)"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Assigned To Section -->
+                        <div class="col-md-12">
+                            <div class="form-group row">
+                                <label class="col-sm-2 col-form-label">Deviation Assigned To:<sup class="text-danger">*</sup></label>
+                                <div class="col-sm-10">
+                                    <select class="form-control select2-single" id="ASSIGNED_TO" required
+                                            name="ASSIGNED_TO" ng-model="model.ASSIGNED_TO" style="width:100%">
+                                        <option ng-repeat="item in AssignedEmployees" value="{{item.USER_ID}}">
+                                            {{item.EMPLOYEE_NAME}} ({{item.DESIGNATION}})
+                                        </option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- List View -->
+    <div ng-show="listBlockShow">
+        <div class="d-sm-flex align-items-center justify-content-between mb-4 sm-breadcrumb">
+            <h4 class="h3 mb-0 text-gray-600">
+                Raise Deviation
+            </h4>
+            <ol class="breadcrumb">
+                <li><button class="breadcrumb-button btn  btn-danger mb-1" ng-click="BackToForm()">Back</button></li>
+            </ol>
+        </div>
+        <div style="margin-top:15px;">
+            <div class="container">
+                @await Html.PartialAsync("../_FilterPanel.cshtml")
+            </div>
+            <div class="row" style="height: 72vh;">
+                <div class="col-lg-12 mb-4">
+                    <div class="card" style="margin:20px">
+                        <div ui-grid="gridOptionsList" ui-grid-exporter ui-grid-auto-fit-columns ui-grid-resize-columns ui-grid-auto-resize
+                             style="font-family: 'Open Sans', Arial, sans-serif; color: #252222 !important; height: 67vh;" class="grid">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loader -->
+    <div ng-show="showLoader" class="loader-overlay">
+        <img src="~/img/loading.gif" alt="loading" />
+    </div>
+</div>
+
+<!-- Scripts -->
+<script src="~/scriptsng/deviation/raisedeviation/raisedeviationctrl.js?v=@buildNumber"></script>
+<script src="~/scriptsng/deviation/raisedeviation/raisedeviationservice.js?v=@buildNumber"></script>
+<script src="~/scriptsng/qms/filterservice.js?v=@buildNumber"></script>
+<script src="~/ScriptsNg/Services/permissionProvider.js"></script>
+<script src="~/ScriptsNg/Services/gridRegistrationService.js"></script>
+<script src="~/Design/vendor/select2/dist/js/select2.min.js"></script>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $(".select2-single").select2({
+            placeholder: "Select...."
+        });
+    });
+</script>

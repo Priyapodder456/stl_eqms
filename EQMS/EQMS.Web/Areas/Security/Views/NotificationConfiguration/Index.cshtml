@@ -1,0 +1,73 @@
+﻿@{
+    ViewData["Title"] = "Notification configuration";
+}
+
+<link href="/css/site.css" rel="stylesheet">
+<link href="/Design/vendor/select2/dist/css/select2.min.css" rel="stylesheet" type="text/css">
+
+<style>
+    .ui-grid-viewport .ui-grid-cell-contents {
+        word-wrap: break-word;
+        white-space: normal !important;
+    }
+
+    .ui-grid-row, .ui-grid-cell {
+        height: auto !important;
+    }
+
+        .ui-grid-row div[role=row] {
+            display: flex;
+            align-content: stretch;
+        }
+</style>
+
+<div class="container-fluid" id="container-wrapper" ng-app="ngApp" ng-controller="ngNotificationCtrl">
+    <div class="d-sm-flex align-items-center justify-content-between mb-4 sm-breadcrumb">
+        <h4 class="h3 mb-0 text-gray-600">
+            @ViewData["Title"].ToString()
+        </h4>
+        <ol class="breadcrumb">
+            <li class="pr-2">
+                <button class="breadcrumb-button btn btn-success mb-1" type="button" ng-click="SaveData()">Update   </button>
+            </li>
+            <li class="breadcrumb-item"><button class="btn  btn-danger mb-1" ng-click="ClearForm()">Refresh</button></li>
+        </ol>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <fieldset>
+                @*<legend style="width:200px">Notification List</legend>*@
+                <div class="row" style="height: 80vh;">
+                    <div class="col-lg-12 mb-4">
+                        <div class="card" style="margin: 10px">
+                            <div ui-grid="gridOptionsList" ui-grid-exporter ui-grid-auto-fit-columns ui-grid-resize-columns ui-grid-auto-resize
+                                 style="font-family: 'Open Sans', Arial, sans-serif; color: #252222 !important; height: 75vh;" class="grid">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+
+        </div>
+    </div>
+
+
+    <partial name="~/Views/Shared/_Loader.cshtml" ng-show="showloader" />
+
+    <script src="~/ScriptsNg/Security/NotificationConfig/NotificationConfigCtrl.js"></script>
+    <script src="~/ScriptsNg/Security/NotificationConfig/NotificationConfigService.js"></script>
+    <script src="~/ScriptsNg/Services/permissionProvider.js"></script>
+
+    <script src="~/ScriptsNg/Services/gridRegistrationService.js"></script>
+    <script src="~/Design/vendor/select2/dist/js/select2.min.js"></script>
+    <script src="~/scriptsng/directives/select2.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $(".select2-single").select2({
+                placeholder: "Select"
+            });
+        });
+    </script>
+</div>
+

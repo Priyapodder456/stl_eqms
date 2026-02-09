@@ -1,0 +1,29 @@
+﻿<div class="row" ng-repeat="FunctionalApproval in FunctionalApprovals">
+    <div class="col-md-12 space-bottom">
+        <label>
+            Functional Approval Comment
+        </label>
+        <textarea class="form-control" ng-model="FunctionalApproval.FUNCTIONAL_APPROVAL_COMMENT" rows="8" disabled></textarea>
+    </div>
+    <div class="col-md-12 space-bottom">
+        <label>
+            Functional Approval Status
+        </label>
+        <input class="form-control" ng-model="FunctionalApproval.FUNCTIONAL_APPROVAL_STATUS" disabled />
+    </div>
+    <div class="col-md-12">
+        <div class="row space-bottom">
+            <!-- First set of label and input field -->
+            <div class="col-md-6">
+                <label for="REVIEW_STATUS">Comment By</label>
+                <input type="text" class="form-control" ng-model="FunctionalApproval.USER_NAME" disabled />
+            </div>
+
+            <!-- Second set of label and input field -->
+            <div class="col-md-6">
+                <label for="CHANGE_PLAN_FUC_APPROVAL_DATE">Comment Date</label>
+                <input type="text" class="form-control" ng-model="FunctionalApproval.CHANGE_PLAN_FUC_APPROVAL_DATE" disabled />
+            </div>
+        </div>
+    </div>
+</div>

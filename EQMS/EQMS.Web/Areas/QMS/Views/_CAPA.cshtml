@@ -1,0 +1,50 @@
+﻿<div>
+    <div class="col-12 mt2">
+        <label>Corrective Action</label>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped" style="border: 1px solid #367288 !important;">
+                <thead>
+                    <tr>
+                        <th>Sl</th>
+                        <th>Action</th>
+                        <th>Responsibility</th>
+                        <th>Target Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="item in investigation.correctiveActions">
+                        <td>{{item.sl}}</td>
+                        <td>{{item.ACTION}}</td>
+                        <td>{{item.RESPONSIBILITY_NAME}}</td>
+                        <td>{{item.TARGET_DATE}}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+
+    <div class="col-12 mt-2">
+        <label class="float-left">Preventive Action</label>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped" style="border: 1px solid #367288 !important;">
+                <thead>
+                    <tr>
+                        <th>Sl</th>
+                        <th>Action</th>
+                        <th>Responsibility</th>
+                        <th>Target Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="item in investigation.preventiveActions">
+                        <td>{{item.sl}}</td>
+                        <td>{{item.ACTION}}</td>
+                        <td>{{item.RESPONSIBILITY_NAME}}</td>
+                        <td>{{item.TARGET_DATE}}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

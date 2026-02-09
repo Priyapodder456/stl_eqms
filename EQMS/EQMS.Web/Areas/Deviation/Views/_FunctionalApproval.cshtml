@@ -1,0 +1,82 @@
+﻿
+<div ng-repeat="item in functionalApproval">
+    <div class="row" style="margin:5px 0;">
+        <div class="col-md-12">
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="row align-items-center">
+                        <div class="col-md-3">
+                            <label for="DEVIATION_NO" class="m-0">Deviation No<sup class="text-danger">*</sup></label>
+                        </div>
+                        <div class="col-md-9">
+                            <input type="text" class="form-control" id="DEVIATION_NO" ng-model="item.DEVIATION_NO" disabled />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="row align-items-center">
+                        <label class="col-md-3 m-0" for="RAISE_BY_NAME">Raise By</label>
+                        <div class="col-md-9">
+                            <input type="text" class="form-control" id="RAISE_BY_NAME" ng-model="item.RAISE_BY_NAME" disabled />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row" style="margin:5px 0;">
+        <div class="col-md-12">
+            <div class="row align-items-center">
+                <div class="col-md-2">
+                    <label for="COMMENTS" class="m-0">Comments</label>
+                </div>
+                <div class="col-md-10">
+                    <textarea class="form-control" rows="8" ng-model="item.COMMENTS" id="COMMENTS" disabled></textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row" style="margin:5px 0;">
+        <div class="col-md-12">
+            <div class="row align-items-center">
+                <div class="col-md-2">
+                    <label for="STATUS" class="m-0">Status<sup class="text-danger">*</sup></label>
+                </div>
+                <div class="col-md-4">
+                    <input type="text" class="form-control" id="STATUS" ng-model="item.STATUS" disabled />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row" style="margin:5px 0;">
+        <div class="col-md-12">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <div class="row align-items-center">
+                        <div class="col-md-4">
+                            <label for="APPROVED_BY_NAME" class="col-form-label m-0">Approved By</label>
+                        </div>
+                        <div class="col-md-8">
+                            <input type="text" class="form-control" id="RAISE_BY_NAME" ng-model="item.APPROVED_BY_NAME" disabled />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="row align-items-center">
+                        <div class="col-md-4">
+                            <label for="APPROVE_DATE_VW" class="col-form-label m-0">Approved Date</label>
+                        </div>
+                        <div class="col-md-8">
+                            <input type="text" class="form-control" id="APPROVE_DATE_VW" ng-model="item.APPROVE_DATE_VW" disabled />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <hr />
+</div>

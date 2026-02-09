@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="InvestigationDataSet" targetNamespace="http://tempuri.org/InvestigationDataSet.xsd" xmlns:mstns="http://tempuri.org/InvestigationDataSet.xsd" xmlns="http://tempuri.org/InvestigationDataSet.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="InvestigationDataSet" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="InvestigationDataSet" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="InvestigationDataSet">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="Investigation" msprop:Generator_RowEvHandlerName="InvestigationRowChangeEventHandler" msprop:Generator_RowDeletedName="InvestigationRowDeleted" msprop:Generator_RowDeletingName="InvestigationRowDeleting" msprop:Generator_RowEvArgName="InvestigationRowChangeEvent" msprop:Generator_TablePropName="Investigation" msprop:Generator_RowChangedName="InvestigationRowChanged" msprop:Generator_UserTableName="Investigation" msprop:Generator_RowChangingName="InvestigationRowChanging" msprop:Generator_RowClassName="InvestigationRow" msprop:Generator_TableClassName="InvestigationDataTable" msprop:Generator_TableVarName="tableInvestigation">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="ENTRY_DATE" msprop:Generator_ColumnPropNameInTable="ENTRY_DATEColumn" msprop:Generator_ColumnPropNameInRow="ENTRY_DATE" msprop:Generator_UserColumnName="ENTRY_DATE" msprop:Generator_ColumnVarNameInTable="columnENTRY_DATE" type="xs:string" minOccurs="0" />
+              <xs:element name="INVESTIGATION_DETAILS" msprop:Generator_ColumnPropNameInTable="INVESTIGATION_DETAILSColumn" msprop:Generator_ColumnPropNameInRow="INVESTIGATION_DETAILS" msprop:Generator_UserColumnName="INVESTIGATION_DETAILS" msprop:Generator_ColumnVarNameInTable="columnINVESTIGATION_DETAILS" type="xs:string" minOccurs="0" />
+              <xs:element name="ROOT_CAUSE" msprop:Generator_ColumnPropNameInTable="ROOT_CAUSEColumn" msprop:Generator_ColumnPropNameInRow="ROOT_CAUSE" msprop:Generator_UserColumnName="ROOT_CAUSE" msprop:Generator_ColumnVarNameInTable="columnROOT_CAUSE" type="xs:string" minOccurs="0" />
+              <xs:element name="CORRECTIVE_ACTION" msprop:Generator_ColumnPropNameInTable="CORRECTIVE_ACTIONColumn" msprop:Generator_ColumnPropNameInRow="CORRECTIVE_ACTION" msprop:Generator_UserColumnName="CORRECTIVE_ACTION" msprop:Generator_ColumnVarNameInTable="columnCORRECTIVE_ACTION" type="xs:string" minOccurs="0" />
+              <xs:element name="PREVENTIVE_ACTION" msprop:Generator_ColumnPropNameInTable="PREVENTIVE_ACTIONColumn" msprop:Generator_ColumnPropNameInRow="PREVENTIVE_ACTION" msprop:Generator_UserColumnName="PREVENTIVE_ACTION" msprop:Generator_ColumnVarNameInTable="columnPREVENTIVE_ACTION" type="xs:string" minOccurs="0" />
+              <xs:element name="CA_TARGET_DATE" msprop:Generator_ColumnPropNameInTable="CA_TARGET_DATEColumn" msprop:Generator_ColumnPropNameInRow="CA_TARGET_DATE" msprop:Generator_UserColumnName="CA_TARGET_DATE" msprop:Generator_ColumnVarNameInTable="columnCA_TARGET_DATE" type="xs:string" minOccurs="0" />
+              <xs:element name="INVESTIGATED_BY" msprop:Generator_ColumnPropNameInTable="INVESTIGATED_BYColumn" msprop:Generator_ColumnPropNameInRow="INVESTIGATED_BY" msprop:Generator_UserColumnName="INVESTIGATED_BY" msprop:Generator_ColumnVarNameInTable="columnINVESTIGATED_BY" type="xs:string" minOccurs="0" />
+              <xs:element name="CA_RESPONSIBILITY" msprop:Generator_ColumnPropNameInTable="CA_RESPONSIBILITYColumn" msprop:Generator_ColumnPropNameInRow="CA_RESPONSIBILITY" msprop:Generator_UserColumnName="CA_RESPONSIBILITY" msprop:Generator_ColumnVarNameInTable="columnCA_RESPONSIBILITY" type="xs:string" minOccurs="0" />
+              <xs:element name="PA_TARGET_DATE" msprop:Generator_ColumnPropNameInTable="PA_TARGET_DATEColumn" msprop:Generator_ColumnPropNameInRow="PA_TARGET_DATE" msprop:Generator_UserColumnName="PA_TARGET_DATE" msprop:Generator_ColumnVarNameInTable="columnPA_TARGET_DATE" type="xs:string" minOccurs="0" />
+              <xs:element name="PA_RESPONSIBILITY" msprop:Generator_ColumnPropNameInTable="PA_RESPONSIBILITYColumn" msprop:Generator_ColumnPropNameInRow="PA_RESPONSIBILITY" msprop:Generator_UserColumnName="PA_RESPONSIBILITY" msprop:Generator_ColumnVarNameInTable="columnPA_RESPONSIBILITY" type="xs:string" minOccurs="0" />
+              <xs:element name="INVESTIGATION_RESULT" msprop:Generator_ColumnPropNameInTable="INVESTIGATION_RESULTColumn" msprop:Generator_ColumnPropNameInRow="INVESTIGATION_RESULT" msprop:Generator_UserColumnName="INVESTIGATION_RESULT" msprop:Generator_ColumnVarNameInTable="columnINVESTIGATION_RESULT" type="xs:string" minOccurs="0" />
+              <xs:element name="RISK_ASSESSMENT" msprop:Generator_ColumnPropNameInTable="RISK_ASSESSMENTColumn" msprop:Generator_ColumnPropNameInRow="RISK_ASSESSMENT" msprop:Generator_UserColumnName="RISK_ASSESSMENT" msprop:Generator_ColumnVarNameInTable="columnRISK_ASSESSMENT" type="xs:string" minOccurs="0" />
+              <xs:element name="INVESTIGATED_DATE" msprop:Generator_UserColumnName="INVESTIGATED_DATE" msprop:Generator_ColumnPropNameInTable="INVESTIGATED_DATEColumn" msprop:Generator_ColumnPropNameInRow="INVESTIGATED_DATE" msprop:Generator_ColumnVarNameInTable="columnINVESTIGATED_DATE" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="CA_PA" msprop:Generator_RowEvHandlerName="CA_PARowChangeEventHandler" msprop:Generator_RowDeletedName="CA_PARowDeleted" msprop:Generator_RowDeletingName="CA_PARowDeleting" msprop:Generator_RowEvArgName="CA_PARowChangeEvent" msprop:Generator_TablePropName="CA_PA" msprop:Generator_RowChangedName="CA_PARowChanged" msprop:Generator_UserTableName="CA_PA" msprop:Generator_RowChangingName="CA_PARowChanging" msprop:Generator_RowClassName="CA_PARow" msprop:Generator_TableClassName="CA_PADataTable" msprop:Generator_TableVarName="tableCA_PA">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="ACTION" msprop:Generator_ColumnPropNameInTable="ACTIONColumn" msprop:Generator_ColumnPropNameInRow="ACTION" msprop:Generator_UserColumnName="ACTION" msprop:Generator_ColumnVarNameInTable="columnACTION" type="xs:string" minOccurs="0" />
+              <xs:element name="RESPONSIBILITY" msprop:Generator_ColumnPropNameInTable="RESPONSIBILITYColumn" msprop:Generator_ColumnPropNameInRow="RESPONSIBILITY" msprop:Generator_UserColumnName="RESPONSIBILITY" msprop:Generator_ColumnVarNameInTable="columnRESPONSIBILITY" type="xs:string" minOccurs="0" />
+              <xs:element name="TARGET_DATE" msprop:Generator_ColumnPropNameInTable="TARGET_DATEColumn" msprop:Generator_ColumnPropNameInRow="TARGET_DATE" msprop:Generator_UserColumnName="TARGET_DATE" msprop:Generator_ColumnVarNameInTable="columnTARGET_DATE" type="xs:string" minOccurs="0" />
+              <xs:element name="TYPE" msprop:Generator_ColumnPropNameInTable="TYPEColumn" msprop:Generator_ColumnPropNameInRow="TYPE" msprop:Generator_UserColumnName="TYPE" msprop:Generator_ColumnVarNameInTable="columnTYPE" type="xs:string" minOccurs="0" />
+              <xs:element name="REVIEW_COMMENT" msprop:Generator_ColumnPropNameInRow="REVIEW_COMMENT" msprop:Generator_ColumnPropNameInTable="REVIEW_COMMENTColumn" msprop:Generator_ColumnVarNameInTable="columnREVIEW_COMMENT" msprop:Generator_UserColumnName="REVIEW_COMMENT" type="xs:string" minOccurs="0" />
+              <xs:element name="STATUS" msprop:Generator_ColumnPropNameInRow="STATUS" msprop:Generator_ColumnPropNameInTable="STATUSColumn" msprop:Generator_ColumnVarNameInTable="columnSTATUS" msprop:Generator_UserColumnName="STATUS" type="xs:string" minOccurs="0" />
+              <xs:element name="CLOSER_DATE" msprop:Generator_ColumnPropNameInRow="CLOSER_DATE" msprop:Generator_ColumnPropNameInTable="CLOSER_DATEColumn" msprop:Generator_ColumnVarNameInTable="columnCLOSER_DATE" msprop:Generator_UserColumnName="CLOSER_DATE" type="xs:string" minOccurs="0" />
+              <xs:element name="REMARKS" msprop:Generator_ColumnPropNameInRow="REMARKS" msprop:Generator_ColumnPropNameInTable="REMARKSColumn" msprop:Generator_ColumnVarNameInTable="columnREMARKS" msprop:Generator_UserColumnName="REMARKS" type="xs:string" minOccurs="0" />
+              <xs:element name="UPDATED_DATE" msprop:Generator_ColumnPropNameInRow="UPDATED_DATE" msprop:Generator_ColumnPropNameInTable="UPDATED_DATEColumn" msprop:Generator_ColumnVarNameInTable="columnUPDATED_DATE" msprop:Generator_UserColumnName="UPDATED_DATE" type="xs:string" minOccurs="0" />
+              <xs:element name="UPDATED_BY" msprop:Generator_ColumnPropNameInRow="UPDATED_BY" msprop:Generator_ColumnPropNameInTable="UPDATED_BYColumn" msprop:Generator_ColumnVarNameInTable="columnUPDATED_BY" msprop:Generator_UserColumnName="UPDATED_BY" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

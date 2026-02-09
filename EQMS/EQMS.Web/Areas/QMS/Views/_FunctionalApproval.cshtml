@@ -1,0 +1,42 @@
+﻿<div ng-repeat="functionalApproval in functionalApprovals">
+    <hr ng-show="$index > 0" />
+
+
+    <div class="col-12 mt-3">
+        <label class="float-left" for="COMMENTS">Comments</label>
+        <textarea class="form-control" ng-model="functionalApproval.COMMENTS" id="COMMENTS" rows="8" disabled></textarea>
+    </div>
+
+    <div class="row" style="margin:10px">
+        <div class="col-md-4 space-bottom">
+            <div class="row">
+                <label class="col-2" for="STATUS">
+                    <span class="float-left">Status</span>
+                </label>
+                <div class="col-10">
+                    <input type="text" ng-change="" class="form-control" ng-model="functionalApproval.STATUS" disabled>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 space-bottom">
+            <div class="row">
+                <label class="col-4" for="REVIEWED_BY">
+                    <span class="float-left">Approved by</span>
+                </label>
+                <div class="col-8">
+                    <input type="text" ng-change="" class="form-control" ng-model="functionalApproval.REVIEWED_BY_NAME" disabled>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 space-bottom">
+            <div class="row">
+                <label class="col-4" for="REVIEWED_DATE">
+                    <span class="float-left">Approved date</span>
+                </label>
+                <div class="col-8">
+                    <input type="text" ng-change="" class="form-control" ng-model="functionalApproval.REVIEWED_DATE" disabled>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,90 @@
+﻿
+<div class="row">
+
+    <div class="col-md-12">
+        <div class="row space-bottom">
+            <div class="col-md-2">
+                <label for="STATUS">Status</label>
+            </div>
+            <div class="col-md-4">
+                <input type="text" class="form-control" ng-model="initialAssessment.STATUS" id="STATUS" disabled />
+            </div>
+            <div class="col-md-2">
+                <label>Category</label>
+            </div>
+            <div class="col-md-4">
+                <input type="text" class="form-control" ng-model="initialAssessment.COMPLAINT_CATEGORY" id="COMPLAINT_CATEGORY" disabled />
+            </div>
+            
+        </div>
+        <div class="row space-bottom">
+            <div class="col-md-2">
+                <label for="ASSESMENT_BY">Assesment By</label>
+            </div>
+            <div class="col-md-4">
+                <input type="text" class="form-control" ng-model="initialAssessment.ASSESMENT_BY" id="ASSESMENT_BY" disabled />
+            </div>
+            <div class="col-md-2">
+                <label for="ASSESMENT_BY">Assesment Date</label>
+            </div>
+            <div class="col-md-4">
+                <input type="text" class="form-control" ng-model="initialAssessment.ASSESMENT_DATE" id="ASSESMENT_DATE" disabled />
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-12 space-bottom">
+        <div class="row">
+            <div class="col-md-2">
+                <label>Assessment Comments</label>
+            </div>
+            <div class="col-md-10">
+                <textarea class="form-control" ng-model="initialAssessment.ASSESMENT_COMMENT" id="ASSESMENT_COMMENT" rows="6" disabled></textarea>
+            </div>
+        </div>
+    </div>
+
+ 
+    <div class="col-md-12 space-bottom">
+        <div class="row">
+            <div class="col-md-2">
+                <label>Immediate Action</label>
+            </div>
+            <div class="col-md-10">
+                <textarea class="form-control" ng-model="initialAssessment.IMMEDIATE_ACTION" id="IMMEDIATE_ACTION" rows="6" disabled></textarea>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="col-md-12 space-bottom">
+        <div class="row">
+            <div class="col-md-2">
+                <label>Comments</label>
+            </div>
+            <div class="col-md-10">
+                <textarea class="form-control" ng-model="initialAssessment.COMMENTS" id="COMMENTS" rows="6" disabled></textarea>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-12 space-bottom">
+        <div class="row">
+            <div class="col-md-2">
+                <label for="files">Attachments</label>
+            </div>
+            <div class="col-md-10">
+                <div id="attachments" class="attachment-links">
+                    <div class="row attachment-container">
+                        <div class="col-md-12 d-flex">
+                            <div class="attachment" ng-repeat="e in initialAssessment.Attachments | filter: {ATTACHMENT_FROM: 'InitialAssessment'}">
+                                <a href={{e.ATTACHMENT_LINK}} target="_blank">{{e.ATTACHMENT_NAME}}</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

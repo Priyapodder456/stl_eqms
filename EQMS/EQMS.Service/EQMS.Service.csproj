@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Implementation\Deviation\CapaActionPlanService.cs" />
+    <Compile Remove="Implementation\Deviation\CapaImplementationService.cs" />
+    <Compile Remove="Implementation\Deviation\QAApprovalService.cs" />
+    <Compile Remove="Implementation\Deviation\RIproposedCapaByHODService .cs" />
+    <Compile Remove="Implementation\Deviation\RootCauseAnalysisService.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\EQMS.Repository\EQMS.Repository.csproj" />
+  </ItemGroup>
+
+</Project>

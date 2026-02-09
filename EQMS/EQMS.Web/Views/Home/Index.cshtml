@@ -1,0 +1,149 @@
+﻿@* @model EQMS.Domain.ViewModels.DashboardModel;
+@using Microsoft.AspNetCore.Http
+@using EQMS.Domain.Entities;
+@using System.Text.Json
+@using EQMS.Domain.ViewModels.Security *@
+
+@{
+    ViewData["Title"] = "Home Page";
+
+    // MenuDistribution menus = new MenuDistribution();
+    // menus.PermittedMenus = new List<PermittedMenu>();
+    // menus.PermittedModules = new List<PermittedModule>();
+    // string data = Context.Session.GetString("RolePermission");
+    // if (data != null)
+    // {
+    //     menus = JsonSerializer.Deserialize<MenuDistribution>(data);
+    // }
+    // else
+    // {
+    //     Context.Response.Redirect("/Security/Login/Index");
+    // }
+}
+
+<style>
+    .bg-blue {
+        background-color: #0a6fdc !important;
+        color: white;
+    }
+
+    .bg-green {
+        background-color: #0a972d !important;
+        color: white;
+    }
+
+    .bg-yellow {
+        background-color: #d7a40c !important;
+        color: white;
+    }
+
+    .card-title {
+        text-transform: uppercase;
+        font-weight: bold;
+    }
+
+    .card {
+        border-radius: 30px;
+        padding-bottom: 20px;
+        height: 415px
+    }
+
+    thead tr th {
+        font-size: 16px;
+        font-weight: 500
+    }
+
+    tbody tr td {
+        font-size: 14px;
+        font-weight: 600;
+        padding-top: 5px !important;
+        padding-bottom: 5px !important;
+    }
+</style>
+
+<div class="text-center" ng-app="ngApp" ng-controller="ngHomeCtrl">
+    <h1 class="display-4">Electronic Quality Management System</h1>
+    <div class="container mt-3">
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <p class="mb-0 text-left"><strong>Date: </strong>@DateTime.Now.ToString("dd/MM/yyyy")</p>
+            </div>
+            <div class="col-md-6 text-right">
+                <select class="form-control w-auto d-inline-block" ng-model="siteCode" ng-change="OnChangeSite()">
+                    <option value="All">All</option>
+                    <option ng-repeat="item in sites" value="{{item.MANUFACTURING_SITE_CODE}}">
+                        {{item.MANUFACTURING_SITE_NAME}}
+                    </option>
+                </select>
+            </div>
+        </div>
+
+        <div class="row" style="margin-top:10px">
+            <div class="col-md-4 col-xs-12">
+                <div class="card small-box bg-blue">
+                    <div class="card-body">
+                        <h4 class="card-title text-white mt-2">Customer Complaint</h4>
+                        <table class="table table-striped table-bordered bg-white">
+                            <thead class="bg-blue">
+                                <tr>
+                                    <th class="text-left">Status</th>
+                                    <th>Numbers</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-repeat="item in data.Complaints">
+                                    <td class="text-left">{{item.Title}}</td>
+                                    <td>{{item.Submitted}}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 col-xs-12">
+                <div class="card small-box bg-green">
+                    <div class="card-body">
+                        <h4 class="card-title text-white mt-2">Change Control</h4>
+                        <table class="table table-striped table-bordered bg-white">
+                            <thead class="bg-green">
+                                <tr>
+                                    <th class="text-left">Status</th>
+                                    <th>Numbers</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-repeat="item in data.ChangeControls">
+                                    <td class="text-left">{{item.Title}}</td>
+                                    <td>{{item.Submitted}}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 col-xs-12">
+                <div class="card small-box bg-yellow">
+                    <div class="card-body">
+                        <h4 class="card-title text-white mt-2">Deviation</h4>
+                        <table class="table table-striped table-bordered bg-white">
+                            <thead class="bg-yellow">
+                                <tr>
+                                    <th class="text-left">Status</th>
+                                    <th>Numbers</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-repeat="item in data.Deviations">
+                                    <td class="text-left">{{item.Title}}</td>
+                                    <td>{{item.Submitted}}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="~/scriptsng/home/homectrl.js"></script>
+    <script src="~/scriptsng/home/homeservice.js"></script>
+</div>

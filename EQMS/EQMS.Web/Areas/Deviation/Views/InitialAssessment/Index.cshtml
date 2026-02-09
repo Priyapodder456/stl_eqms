@@ -1,0 +1,239 @@
+﻿@using System.Reflection
+@{
+    ViewData["Title"] = "Initial Assessment";
+    var buildNumber = Assembly.GetEntryAssembly().GetName().Version.ToString();
+    Layout = "_Layout";
+}
+<link href="/Design/vendor/select2/dist/css/select2.min.css" rel="stylesheet" type="text/css">
+<div class="container-fluid" id="container-wrapper" ng-app="ngApp" ng-controller="ngGridCtrl">
+    <div ng-show="!listBlockShow">
+        <div class="d-sm-flex align-items-center justify-content-between mb-4 sm-breadcrumb">
+            <h4 class="h3 mb-0 text-gray-600">
+                @ViewData["Title"]?.ToString()
+
+                <span ng-show="model.IS_SUBMIT != undefined">
+                    <strong>({{model.IS_SUBMIT == 'Y'? 'Submitted': 'Draft'}})</strong>
+                </span>
+            </h4>
+            <ol class="breadcrumb">
+                <li>
+                    <button class="breadcrumb-button btn btn-danger mb-1" ng-click="ClearForm()">Reset</button>
+                </li>
+                <li ng-show="model.IS_SUBMIT !=='Y'">
+                    <button class="breadcrumb-button btn btn-success mb-1" type="button" name="btnSubmit" ng-click="SaveData()">{{SaveBtnText}}</button>
+                </li>
+                <li ng-hide="model.ID == 0 || model.ID == NaN || model.IS_SUBMIT == 'Y'">
+                    <button class="breadcrumb-button btn btn-warning mb-1" type="button" name="btnSubmit" ng-click="Submit()">Submit</button>
+                </li>
+                <li ng-show="!(model.DEVIATION_NO == undefined || model.DEVIATION_NO == null || model.DEVIATION_NO == '')">
+                    <button class="breadcrumb-button btn  btn-info mb-1" ng-click="Print()">Print</button>
+                </li>
+                @* <li>
+                    <button class="breadcrumb-button btn  btn-info mb-1" ng-click="Print()" ng-show="model.ID !== 0">Print</button>
+                </li> *@
+                <li>
+                    <button class="breadcrumb-button btn btn-primary mb-1" ng-click="Search()">Search</button>
+                </li>
+            </ol>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                <form>
+                    <div class="row" style="margin:10px">
+                        <div class="col-md-12 space-bottom">
+                            <div class="row">
+                                <div class="col-8 space-bottom">
+                                    <div class="row">
+                                        <div class="col-md-3">
+                                            <label for="DEVIATION_NO">Deviation No<sup class="text-danger">*</sup></label>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <select class="select2-single form-control" ng-change="OnComplaintChange()" name="DEVIATION_NO" ng-model="model.DEVIATION_NO" style="width:100%">
+                                                <option ng-repeat="item in deviations" value="{{item.DEVIATION_NO}}" ng-selected="item.DEVIATION_NO == model.DEVIATION_NO">
+                                                    {{item.DEVIATION_NO}} -- {{item.TITLE_OF_DEVIATION}}
+                                                </option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-4 space-bottom">
+                                    <div class="row">
+                                        <label class="col-4" for="RAISE_BY_NAME">
+                                            <span class="float-left">Assessment By</span>
+                                        </label>
+                                        <div class="col-8">
+                                            <input type="text" class="form-control" id="RAISE_BY_NAME" ng-model="model.RAISE_BY_NAME" disabled>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="collapsible-container mt-3 mb-3">
+                        <label class="collapsible" ng-modal=collapse ng-click="collapse = collapse == true?false:true">
+                            Deviation Details
+                            <span class="collapsible-icon">{{collapse==true?'-':'+'}}</span>
+                        </label>
+                        <div class="collapse-body" ng-show=collapse>
+                            @await Html.PartialAsync("../_DeviationDetails.cshtml")
+                        </div>
+                    </div>
+                    @*  added new div from evaluation by qa *@
+                    <div class="row" style="margin:10px">
+                        <div class="col-12">
+                            <div class="row">
+                                <div class="col-md-4 space-bottom">
+                                    <div class="row">
+                                        <label class="col-6" for="REPEAT_OCCURRENCE">
+                                            <span class="float-left">Whether Repeat Occurance<sup class="text-danger">*</sup></span>
+                                        </label>
+                                        <div class="col-6">
+                                            <select class="select2-single form-control" id="REPEAT_OCCURRENCE" name="REPEAT_OCCURRENCE" ng-model="model.REPEAT_OCCURRENCE" style="width:100%">
+                                                <option ng-repeat="item in Occurances" value="{{item}}" ng-selected="item == model.REPEAT_OCCURRENCE">  {{item}} </option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 space-bottom" ng-show="model.REPEAT_OCCURRENCE === 'Yes'">
+                                    <div class="row">
+                                        <label class="col-6" for="PREVIOUS_DEVIATION_NO">
+                                            <span class="float-left">Previous CAPA refference (If repeated occurance)<sup class="text-danger">*</sup></span>
+                                        </label>
+                                        <div class="col-6">
+                                            <select class=" form-control" id="PREVIOUS_DEVIATION_NO" name="PREVIOUS_DEVIATION_NO" ng-model="model.PREVIOUS_DEVIATION_NO" style="width:100%">
+                                                <option ng-repeat="item in filteredDeviationNumbers" value="{{item.DEVIATION_NO}}" ng-selected="item.DEVIATION_NO == model.PREVIOUS_DEVIATION_NO">{{item.DEVIATION_NO}}</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 space-bottom">
+                                    <div class="row">
+                                        <label class="col-3 p-0" for="CATEGORIZATION">
+                                            <span class="float-left">Categorization<sup class="text-danger">*</sup></span>
+                                        </label>
+                                        <div class="col-9">
+                                            <select class="select2-single form-control" id="CATEGORIZATION" name="CATEGORIZATION" ng-model="model.CATEGORIZATION" style="width:100%" required>
+                                                <option ng-repeat="item in Categorizations" value="{{item}}" ng-selected="item == model.Categorization">  {{item}} </option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row" style="margin:10px">
+                        <div class="col-md-12 space-bottom">
+                            <div class="row">
+                                <div class="col-md-2">
+                                    <label for="IMPACT_ASSESSMENT">Impact Assessment<sup class="text-danger">*</sup></label>
+                                </div>
+                                <div class="col-md-10">
+                                    <textarea class="form-control" ng-model="model.IMPACT_ASSESSMENT" id="IMPACT_ASSESSMENT" rows="10"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-12 space-bottom">
+                            <div class="row">
+                                <div class="col-md-2">
+                                    <label for="RECOMMENDATION">Recommendation</label>
+                                </div>
+                                <div class="col-md-10">
+                                    <textarea class="form-control" ng-model="model.RECOMMENDATION" id="RECOMMENDATION" rows="10"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    @* Added new line fron evaluation by QA *@
+                    <div style="margin:10px;">
+                        <h3 class="pl-3">Investigation Team</h3>
+                        <div class="col-md-12 space-bottom">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div ui-grid="gridOptions2" ui-grid-exporter ui-grid-auto-fit-columns ui-grid-resize-columns ui-grid-auto-resize
+                                         style="font-family: 'Open Sans', Arial, sans-serif; color: #252222 !important; height: 35vh;" class="grid">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row" style="margin:10px">
+                        <div class="col-md-12 space-bottom">
+                            <div class="row">
+
+                                <div class="col-md-6 space-bottom">
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <label for="ASSESS_BY" class="col-form-label">Assessed By</label>
+                                        </div>
+                                        <div class="col-8">
+                                            <input type="text" class="form-control" id="ASSESS_BY" ng-model="model.ASSESS_BY_NAME" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6 space-bottom">
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <label for="ASSESS_DATE_VW" class="col-form-label">Assessment Date</label>
+                                        </div>
+                                        <div class="col-8">
+                                            <input type="text" class="form-control" id="ASSESS_DATE_VW" ng-model="model.ASSESS_DATE_VW" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div ng-show="listBlockShow">
+        <div class="d-sm-flex align-items-center justify-content-between mb-4 sm-breadcrumb">
+            <h4 class="h3 mb-0 text-gray-600">
+                Initial Assessment
+            </h4>
+            <ol class="breadcrumb">
+                <li><button class="breadcrumb-button btn  btn-danger mb-1" ng-click="BackToForm()">Back</button></li>
+            </ol>
+        </div>
+        <div style="margin-top:15px;">
+            @* <legend style="width:200px">Deviation List</legend> *@
+            <div class="container">
+                @await Html.PartialAsync("../_FilterPanel.cshtml")
+            </div>
+            <div class="row" style="height: 72vh;">
+                <div class="col-lg-12 mb-4">
+                    <div class="card" style="margin:20px">
+                        <div ui-grid="gridOptionsList" ui-grid-exporter ui-grid-auto-fit-columns ui-grid-resize-columns ui-grid-auto-resize
+                             style="font-family: 'Open Sans', Arial, sans-serif; color: #252222 !important; height: 67vh;" class="grid">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    @*<partial name="~/Views/Shared/_Loader.cshtml" ng-show="showloader" ></partial>*@
+    <div ng-show="showLoader" style="margin: 0px; padding: 0px; position: fixed; right: 0px; top: 0px; width: 100%; height: 100%; background-color: rgb(102, 102, 102); z-index: 30001; opacity: 0.8;">
+        <img src="~/img/loading.gif" alt="loading" style="width:100%;height:100%" />
+    </div>
+
+    <script src="~/scriptsng/Deviation/InitialAssessment/InitialAssessmentCtrl.js?v=@buildNumber"></script>
+    <script src="~/scriptsng/Deviation/InitialAssessment/InitialAssessmentService.js?v=@buildNumber"></script>
+    <script src="~/ScriptsNg/Services/permissionProvider.js"></script>
+    <script src="~/ScriptsNg/Deviation/FilterService.js"></script>
+    <script src="~/ScriptsNg/Services/gridRegistrationService.js"></script>
+    <script src="~/Design/vendor/select2/dist/js/select2.min.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $(".select2-single").select2({
+                placeholder: "Select...."
+            });
+        });
+    </script>
+</div>
+<script src="~/scriptsng/directives/enterpress.js"></script>

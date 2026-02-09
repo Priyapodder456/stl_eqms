@@ -1,0 +1,75 @@
+﻿
+<div class="row">
+
+    <div class="col-md-12 space-bottom">
+        <div class="row">
+            <div class="col-md-2">
+                <label for="STATUS">Status</label>
+            </div>
+            <div class="col-md-4">
+                <input type="text" class="form-control" ng-model="initialReview.STATUS" id="STATUS" disabled />
+            </div>
+
+            <div class="col-md-1">
+                <label for="START_DATE">Start Date</label>
+            </div>
+            <div class="col-md-2">
+                <input type="text" class="form-control" ng-model="initialReview.START_DATE" id="START_DATE" disabled />
+            </div>
+
+            <div class="col-md-1">
+                <label for="END_DATE">End Date</label>
+            </div>
+            <div class="col-md-2">
+                <input type="text" class="form-control" ng-model="initialReview.END_DATE" id="END_DATE" disabled />
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-12 space-bottom">
+        <div class="row">
+            <div class="col-md-2">
+                <label for="initialReview.COMMENTS">Comments</label>
+            </div>
+            <div class="col-md-10">
+                <textarea class="form-control" ng-model="initialReview.COMMENTS" id="COMMENTS" rows="6" disabled></textarea>
+            </div>
+        </div>
+    </div>
+    <div class="col-12">
+        <div class="row space-bottom">
+            <div class="col-md-2">
+                <label for="REVIEWED_BY">Reviewed By</label>
+            </div>
+            <div class="col-md-4">
+                <input type="text" class="form-control" ng-model="initialReview.REVIEWED_BY" id="REVIEWED_BY" disabled />
+            </div>
+            <div class="col-md-2">
+                <label for="REVIEWED_DATE">Reviewed Date</label>
+            </div>
+            <div class="col-md-4">
+                <input type="text" class="form-control" ng-model="initialReview.REVIEWED_DATE" id="REVIEWED_DATE" disabled />
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-12 space-bottom">
+        <div class="row">
+            <div class="col-md-2">
+                <label for="files">Attachment</label>
+            </div>
+            <div class="col-md-10">
+                <div id="attachments" class="attachment-links">
+                    <div class="row attachment-container">
+                        <div class="col-md-12 d-flex">
+                            <div class="attachment" ng-repeat="e in initialReview.Attachments | filter: {ATTACHMENT_FROM: 'InitialReview'}">
+                                <a href={{e.ATTACHMENT_LINK}} target="_blank">{{e.ATTACHMENT_NAME}}</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

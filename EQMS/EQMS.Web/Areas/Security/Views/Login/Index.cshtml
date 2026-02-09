@@ -1,0 +1,98 @@
+﻿@model List<EQMS.Domain.Entities.COMPANY_INFO>
+@{
+    Layout = null;
+}
+
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset='utf-8'>
+    <title>EQMS - Login</title>
+
+    <link href='/lib/bootstrap/dist/css/bootstrap.min.css' rel='stylesheet'>
+    <link href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css' rel='stylesheet'>
+    <link href="/css/login.css" rel='stylesheet'>
+    <link href="/Design/vendor/select2/dist/css/select2.min.css" rel="stylesheet" type="text/css">
+
+    <script type='text/javascript' src='/lib/jquery/dist/jquery.min.js'></script>
+
+</head>
+<body>
+    <div class="bg-logo">
+        <div class="form-card vh-55">
+            <form method="post">
+                <div class="card2 card border-0 px-2 py-2" style="font-size:20px;font-weight:500;min-height:200px">
+                    <div class="row">
+                        <label class="mb-1">
+                            <h6 class="mb-0 text-sm" style="display:none">Select Company</h6>
+                        </label>
+                        <select class="mb-4 form-control" name="CompanyId" required style="display:none">
+                            @if (ViewBag.UserCompany != null)
+                            {
+                                <option selected value="@Convert.ToInt32(ViewBag.UserCompany)">@Model.Where(x=>x.COMPANY_ID == Convert.ToInt32(ViewBag.UserCompany)).FirstOrDefault().COMPANY_NAME</option>
+                            }
+                            @foreach (var item in Model)
+                            {
+                                if (ViewBag.UserCompany != null && item.COMPANY_ID == Convert.ToInt32(ViewBag.UserCompany))
+                                {
+
+                                }
+                                else
+                                {
+                                    <option value="@item.COMPANY_ID">@item.COMPANY_NAME</option>
+                                }
+                            }
+                        </select>
+                    </div>
+
+                    <div class="row px-3">
+                        <label class="mb-1">
+                            <h6 class="mb-0 text-sm">Username</h6>
+                        </label>
+                        <input class="mb-4" type="text" name="UserName" value="@ViewBag.UserName" placeholder="Enter UserName" required>
+                    </div>
+                    <div class="row px-3">
+                        <label class="mb-1">
+                            <h6 class="mb-0 text-sm">Password</h6>
+                        </label>
+                        <input type="password" name="Password" placeholder="Enter password" value="@ViewBag.UserPass" required>
+                    </div>
+                    @if (ViewBag.errorMessage != null)
+                    {
+                        <div class="row px-3 mb-4">
+                            <label class="mb-1">
+                                <h6 style="color:red" class="mb-0 text-sm">@ViewBag.errorMessage</h6>
+                            </label>
+
+                        </div>
+                    }
+
+                    @* <div class="row px-3 mb-4">
+                        <div class="custom-control custom-checkbox custom-control-inline">
+                            <input id="chk1" type="checkbox" name="RememberMe" value="true" class="custom-control-input">
+                            <label for="chk1" class="custom-control-label text-sm">Remember me</label>
+                        </div>
+                        <a href="~/Security/Login/ForgetPassword" class="ml-auto mb-0 text-sm">Forgot Password?</a>
+                    </div> *@
+                    <div class="row mb-3 px-3">
+                        <button type="submit" class="btn btn-blue text-center w-100">Login</button>
+                    </div>
+                    <div class="row mb-4 px-3">
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="~/Design/vendor/select2/dist/js/select2.min.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $(".select2-single").select2({
+                placeholder: "Select...."
+            });
+
+        });
+    </script>
+</body>
+</html>

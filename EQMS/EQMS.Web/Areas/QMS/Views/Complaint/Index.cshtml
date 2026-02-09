@@ -1,0 +1,334 @@
+﻿@using System.Reflection
+@{
+    ViewData["Title"] = "Complaint";
+    Layout = "_Layout";
+    var buildNumber = Assembly.GetEntryAssembly().GetName().Version.ToString();
+}
+
+<link href="/Design/vendor/select2/dist/css/select2.min.css" rel="stylesheet" type="text/css">
+
+
+<div class="container-fluid" id="container-wrapper" ng-app="ngApp" ng-controller="ngGridCtrl">
+
+    <div ng-show="!listBlockShow">
+        <div class="d-sm-flex align-items-center justify-content-between mb-4 sm-breadcrumb">
+            <h4 class="h3 mb-0 text-gray-600">
+                @ViewData["Title"]?.ToString()
+                <span ng-show="model.COMPLAINT_NO != ''"><strong>({{model.IS_CANCELED == 'Y' ? "Canceled" : model.IS_SUBMIT == 'Y'? 'Submitted': 'Draft'}})</strong></span>
+            </h4>
+            <ol class="breadcrumb">
+                <li>
+                    <button class="breadcrumb-button btn btn-danger mb-1" ng-click="ClearForm()">Reset</button>
+                </li>
+                <li ng-show="!(disableSubmitBtn || model.IS_CANCELED == 'Y')">
+                    <button class="breadcrumb-button btn btn-success mb-1" type="button" ng-click="SaveData()">{{SaveBtnText}}</button>
+                </li>
+                <li ng-show="!(model.COMPLAINT_NO == '' || disableSubmitBtn || model.IS_CANCELED == 'Y')">
+                    <button class="breadcrumb-button btn btn-warning mb-1" type="button" ng-click="Submit()">Submit</button>
+                </li>
+                <li ng-show="!(model.COMPLAINT_NO == '' || disableSubmitBtn || model.IS_CANCELED == 'Y')">
+                    <button class="breadcrumb-button btn btn-danger mb-1" type="button" ng-click="Cancel()">Cancel</button>
+                </li>
+                <li ng-show="model.COMPLAINT_NO !== ''">
+                    <button class="breadcrumb-button btn btn-info mb-1" ng-click="Print()">Print</button>
+                </li>
+                <li>
+                    <button class="breadcrumb-button btn btn-primary mb-1" ng-click="Search()">Search</button>
+                </li>
+            </ol>
+        </div>
+
+        <fieldset>
+            @*<legend style="width:300px">PM Wise Allocation Modification</legend>*@
+
+            <div class="row" style="margin:20px">
+
+                <div class="col-md-6 space-bottom">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label for="COMPLAINT_NO" class="float-right">Complaint No</label>
+                        </div>
+                        <div class="col-md-8">
+                            <input type="text" class="form-control" ng-model="model.COMPLAINT_NO" id="COMPLAINT_NO" disabled />
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="col-md-6 space-bottom">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label for="RAISED_BY" class="float-right">Rasied By</label>
+                        </div>
+                        <div class="col-md-8">
+                            <input type="text" class="form-control" ng-model="model.RAISED_BY" id="RAISED_BY" disabled />
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="col-md-12 space-bottom">
+                    <div class="row">
+                        <div class="col-md-2">
+                            <label for="TITLE_OF_COMPLAINT" class="float-right">Title of Complaint<sup class="text-danger">*</sup></label>
+                        </div>
+                        <div class="col-md-10">
+                            <input type="text" class="form-control" ng-model="model.TITLE_OF_COMPLAINT" id="TITLE_OF_COMPLAINT" />
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="col-md-6 space-bottom">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label for="PRODUCT_CODE" class="float-right">Product</label>
+                        </div>
+                        <div class="col-md-8">
+                            <select class="select2-single form-control" id="PRODUCT_CODE" required ng-change="OnProductChange()"
+                                    name="PRODUCT_CODE" ng-model="model.PRODUCT_CODE" style="width:100%">
+
+                                <option ng-repeat="item in allProducts" value="{{item.PRODUCT_CODE}}" ng-selected="item.PRODUCT_CODE == model.PRODUCT_CODE">{{item.PRODUCT_CODE}} -- {{item.PRODUCT_NAME}}</option>
+                            </select>
+
+    @*                         <select class="select2-single form-control" id="PRODUCT_CODE" required ng-change="OnProductChange()"
+                                    name="PRODUCT_CODE" ng-model="model.PRODUCT_CODE" style="width:100%">
+
+                                <option ng-repeat="item in products" value="{{item.PRODUCT_CODE}}" ng-selected="item.PRODUCT_CODE == model.PRODUCT_CODE">{{item.PRODUCT_CODE}} -- {{item.PRODUCT_NAME}}</option>
+                            </select> *@
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <div class="col-md-6 space-bottom">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label for="COMPLAINT_DATE_VW" class="float-right">Complaint Entry Date</label>
+                        </div>
+                        <div class="col-md-8 simple-date2">
+                            <div class="input-group date">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text"><i class="fas fa-calendar"></i></span>
+                                </div>
+                                <input type="text" class="form-control" ng-model="model.COMPLAINT_DATE_VW" disabled>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 space-bottom">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label for="BATCH_NO" class="float-right">Batch No</label>
+                        </div>
+                        <div class="col-md-8">
+                            <input type="text" class="form-control" ng-model="model.BATCH_NO" id="BATCH_NO" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 space-bottom">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label for="COMPLAINT_RECEIVE_DATE_VW" class="float-right">Complaint Receive Date</label>
+                        </div>
+                        <div class="col-md-8 simple-date2">
+                            <div class="input-group date">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text"><i class="fas fa-calendar"></i></span>
+                                </div>
+                                <input type="text" class="form-control" ng-model="model.COMPLAINT_RECEIVE_DATE_VW">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 space-bottom">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label for="PACK_SIZE" class="float-right">Pack Size</label>
+                        </div>
+                        <div class="col-md-8">
+                            <input type="text" class="form-control" ng-model="model.PACK_SIZE" id="PACK_SIZE" disabled />
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="col-md-6 space-bottom">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label for="NATURE_OF_COMPLAINT_CODE" class="float-right">Nature of Complaint</label>
+                        </div>
+                        <div class="col-md-8">
+                            <select class="select2-single form-control" id="NATURE_OF_COMPLAINT_CODE" required
+                                    name="NATURE_OF_COMPLAINT_CODE" ng-model="model.NATURE_OF_COMPLAINT_CODE" style="width:100%">
+
+                                <option ng-repeat="item in ComplainNatures" value="{{item.NATURE_OF_COMPLAINT_CODE}}" ng-selected="item.NATURE_OF_COMPLAINT_CODE == model.NATURE_OF_COMPLAINT_CODE">{{item.NATURE_OF_COMPLAINT_NAME}}</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="col-md-12 space-bottom">
+                    <div class="row">
+                        <div class="col-md-2">
+                            <label for="MANUFACTURING_SITE_CODE" class="float-right">Manufacturing Site</label>
+                        </div>
+                        <div class="col-md-10">
+                            <select class="select2-single form-control" id="MANUFACTURING_SITE_CODE" required
+                                    name="MANUFACTURING_SITE_CODE" ng-model="model.MANUFACTURING_SITE_CODE" style="width:100%">
+
+                                <option ng-repeat="item in ManufacturingSites" value="{{item.MANUFACTURING_SITE_CODE}}" ng-selected="item.MANUFACTURING_SITE_CODE == model.MANUFACTURING_SITE_CODE">{{item.MANUFACTURING_SITE_NAME}}</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-12 space-bottom">
+                    <div class="row">
+                        <div class="col-md-2">
+                            <label for="COMPLAINT_RECEIVE_FROM" class="float-right">Receive From</label>
+                        </div>
+                        <div class="col-md-10">
+                            <input type="text" class="form-control" ng-model="model.COMPLAINT_RECEIVE_FROM" id="COMPLAINT_RECEIVE_FROM" />
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="col-md-12 space-bottom">
+                    <div class="row">
+                        <div class="col-md-2">
+                            <label for="COMPLAINT_DETAILS" class="float-right">Complaint Details</label>
+                        </div>
+                        <div class="col-md-10">
+                            <textarea class="form-control" ng-model="model.COMPLAINT_DETAILS" rows="8" id="COMPLAINT_DETAILS"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="col-md-12 space-bottom">
+                    <div class="row">
+                        <div class="col-md-2">
+                            <label for="SEND_TO" class="float-right">To<sup class="text-danger">*</sup></label>
+                        </div>
+                        <div class="col-md-10">
+                            <select class="form-control select2-single" id="SEND_TO" required
+                                    name="SEND_TO" ng-model="model.SEND_TO" style="width:100%">
+
+                                <option ng-repeat="item in ToEmployees" value="{{item.USER_ID}}" ng-selected="item.USER_ID == model.SEND_TO">{{item.EMPLOYEE_NAME}} ({{item.DESIGNATION}})</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+             @*    <div class="col-md-12 space-bottom">
+                    <div class="row">
+                        <div class="col-md-2">
+                            <label for="CC_VW" class="float-right">CC</label>
+                        </div>
+                        <div class="col-md-10">
+                            <select class="form-control select2-single" id="CC_VW" required multiple
+                                    name="CC_VW" ng-model="model.CC_VW" style="width:100%" ng-change="OnCopyChange()">
+
+                                <option ng-repeat="item in CcEmployees" value="{{item.USER_ID}}" ng-selected="item.USER_ID == model.CC_VW">{{item.EMPLOYEE_NAME}} ({{item.DESIGNATION}})</option>
+                            </select>
+                        </div>
+                    </div>
+                </div> *@
+
+                <div class="col-md-12 space-bottom">
+                    <div class="row">
+                        <div class="col-md-2">
+                            <label for="CC_VW" class="float-right">CC</label>
+                        </div>
+                        <div class="col-md-10">
+                            <select class="form-control select2-single" id="CC_VW" required multiple
+                                    name="CC_VW" ng-model="model.CC_VW" style="width:100%" ng-change="OnCopyChange()">
+
+                                <option ng-repeat="item in CcEmployees">{{item.NAME}}</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-12 space-bottom">
+                    <div class="row">
+                        <div class="col-md-2">
+                            <label for="files" class="float-right">Attachment</label>
+                        </div>
+                        <div class="col-md-10">
+                            <input type="file" class="form-control" ng-model="model.FILES" id="FILES" multiple />
+                        </div>
+                    </div>
+                    <div id="attachments" class="attachment-links mt-3">
+                        <div class="row attachment-container">
+                            <div class="offset-md-2 col-md-10 d-flex">
+                                <div class="attachment" ng-repeat="e in model.CUSTOMER_COMPLAINT_ATTACHMENTs">
+                                    <a href={{e.ATTACHMENT_LINK}} target="_blank">{{e.ATTACHMENT_NAME}}</a>
+                                    <i ng-show="!disableSubmitBtn" class="fa fa-trash float-right" ng-click="DeleteAttachment(e.ATTACHMENT_ID)"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </fieldset>
+    </div>
+
+    <div ng-show="listBlockShow">
+        <div class="d-sm-flex align-items-center justify-content-between mb-4 sm-breadcrumb">
+            <h4 class="h3 mb-0 text-gray-600">
+                Complaint List
+            </h4>
+            <ol class="breadcrumb">
+                <li><button class="btn  btn-danger mb-1" ng-click="BackToForm()">Back</button></li>
+            </ol>
+        </div>
+        <fieldset style="margin-top:15px;">
+            <legend style="width:200px">Complaint List</legend>
+            <div class="container">
+                @await Html.PartialAsync("../_FilterPanel.cshtml")
+            </div>
+
+            <div class="row" style="height: 72vh;">
+                <div class="col-lg-12 mb-4">
+                    <div class="card" style="margin:20px">
+                        <div ui-grid="gridOptionsList" ui-grid-exporter ui-grid-auto-fit-columns ui-grid-resize-columns ui-grid-auto-resize
+                             style="font-family: 'Open Sans', Arial, sans-serif; color: #252222 !important; height: 67vh;" class="grid">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+    </div>
+    @*    <partial name="~/Views/Shared/_Loader.cshtml" ng-show="showloader" ></partial>*@
+    <div ng-show="showLoader" style="margin: 0px; padding: 0px; position: fixed; right: 0px; top: 0px; width: 100%; height: 100%; background-color: rgb(102, 102, 102); z-index: 30001; opacity: 0.8;">
+        <img src="~/img/loading.gif" alt="loading" style="width:100%;height:100%" />
+    </div>
+
+    <script src="~/scriptsng/qms/complaint/controller/ComplaintCtr.js?v=@buildNumber"></script>
+    <script src="~/scriptsng/qms/complaint/service/ComplaintService.js?v=@buildNumber"></script>
+    <script src="~/ScriptsNg/Services/permissionProvider.js"></script>
+    <script src="~/scriptsng/qms/filterservice.js"></script>
+    @*<script src="~/ScriptsNg/Security/Notification/Service/LiveNotificationServices.js"></script>*@
+    <script src="~/ScriptsNg/Services/gridRegistrationService.js"></script>
+    <script src="~/Design/vendor/select2/dist/js/select2.min.js"></script>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $(".select2-single").select2({
+                placeholder: "Select...."
+            });
+            $("#PRODUCT_CODE").select2({
+                placeholder: "Select...."
+            });
+        });
+    </script>
+</div>

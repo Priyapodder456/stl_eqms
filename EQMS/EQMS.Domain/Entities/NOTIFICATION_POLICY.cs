@@ -1,0 +1,14 @@
+﻿using System;
+using System.Collections.Generic;
+
+namespace EQMS.Domain.Entities
+{
+    public partial class NOTIFICATION_POLICY
+    {
+        public int NOTIFICATION_POLICY_ID { get; set; }
+        public string? NOTIFICATION_TITLE { get; set; }
+        public string? STATUS { get; set; }
+        public int? COMPANY_ID { get; set; }
+        public int? UNIT_ID { get; set; }
+    }
+}

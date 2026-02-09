@@ -1,0 +1,214 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\projects\\eqms\\EQMS\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{94CA65AC-F3A0-4599-BD71-00BF35324CAE}|EQMS.Utility\\EQMS.Utility.csproj|d:\\projects\\eqms\\eqms\\eqms.utility\\emailservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{94CA65AC-F3A0-4599-BD71-00BF35324CAE}|EQMS.Utility\\EQMS.Utility.csproj|solutionrelative:eqms.utility\\emailservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{632A530E-9FC6-47D7-A085-DBE99071AE85}|EQMS.Web\\EQMS.Web.csproj|d:\\projects\\eqms\\eqms\\eqms.web\\eqms.web.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{632A530E-9FC6-47D7-A085-DBE99071AE85}|EQMS.Web\\EQMS.Web.csproj|solutionrelative:eqms.web\\eqms.web.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{94CA65AC-F3A0-4599-BD71-00BF35324CAE}|EQMS.Utility\\EQMS.Utility.csproj|d:\\projects\\eqms\\eqms\\eqms.utility\\logerror.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{94CA65AC-F3A0-4599-BD71-00BF35324CAE}|EQMS.Utility\\EQMS.Utility.csproj|solutionrelative:eqms.utility\\logerror.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3896ACFD-EF74-4CE5-8441-73756F35344E}|EQMS.Service\\EQMS.Service.csproj|d:\\projects\\eqms\\eqms\\eqms.service\\implementation\\qms\\dashboardservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3896ACFD-EF74-4CE5-8441-73756F35344E}|EQMS.Service\\EQMS.Service.csproj|solutionrelative:eqms.service\\implementation\\qms\\dashboardservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{632A530E-9FC6-47D7-A085-DBE99071AE85}|EQMS.Web\\EQMS.Web.csproj|d:\\projects\\eqms\\eqms\\eqms.web\\areas\\qms\\controllers\\dashboardcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{632A530E-9FC6-47D7-A085-DBE99071AE85}|EQMS.Web\\EQMS.Web.csproj|solutionrelative:eqms.web\\areas\\qms\\controllers\\dashboardcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{632A530E-9FC6-47D7-A085-DBE99071AE85}|EQMS.Web\\EQMS.Web.csproj|d:\\projects\\eqms\\eqms\\eqms.web\\areas\\qms\\views\\dashboard\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{632A530E-9FC6-47D7-A085-DBE99071AE85}|EQMS.Web\\EQMS.Web.csproj|solutionrelative:eqms.web\\areas\\qms\\views\\dashboard\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{632A530E-9FC6-47D7-A085-DBE99071AE85}|EQMS.Web\\EQMS.Web.csproj|d:\\projects\\eqms\\eqms\\eqms.web\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{632A530E-9FC6-47D7-A085-DBE99071AE85}|EQMS.Web\\EQMS.Web.csproj|solutionrelative:eqms.web\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{632A530E-9FC6-47D7-A085-DBE99071AE85}|EQMS.Web\\EQMS.Web.csproj|d:\\projects\\eqms\\eqms\\eqms.web\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{632A530E-9FC6-47D7-A085-DBE99071AE85}|EQMS.Web\\EQMS.Web.csproj|solutionrelative:eqms.web\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{632A530E-9FC6-47D7-A085-DBE99071AE85}|EQMS.Web\\EQMS.Web.csproj|d:\\projects\\eqms\\eqms\\eqms.web\\wwwroot\\scriptsng\\qms\\initialassessment\\complaintassementctrl.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{632A530E-9FC6-47D7-A085-DBE99071AE85}|EQMS.Web\\EQMS.Web.csproj|solutionrelative:eqms.web\\wwwroot\\scriptsng\\qms\\initialassessment\\complaintassementctrl.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{632A530E-9FC6-47D7-A085-DBE99071AE85}|EQMS.Web\\EQMS.Web.csproj|d:\\projects\\eqms\\eqms\\eqms.web\\areas\\qms\\views\\initialassessment\\complaintassessment.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{632A530E-9FC6-47D7-A085-DBE99071AE85}|EQMS.Web\\EQMS.Web.csproj|solutionrelative:eqms.web\\areas\\qms\\views\\initialassessment\\complaintassessment.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{632A530E-9FC6-47D7-A085-DBE99071AE85}|EQMS.Web\\EQMS.Web.csproj|d:\\projects\\eqms\\eqms\\eqms.web\\wwwroot\\scriptsng\\qms\\functionalapproval\\controller\\functionalapprovalctr.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{632A530E-9FC6-47D7-A085-DBE99071AE85}|EQMS.Web\\EQMS.Web.csproj|solutionrelative:eqms.web\\wwwroot\\scriptsng\\qms\\functionalapproval\\controller\\functionalapprovalctr.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{632A530E-9FC6-47D7-A085-DBE99071AE85}|EQMS.Web\\EQMS.Web.csproj|d:\\projects\\eqms\\eqms\\eqms.web\\areas\\qms\\controllers\\functionalapprovalcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{632A530E-9FC6-47D7-A085-DBE99071AE85}|EQMS.Web\\EQMS.Web.csproj|solutionrelative:eqms.web\\areas\\qms\\controllers\\functionalapprovalcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 8,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "LogError.cs",
+              "DocumentMoniker": "D:\\projects\\eqms\\EQMS\\EQMS.Utility\\LogError.cs",
+              "RelativeDocumentMoniker": "EQMS.Utility\\LogError.cs",
+              "ToolTip": "D:\\projects\\eqms\\EQMS\\EQMS.Utility\\LogError.cs",
+              "RelativeToolTip": "EQMS.Utility\\LogError.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-27T04:13:36.178Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\projects\\eqms\\EQMS\\EQMS.Web\\Areas\\QMS\\Views\\Dashboard\\Index.cshtml",
+              "RelativeDocumentMoniker": "EQMS.Web\\Areas\\QMS\\Views\\Dashboard\\Index.cshtml",
+              "ToolTip": "D:\\projects\\eqms\\EQMS\\EQMS.Web\\Areas\\QMS\\Views\\Dashboard\\Index.cshtml",
+              "RelativeToolTip": "EQMS.Web\\Areas\\QMS\\Views\\Dashboard\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-17T10:30:47.282Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "DashboardController.cs",
+              "DocumentMoniker": "D:\\projects\\eqms\\EQMS\\EQMS.Web\\Areas\\QMS\\Controllers\\DashboardController.cs",
+              "RelativeDocumentMoniker": "EQMS.Web\\Areas\\QMS\\Controllers\\DashboardController.cs",
+              "ToolTip": "D:\\projects\\eqms\\EQMS\\EQMS.Web\\Areas\\QMS\\Controllers\\DashboardController.cs",
+              "RelativeToolTip": "EQMS.Web\\Areas\\QMS\\Controllers\\DashboardController.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAB4AAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-17T10:30:19.526Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "D:\\projects\\eqms\\EQMS\\EQMS.Web\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "EQMS.Web\\Controllers\\HomeController.cs",
+              "ToolTip": "D:\\projects\\eqms\\EQMS\\EQMS.Web\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "EQMS.Web\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAxwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-17T10:30:08.43Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\projects\\eqms\\EQMS\\EQMS.Web\\appsettings.json",
+              "RelativeDocumentMoniker": "EQMS.Web\\appsettings.json",
+              "ToolTip": "D:\\projects\\eqms\\EQMS\\EQMS.Web\\appsettings.json",
+              "RelativeToolTip": "EQMS.Web\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAC6AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-11-17T10:26:03.709Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "EQMS.Web.csproj",
+              "DocumentMoniker": "D:\\projects\\eqms\\EQMS\\EQMS.Web\\EQMS.Web.csproj",
+              "RelativeDocumentMoniker": "EQMS.Web\\EQMS.Web.csproj",
+              "ToolTip": "D:\\projects\\eqms\\EQMS\\EQMS.Web\\EQMS.Web.csproj",
+              "RelativeToolTip": "EQMS.Web\\EQMS.Web.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-11-04T02:57:27.471Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "ComplaintAssementCtrl.js",
+              "DocumentMoniker": "D:\\projects\\eqms\\EQMS\\EQMS.Web\\wwwroot\\ScriptsNg\\QMS\\InitialAssessment\\ComplaintAssementCtrl.js",
+              "RelativeDocumentMoniker": "EQMS.Web\\wwwroot\\ScriptsNg\\QMS\\InitialAssessment\\ComplaintAssementCtrl.js",
+              "ToolTip": "D:\\projects\\eqms\\EQMS\\EQMS.Web\\wwwroot\\ScriptsNg\\QMS\\InitialAssessment\\ComplaintAssementCtrl.js",
+              "RelativeToolTip": "EQMS.Web\\wwwroot\\ScriptsNg\\QMS\\InitialAssessment\\ComplaintAssementCtrl.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-11-04T02:56:42.034Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "ComplaintAssessment.cshtml",
+              "DocumentMoniker": "D:\\projects\\eqms\\EQMS\\EQMS.Web\\Areas\\QMS\\Views\\InitialAssessment\\ComplaintAssessment.cshtml",
+              "RelativeDocumentMoniker": "EQMS.Web\\Areas\\QMS\\Views\\InitialAssessment\\ComplaintAssessment.cshtml",
+              "ToolTip": "D:\\projects\\eqms\\EQMS\\EQMS.Web\\Areas\\QMS\\Views\\InitialAssessment\\ComplaintAssessment.cshtml",
+              "RelativeToolTip": "EQMS.Web\\Areas\\QMS\\Views\\InitialAssessment\\ComplaintAssessment.cshtml",
+              "ViewState": "AgIAAMMAAAAAAAAAAAAhwNoAAABIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-04T02:52:46.218Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "EmailService.cs",
+              "DocumentMoniker": "D:\\projects\\eqms\\EQMS\\EQMS.Utility\\EmailService.cs",
+              "RelativeDocumentMoniker": "EQMS.Utility\\EmailService.cs",
+              "ToolTip": "D:\\projects\\eqms\\EQMS\\EQMS.Utility\\EmailService.cs",
+              "RelativeToolTip": "EQMS.Utility\\EmailService.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAAgwCcAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-13T10:12:04.578Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "FunctionalApprovalCtr.js",
+              "DocumentMoniker": "D:\\projects\\eqms\\EQMS\\EQMS.Web\\wwwroot\\ScriptsNg\\QMS\\FunctionalApproval\\Controller\\FunctionalApprovalCtr.js",
+              "RelativeDocumentMoniker": "EQMS.Web\\wwwroot\\ScriptsNg\\QMS\\FunctionalApproval\\Controller\\FunctionalApprovalCtr.js",
+              "ToolTip": "D:\\projects\\eqms\\EQMS\\EQMS.Web\\wwwroot\\ScriptsNg\\QMS\\FunctionalApproval\\Controller\\FunctionalApprovalCtr.js",
+              "RelativeToolTip": "EQMS.Web\\wwwroot\\ScriptsNg\\QMS\\FunctionalApproval\\Controller\\FunctionalApprovalCtr.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-08-12T04:12:57.851Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "DashBoardService.cs",
+              "DocumentMoniker": "D:\\projects\\eqms\\EQMS\\EQMS.Service\\Implementation\\QMS\\DashBoardService.cs",
+              "RelativeDocumentMoniker": "EQMS.Service\\Implementation\\QMS\\DashBoardService.cs",
+              "ToolTip": "D:\\projects\\eqms\\EQMS\\EQMS.Service\\Implementation\\QMS\\DashBoardService.cs",
+              "RelativeToolTip": "EQMS.Service\\Implementation\\QMS\\DashBoardService.cs",
+              "ViewState": "AgIAALcAAAAAAAAAAAAiwMkAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-12T03:16:37.084Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "FunctionalApprovalController.cs",
+              "DocumentMoniker": "D:\\projects\\eqms\\EQMS\\EQMS.Web\\Areas\\QMS\\Controllers\\FunctionalApprovalController.cs",
+              "RelativeDocumentMoniker": "EQMS.Web\\Areas\\QMS\\Controllers\\FunctionalApprovalController.cs",
+              "ToolTip": "D:\\projects\\eqms\\EQMS\\EQMS.Web\\Areas\\QMS\\Controllers\\FunctionalApprovalController.cs",
+              "RelativeToolTip": "EQMS.Web\\Areas\\QMS\\Controllers\\FunctionalApprovalController.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAABwAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-12T03:15:48.745Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

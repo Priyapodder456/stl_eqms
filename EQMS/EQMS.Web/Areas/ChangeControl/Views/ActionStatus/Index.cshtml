@@ -1,0 +1,51 @@
+﻿@using System.Reflection
+@{
+    var buildNumber = Assembly.GetEntryAssembly().GetName().Version.ToString();
+    ViewData["Title"] = "Action Status";
+    Layout = "_Layout";
+}
+<link href="/Design/vendor/select2/dist/css/select2.min.css" rel="stylesheet" type="text/css">
+<div class="container-fluid" id="container-wrapper" ng-app="ngApp" ng-controller="ngGridCtrl">
+
+    <div class="d-sm-flex align-items-center justify-content-between mb-4 sm-breadcrumb">
+        <h4 class="h3 mb-0 text-gray-600">
+            Action Status
+        </h4>
+    </div>
+    <fieldset style="margin-top:15px;">
+        @* <legend style="width:200px">Complaint List</legend> *@
+        <div class="container">
+            @await Html.PartialAsync("../_FilterPanel.cshtml")
+        </div>
+        <div class="row" style="height: 72vh;">
+            <div class="col-lg-12 mb-4">
+                <div class="card" style="margin:20px">
+                    <div ui-grid="gridOptionsList" ui-grid-exporter ui-grid-auto-fit-columns ui-grid-resize-columns ui-grid-auto-resize
+                         style="font-family: 'Open Sans', Arial, sans-serif; color: #252222 !important; height: 67vh;" class="grid">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </fieldset>
+
+    @*<partial name="~/Views/Shared/_Loader.cshtml" ng-show="showloader" ></partial>*@
+    <div ng-show="showLoader" style="margin: 0px; padding: 0px; position: fixed; right: 0px; top: 0px; width: 100%; height: 100%; background-color: rgb(102, 102, 102); z-index: 30001; opacity: 0.8;">
+        <img src="~/img/loading.gif" alt="loading" style="width:100%;height:100%" />
+    </div>
+
+    <script src="~/scriptsng/changecontrol/filterservice.js"></script>
+    @*<script src="~/ScriptsNg/Security/Notification/Service/LiveNotificationServices.js"></script>*@
+    <script src="~/ScriptsNg/Services/gridRegistrationService.js"></script>
+    <script src="~/scriptsng/changecontrol/actionstatus/actionstatusctrl.js?v=@buildNumber"></script>
+    <script src="~/scriptsng/changecontrol/actionstatus/actionstatusservice.js?v=@buildNumber"></script>
+    <script src="~/ScriptsNg/Services/permissionProvider.js?v=@buildNumber"></script>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $(".select2-single").select2({
+                placeholder: "Select...."
+            });
+        });
+    </script>
+</div>
+<script src="~/scriptsng/directives/enterpress.js"></script>

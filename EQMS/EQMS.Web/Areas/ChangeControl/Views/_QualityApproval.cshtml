@@ -1,0 +1,31 @@
+﻿<div class="row">
+    <div class="col-md-12 space-bottom">
+        <label>
+            Review Summary
+        </label>
+        <textarea class="form-control" ng-model="QualityApproval.REVIEW_SUMMARY" rows="8" disabled></textarea>
+    </div>
+
+    <div class="col-md-12 space-bottom">
+        <label>
+            Status
+        </label>
+        <input class="form-control" ng-model="QualityApproval.REVIEW_STATUS" disabled />
+    </div>
+
+    <div class="col-md-12">
+        <div class="row space-bottom">
+            <!-- First set of label and input field -->
+            <div class="col-md-6">
+                <label>Reviewer</label>
+                <input type="text" class="form-control" ng-model="QualityApproval.REVIEWER_NAME" disabled />
+            </div>
+
+            <!-- Second set of label and input field -->
+            <div class="col-md-6">
+                <label>Review Date</label>
+                <input type="text" class="form-control" ng-model="QualityApproval.QUALITY_FINAL_APPROVAL_DATE_VW" disabled />
+            </div>
+        </div>
+    </div>
+</div>

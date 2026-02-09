@@ -1,0 +1,80 @@
+﻿
+<div class="col-md-12 space-bottom">
+    <div class="row">
+        <div class="col-md-12">
+            <label>Risk Assessment</label>
+            <textarea class="form-control" ng-model="ChangePlan.RISK_ASSESSMENT_COMMENT" id="RISK_ASSESSMENT" rows="6" disabled></textarea>
+        </div>
+    </div>
+</div>
+
+<div class="col-md-12 space-bottom">
+    <div class="row">
+        <div class="col-md-12">
+            <label>Change Plan Summary</label>
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped" style="border: 1px solid #367288 !important;">
+                    <thead>
+                        <tr>
+                            <th>Sl</th>
+                            <th>Action</th>
+                            <th>Responsible</th>
+                            <th>Target Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="item in changePlanSummaries">
+                            <td>{{item.ROW_NO}}</td>
+                            <td>{{item.ACTION}}</td>
+                            <td>{{item.RESPONSIBLE}}</td>
+                            <td>{{item.TARGET_DATE}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<div class="col-md-12">
+    <div class="row space-bottom">
+        <div class="col-md-4 space-bottom">
+            <label>
+                Target Completion Date of All Actions
+            </label>
+            <div class="input-group date">
+                <div class="input-group-prepend">
+                    <span class="input-group-text"><i class="fas fa-calendar"></i></span>
+                </div>
+                <input type="text" class="form-control" ng-model="ChangePlan.ACTION_COMPLETION_DATE" disabled>
+            </div>
+        </div>
+        <!-- First set of label and input field -->
+        <div class="col-md-4">
+            <label>Change Plan By</label>
+            <input type="text" class="form-control" ng-model="ChangePlan.USER_NAME" id="STATUS" disabled />
+        </div>
+
+        <!-- Second set of label and input field -->
+        <div class="col-md-4">
+            <label>Change Plan Date</label>
+            <input type="text" class="form-control" ng-model="ChangePlan.CHANGE_PLAN_DATE" id="ENTERED_DATE" disabled />
+        </div>
+    </div>
+
+    <!-- Attachments under "Change Plan By" -->
+    <div class="row attachment-container mt-3">
+        <div class="col-md-12">
+            <div id="attachments" class="attachment-links">
+                <div class="d-flex">
+                    <div class="attachment" ng-repeat="e in ChangePlan.CC_ATTACHMENTs | filter: {ATTACHMENT_FROM: 'ChangePlan'}">
+                        <a href={{e.ATTACHMENT_LINK}} target="_blank">{{e.ATTACHMENT_NAME}}</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

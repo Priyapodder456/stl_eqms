@@ -1,0 +1,606 @@
+﻿
+<link href="/Design/img/logo/favicon.ico" rel="icon">
+<link href="/Design/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+<link href="/Design/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css">
+<link href="/Design/css/ruang-admin.min.css" rel="stylesheet">
+<link href="/Design/vendor/bootstrap-datepicker/css/bootstrap-datepicker.min.css" rel="stylesheet">
+
+<link href="/ContentNg/css/ng-select2.css" rel="stylesheet" />
+<link href="/ContentNg/css/pnotify/pnotify.custom.css" rel="stylesheet" />
+<link href="/ContentNg/fontawesome-free-5.15.0-web/css/fontawesome.min.css" rel="stylesheet" />
+<link href="/ContentNg/fontawesome-free-5.15.0-web/css/brands.min.css" rel="stylesheet" />
+<link href="/ContentNg/fontawesome-free-5.15.0-web/css/regular.min.css" rel="stylesheet" />
+<link href="/ContentNg/fontawesome-free-5.15.0-web/css/solid.min.css" rel="stylesheet" />
+<link href="/ContentNg/fontawesome-free-5.15.0-web/css/svg-with-js.min.css" rel="stylesheet" />
+<link href="/ContentNg/css/bootstrap-datepicker/bootstrap-datetimepicker.css" rel="stylesheet" />
+<link href="/ContentNg/bootstrap-fileupload/bootstrap-fileupload.min.css" rel="stylesheet" />
+<link type="text/css" rel="stylesheet" href="/ContentNg/custom-css/webclient_extra.css">
+<link type="text/css" rel="stylesheet" href="/ContentNg/custom-css/webclient_layout.css">
+<link type="text/css" rel="stylesheet" href="/ContentNg/custom-css/webclient.css">
+<link href="/ContentNg/ui-grid.min.css" rel="stylesheet" />
+
+<!--Angular References-->
+<script src="/Scripts/jquery-3.3.1.min.js"></script>
+<script src="/Scripts/angular.min.js"></script>
+<script src="/Scripts/angular-touch.min.js"></script>
+<script src="/Scripts/angular-animate.min.js"></script>
+@*UIGrid References*@
+<script src="/Scripts/ui-grid.min.js"></script>
+<!-- gridJS -->
+<script src="/Scripts/Custom-angular-js.js"></script>
+<script src="/Scripts/ui-grid.core.min.js"></script>
+<script src="/ContentNg/js/datetimepicker/date-timepicker.js"></script>
+<script src="/ContentNg/js/datepicker/datepicker.js"></script>
+<script src="/Scripts/ui-grid.cellnav.min.js"></script>
+<script src="/Scripts/ui-grid.edit.min.js"></script>
+<script src="/Scripts/ui-grid.selection.min.js"></script>
+<script src="/Scripts/ui-grid.exporter.min.js"></script>
+<script src="/Scripts/ui-grid.auto-resize.min.js"></script>
+<script src="/Scripts/ui-grid.pinning.min.js"></script>
+<script src="/Scripts/ui-grid.expandable.min.js"></script>
+<script src="/Scripts/ui-grid.move-columns.min.js"></script>
+<script src="/Scripts/ui-grid.resize-columns.min.js"></script>
+<script src="/Scripts/ui-grid.importer.min.js"></script>
+<script src="/Scripts/ui-grid.pagination.min.js"></script>
+<script src="/ContentNg/js/pnotify/pnotify.custom.js"></script>
+<script src="/ContentNg/js/ui-bootstrap/ui-bootstrap-tpls.js.js"></script>
+<script src="/ContentNg/js/ui-bootstrap/datetime-picker.js"></script>
+<script src="/ScriptsNg/Module/app.js"></script>
+<script src="/ContentNg/fontawesome-free-5.15.0-web/js/brands.min.js"></script>
+<script src="/ContentNg/fontawesome-free-5.15.0-web/js/fontawesome.min.js"></script>
+<script src="/ContentNg/fontawesome-free-5.15.0-web/js/regular.min.js"></script>
+<script src="/ContentNg/fontawesome-free-5.15.0-web/js/solid.min.js"></script>
+<script src="/ContentNg/js/ng-select2.js"></script>
+<script src="/ContentNg/js/datepicker/datepicker.js"></script>
+<script src="/Scripts/csv.js"></script>
+@*<script src="/Scripts/pdfmake.js"></script>*@
+<script src="/Scripts/vfs_fonts.js"></script>
+<script src="/Scripts/loadash.min.js"></script>
+<script src="/Scripts/jszip.min.js"></script>
+<script src="/Scripts/excel_builder_dist.js"></script>
+<script src="/ContentNg/ng-vendor/ng-file-upload.min.js"></script>
+<script src="/ContentNg/bootstrap-fileupload/bootstrap-fileupload.min.js"></script>
+<script src="/ScriptsNg/Directives/select2.js"></script>
+<script src="/ScriptsNg/Directives/datepicker.js"></script>
+<script src="/ScriptsNg/Services/notificationService.js"></script>
+<script src="/ScriptsNg/Directives/enterpress.js"></script>
+<script src="/ScriptsNg/Directives/keyprss_focus_event.js"></script>
+<script src="/ScriptsNg/Directives/stringtonumber.js"></script>
+
+<script src="~/lib/microsoft/signalr/dist/browser/signalr.js"></script>
+
+<style>
+    body {
+        zoom: 1 !important;
+    }
+
+    .sidebar {
+        width: 20rem !important;
+    }
+
+        .sidebar .nav-item .nav-link {
+            width: 20rem !important;
+        }
+
+        .sidebar.toggled .nav-item .nav-link {
+            width: 6.5rem !important;
+        }
+
+    .sidebar .nav-item .nav-link span {
+        font-size: 14px !important;
+        font-weight: 600;
+        padding-left: 10px;
+    }
+
+    .sidebar .nav-item .collapse .collapse-inner .collapse-item {
+        font-size: 13px;
+        width: 17rem;
+        height: 30px;
+    }
+    /* .sidebar {
+            zoom: 1.3;
+        } */
+
+    .navbar {
+        zoom: 1.3;
+    }
+
+
+    :root {
+        --clr-dark-900: #0e0a12;
+        --clr-dark-300: #281c33;
+        --clr-light-100: #d8d8d8;
+        --clr-accent: #f3b15e;
+        --screen-height: 100vh;
+        --spacing: 2px;
+        --br: .5em;
+        --base-lh: 1.8em;
+        --base-fz: 1.125rem;
+    }
+
+
+    fieldset {
+        border: .2em solid;
+        border-radius: 10px;
+    }
+
+    legend {
+        line-height: .4em;
+        padding: 0 1em;
+        text-align: left;
+        font-weight: 900;
+        font-size: 1.4em;
+        /*  color: var(--clr-accent);
+        */ color: grey;
+        margin-left: 50px;
+        background-color: white !important;
+        z-index: 2000;
+    }
+
+    label {
+        margin-top: 5px;
+    }
+
+    .space-bottom {
+        margin-bottom: 5px;
+    }
+
+    footer {
+        zoom: 1.3;
+        max-height: 20px !important;
+    }
+
+    .breadcrumb-item + .breadcrumb-item::before {
+        content: '';
+    }
+
+    .dropdown-menu {
+        min-width: 20rem;
+        color: black !important;
+        font-size: 14px !important;
+        text-align: center !important;
+    }
+
+    .dropdown-btn {
+        text-align: left;
+        cursor: pointer;
+        outline: none;
+        border: none;
+        background-color: rgb(237, 239, 252);
+        display: block;
+        color: #3a3b45;
+        text-decoration: none;
+        border-radius: 0.35rem;
+        white-space: nowrap;
+        font-size: .85rem;
+        height: 25px;
+        width: 128px;
+        margin-bottom: 5px !important;
+    }
+
+    .ui-grid-row {
+        height: 32px !important;
+    }
+
+    .ui-grid-cell {
+        height: 32px !important;
+    }
+
+        .ui-grid-cell input {
+            height: 32px !important;
+        }
+    /* On mouse-over */
+    .dropdown-btn:hover {
+        color: #f1f1f1;
+    }
+
+    .dropdown-container {
+        display: none;
+        background-color: white;
+        padding-left: 8px;
+    }
+
+    /* Optional: Style the caret down icon */
+    .fa-caret-down {
+        float: right;
+        padding-right: 8px;
+    }
+
+    .ui-grid-filter-input-0 {
+        background-color: #e8e6ed !important;
+        border-color: #37748b !important;
+        border: 1px solid #f5f5f5 !important;
+        padding-right: 5px !important;
+        height: 28px !important;
+        /*  background-color: #fff !important;
+        */ border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+        color: black !important;
+        background-image: url('/img/search.png');
+        background-repeat: no-repeat !important;
+        background-position: right center !important;
+        background-size: 18px 18px !important;
+        justify-content: right !important;
+        display: block !important;
+        width: 100% !important;
+        /*    height: calc(1.5em + .75rem + 7px) !important;
+        */ padding: .375rem .75rem !important;
+        font-size: 1rem !important;
+        font-weight: 400 !important;
+        line-height: 1.5 !important;
+        color: #6e707e !important;
+        background-clip: padding-box !important;
+        border: 1px solid #d1d3e2 !important;
+        border-radius: .25rem !important;
+        -webkit-transition: border-color .15s ease-in-out,-webkit-box-shadow .15s ease-in-out !important;
+        transition: border-color .15s ease-in-out,-webkit-box-shadow .15s ease-in-out !important;
+        transition: border-color .15s ease-in-out,box-shadow .15s ease-in-out !important;
+        transition: border-color .15s ease-in-out,box-shadow .15s ease-in-out,-webkit-box-shadow .15s ease-in-out !important;
+        box-sizing: border-box !important;
+    }
+    /*.ui-grid-cell-contents{
+              background: linear-gradient(to top,#FFFFFF ,#D9D9D9 ) fixed !important;
+
+        }*/
+
+    .ui-grid-header-cell-wrapper {
+        background: linear-gradient(to top,#D9D9D9,#FFFFFF ) fixed !important;
+    }
+
+    label {
+        font-size: 13px !important;
+        font-weight: 600 !important;
+    }
+
+    .select2-container--default .select2-selection--single {
+        height: 30px !important;
+    }
+
+        .select2-container--default .select2-selection--single .select2-selection__rendered {
+            color: black !important;
+            line-height: 30px !important;
+        }
+
+    input {
+        border-color: blue;
+    }
+
+    .modal-title {
+        font-size: 16px !important;
+        font-weight: 600 !important;
+    }
+
+    /* datepicker css */
+
+    .datepicker {
+        text-align: center;
+    }
+
+    .datepicker-trigger {
+        margin: 0 0 0 5px;
+        vertical-align: text-top;
+    }
+
+    .dow {
+        background-color: #e3eaef;
+    }
+
+    .datepicker {
+        font-family: Open Sans, Arial, sans-serif;
+        margin-top: 2px;
+        padding: 0 !important;
+        border-color: #c9f0f5 !important;
+    }
+
+    .datepicker {
+        width: 256px;
+    }
+
+    .openemr-calendar .datepicker {
+        width: 191px;
+    }
+
+    .datepicker table {
+        width: 256px;
+        table-layout: fixed;
+    }
+
+    .openemr-calendar .datepicker table {
+        width: 191px;
+        table-layout: fixed;
+    }
+
+    .datepicker table thead {
+        background-color: #3e9aba !important;
+        background-image: none !important;
+        border-radius: 0;
+    }
+
+    .openemr-calendar .datepicker table thead {
+        background-color: #e6f7f9 !important;
+        border-width: 1px;
+        border-color: #c9f0f5;
+        border-style: solid;
+    }
+
+    .datepicker-title {
+        line-height: 35px !important;
+        margin: 0 10px !important;
+    }
+
+    .openemr-calendar .datepicker-title {
+        line-height: 20px !important;
+    }
+
+    .datepicker-prev span {
+        display: none !important;
+    }
+
+    .datepicker-next {
+        text-align: center;
+    }
+
+        .datepicker-next span {
+            display: none !important;
+        }
+
+    .datepicker-prev {
+        background-color: transparent !important;
+        background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAAMCAYAAACulacQAAAAUklEQVQYlXWPwQnAMAwDj9IBOlpH8CjdJLNksuujFIJjC/w6WUioFBcqJ7sGEAD5Y/hpqLRghRv4YQlUjqXI3Kql2MixraGbEhVcDXcFUR/1egEHNuTBpFW0NgAAAABJRU5ErkJggg==') !important;
+        height: 12px !important;
+        width: 7px !important;
+        margin: 14px 12px;
+        display: inline-block;
+        left: 0 !important;
+        top: 0 !important;
+    }
+
+    .openemr-calendar .datepicker-prev {
+        background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAkAAAAOCAYAAAD9lDaoAAAAuUlEQVQokXXRsUtCYRAA8J8pDQ1CVIgIgtBU2NDiZIuDS4uLf6WDS1O0tLREEE8icBNKS3lTs8/B78XHw3dwcHA/juOuqjzucYJVrQQMcYctvo4OgEFIeMK6iPphCjzjEWLUC3vACx7yRo5uMUIFr5gii1EL41AvMIkBVPGH04DrSLEsIvjEOZq4wi9+iijDR0ANXOMbmxjlcIY2LtANO6YxymGCDs5wg/ciYv+KBJeY4+2A+Y9j4Y47RtUkrNXeDxUAAAAASUVORK5CYII=') !important;
+        height: 14px !important;
+        width: 9px !important;
+        margin: 5px !important;
+    }
+
+    .datepicker-next {
+        cursor: pointer;
+    }
+
+    .atepicker-prev {
+        cursor: pointer;
+    }
+
+    .datepicker-next {
+        background-color: transparent !important;
+        background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAMCAYAAABfnvydAAAAVUlEQVQYlXWQ0Q3AIAhEL07gKI7kKN2kI3Wk1w9to3KQEELucQEECOizhhTQGHFnwOdgobWx0GkZILfYBhXl0STVbPoBarbkL7ozN/F8VBBXh8uJgF5r2hrI4GHUkAAAAABJRU5ErkJggg==') !important;
+        height: 12px !important;
+        width: 8px !important;
+        margin: 14px 12px;
+        display: inline-block;
+        right: 0 !important;
+        top: 0 !important;
+    }
+
+    .openemr-calendar .datepicker-next {
+        background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAOCAYAAAASVl2WAAAAtElEQVQYlXXQsUpCcRQH4I97EQyHa1pgIEE0hBGYL+BjNLRFjxXh4rM4F21BS4S4FAgqQioOngt/RM/6+zi/w4EanlA4MDkecYsO3vG/D8a4Rx03eMMqBQt8oodTXAdalwBm+IpNDVxG3aYEMMU3ujjDBT5SAH9R2cE58mwPFOgneJSCGp7RjLoXTEtQjbCFOV7xCxkqdp9sYxnhpFyb4QFXdh8c4Cc9Ko++OwzjFwfn5FiwBVeuI/K2UCkSAAAAAElFTkSuQmCC') !important;
+        height: 14px !important;
+        width: 8px !important;
+        margin: 5px;
+    }
+
+    .datepicker-month {
+        border-radius: 2px;
+        background-color: #3985a0;
+        width: 110px !important;
+        height: 22px;
+        font-family: Open Sans !important;
+        color: #fff;
+        font-size: 14px !important;
+        font-weight: 600;
+        text-align: left;
+        border: none !important;
+        margin-right: 17px !important;
+        vertical-align: text-top;
+    }
+
+    .openemr-calendar .datepicker-month {
+        font-family: Open Sans, Arial, sans-serif;
+        color: rgba(34, 34, 34, 0.87);
+        font-size: 12px !important;
+        font-weight: 700;
+        text-align: center;
+        transform: scaleX(1.0029)
+    }
+
+    .datepicker-year {
+        border-radius: 2px;
+        background-color: #3985a0;
+        width: 61px !important;
+        height: 22px;
+        border: none !important;
+        font-family: Open Sans !important;
+        color: #fff;
+        font-size: 14px !important;
+        font-weight: 600;
+        text-align: left;
+        vertical-align: text-top;
+    }
+
+    .openemr-calendar .datepicker-year {
+        font-family: Open Sans, Arial, sans-serif;
+        color: rgba(34, 34, 34, 0.87);
+        font-size: 12px !important;
+        font-weight: 700;
+        text-align: center;
+        transform: scaleX(1.0029)
+    }
+
+    .datepicker-month option,
+    .datepicker-year option {
+        color: #3985a0 !important;
+        background-color: #fff !important;
+        font-family: Open Sans !important;
+        font-size: 14px !important;
+        font-weight: 600;
+    }
+
+        .datepicker-month option[selected],
+        .datepicker-year option[selected] {
+            background-color: #e5edf0 !important;
+        }
+
+    .datepicker .state-hover {
+        /*background: none !important;*/
+        border: 0 !important;
+    }
+
+    .datepicker td {
+        vertical-align: top;
+    }
+
+    .datepicker .state-default {
+        border-radius: 2px;
+        border-color: #edebeb !important;
+        background: white !important;
+        width: 24px;
+        height: 24px;
+        padding: 0 !important;
+        line-height: 24px;
+        text-align: center !important;
+        font-family: Open Sans, Arial, sans-serif;
+        color: #707070;
+        font-size: 13px;
+        font-weight: 400 !important;
+        margin: 7px 0 0 4px;
+    }
+
+        .datepicker .state-default.ui-state-highlight {
+            border-color: #dcdcdc;
+            background-color: #cff3f8 !important;
+            color: #3e9aba !important;
+        }
+
+    .openemr-calendar .state-default {
+        font-size: 10px;
+        margin: 0;
+    }
+
+    .datepicker td {
+        width: 33px;
+    }
+
+    .openemr-calendar .datepicker td {
+        width: 26px;
+    }
+
+    .openemr-calendar .state-default {
+        width: 26px;
+        height: 20px;
+        line-height: 20px;
+    }
+
+    .state-default .state-hover {
+        border-color: #dcdcdc;
+        background-color: #cff3f8 !important;
+    }
+
+    .datepicker .state-active {
+        border-color: #dcdcdc;
+        background-color: #cff3f8 !important;
+        color: #3e9aba !important;
+    }
+
+    .datepicker-calendar thead tr th {
+        font-family: Open Sans, Arial, sans-serif;
+        color: #549fa8;
+        font-size: 12px;
+        font-weight: 400;
+        padding: 0.45em 0.3em !important;
+        /*   width: 15px !important; */
+    }
+
+    .openemr-calendar .datepicker-calendar thead tr th {
+        font-size: 10px;
+    }
+
+    .datepicker-close {
+        display: none;
+    }
+
+    .datepicker thead {
+        background-color: #f5f5f5;
+    }
+
+    .openemr-calendar .datepicker thead {
+        background: none;
+    }
+
+    .state-default .datepicker-current {
+        float: none !important;
+        font-family: Open Sans, Arial, sans-serif;
+        color: #fff;
+        font-size: 14px;
+        font-weight: 400;
+        text-align: left;
+        border-width: 0 !important;
+        border: none;
+        vertical-align: top;
+        margin: 0 !important;
+        background-color: transparent !important;
+    }
+
+    .datepicker-buttonpane.widget-content {
+        text-align: center;
+        background-color: #3e9aba;
+        margin: 0 !important;
+        height: 28px;
+        padding: 0 !important;
+    }
+
+    .openemr-calendar .datepicker-year {
+        background-color: transparent;
+    }
+
+    .openemr-calendar .datepicker-month {
+        background-color: transparent;
+    }
+
+    .openemr-calendar .state-default {
+        border: 0 !important;
+    }
+
+    .openemr-calendar .datepicker-month {
+        margin-right: 10px !important;
+    }
+
+    .mb-4, .my-4 {
+        margin-bottom: .5rem !important;
+    }
+
+    .ui-pnotify {
+        bottom: 10% !important;
+        right: 20px !important;
+        top: 78% !important;
+    }
+
+
+
+    .glyphicon-remove {
+        background-image: url(/img/icons8-close.gif);
+        background-position: center;
+        background-size: 20px;
+    }
+
+    .ui-pnotify-closer {
+        visibility: visible !important;
+    }
+
+    .sm-breadcrumb {
+        max-height: 40px !important;
+        margin-bottom: -4px !important;
+    }
+
+    .sidebar .nav-item {
+        margin-bottom: -15px !important;
+    }
+</style>

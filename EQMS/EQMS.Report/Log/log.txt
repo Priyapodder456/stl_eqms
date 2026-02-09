@@ -1,0 +1,50 @@
+06/11/2024 4:19:42 pm
+:0
+Message: An error occurred during local report processing.
+Inner Exception: Microsoft.Reporting.DefinitionInvalidException: The definition of the report 'D:\projects\eqms\EQMS\EQMS.Report\Areas\Deviation\Reports\DeviationStatus.rdlc' is invalid. ---> Microsoft.ReportingServices.ReportProcessing.ReportPublishingException: The Hidden expression for the tablix ‘Tablix6’ has a scope parameter that is not valid for an aggregate function.  The scope parameter must be set to a string constant that is equal to either the name of a containing group, the name of a containing data region, or the name of a dataset.
+
+06/11/2024 4:20:45 pm
+:0
+Message: An error occurred during local report processing.
+Inner Exception: Microsoft.Reporting.DefinitionInvalidException: The definition of the report 'D:\projects\eqms\EQMS\EQMS.Report\Areas\Deviation\Reports\DeviationStatus.rdlc' is invalid. ---> Microsoft.ReportingServices.ReportProcessing.ReportPublishingException: The Hidden expression for the tablix ‘Tablix6’ has a scope parameter that is not valid for an aggregate function.  The scope parameter must be set to a string constant that is equal to either the name of a containing group, the name of a containing data region, or the name of a dataset.
+
+06/11/2024 4:41:46 pm
+:0
+Message: An error occurred during local report processing.
+Inner Exception: Microsoft.ReportingServices.ReportProcessing.ProcessingAbortedException: An error has occurred during report processing. ---> Microsoft.ReportingServices.ReportProcessing.ReportProcessingException: INVESTIGATION
+
+06/11/2024 4:48:18 pm
+:0
+Message: An error occurred during local report processing.
+Inner Exception: Microsoft.ReportingServices.ReportProcessing.ProcessingAbortedException: An error has occurred during report processing. ---> Microsoft.ReportingServices.ReportProcessing.ReportProcessingException: QAFinallApproval
+
+23/06/2025 11:33:51 am
+:0
+Message: An error occurred during local report processing.
+Inner Exception: Microsoft.Reporting.DefinitionInvalidException: The definition of the report 'D:\projects\eqms\EQMS\EQMS.Report\Areas\QMS\Reports\ComplaintStatus.rdlc' is invalid. ---> Microsoft.ReportingServices.ReportProcessing.ReportPublishingException: The Value expression for the text box ‘UPDATED_DATE’ refers to the field ‘REVIEWED_DATE’.  Report item expressions can only refer to fields within the current dataset scope or, if inside an aggregate, the specified dataset scope.
+
+23/06/2025 11:36:07 am
+:0
+Message: An error occurred during local report processing.
+Inner Exception: Microsoft.ReportingServices.ReportProcessing.ProcessingAbortedException: An error has occurred during report processing. ---> Microsoft.ReportingServices.ReportProcessing.ReportProcessingException: CapaStatusReview
+
+23/06/2025 11:37:07 am
+:0
+Message: An error occurred during local report processing.
+Inner Exception: Microsoft.ReportingServices.ReportProcessing.ProcessingAbortedException: An error has occurred during report processing. ---> Microsoft.ReportingServices.ReportProcessing.ReportProcessingException: CapaStatusReview
+
+23/06/2025 11:38:48 am
+:0
+Message: An error occurred during local report processing.
+Inner Exception: Microsoft.ReportingServices.ReportProcessing.ProcessingAbortedException: An error has occurred during report processing. ---> Microsoft.ReportingServices.ReportProcessing.ReportProcessingException: CapaStatusReview
+
+7/31/2025 11:59:49 AM
+D:\projects\eqms\EQMS\EQMS.Report\Services\Common\CommonServices.cs:148
+Message: ORA-12570: Network Session: Unexpected packet read error
+Inner Exception: OracleInternal.Network.NetworkException (0x80004005): ORA-12570: Network Session: Unexpected packet read error ---> System.Net.Sockets.SocketException (0x80004005): A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond
+   at OracleInternal.Network.ReaderStream.Read(OraBuf OB, Int32& InbandErr, String& InbandErrMsg)
+   at OracleInternal.Network.ReaderStream.Read(OraBuf OB, Int32& InbandErr, String& InbandErrMsg)
+   at OracleInternal.TTC.OraBufReader.GetDataFromNetwork()
+   at OracleInternal.TTC.OraBufReader.Read(Boolean bIgnoreData)
+   at OracleInternal.TTC.TTCExecuteSql.ReceiveExecuteResponse(Accessor[]& defineAccessors, Accessor[] bindAccessors, Boolean bHasReturningParams, SQLMetaData& sqlMetaData, SqlStatementType statementType, Int64 noOfRowsFetchedLastTime, Int32 noOfRowsToFetch, Int32& noOfRowsFetched, Int64& queryId, Int32 longFetchSize, Int64 clientInitialLOBFetchSize, Int64 initialLOBFetchSize, Int64 initialJSONFetchSize, Int64[] scnFromExecution, Boolean bAllInputBinds, Int32 arrayBindCount, DataUnmarshaller& dataUnmarshaller, MarshalBindParameterValueHelper& marshalBindParamsHelper, Int64[]& rowsAffectedByArrayBind, Boolean bDefineDone, Boolean& bMoreThanOneRowAffectedByDmlWithRetClause, List`1& implicitRSList, Boolean bLOBArrayFetchRequired)
+

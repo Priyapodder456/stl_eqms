@@ -1,0 +1,156 @@
+﻿.attachment-links {
+    margin-bottom: 10px;
+    /*margin-top: 20px;*/
+    /*margin-left: 135px;*/
+}
+
+    .attachment-links .attachment-container {
+        list-style-type: none;
+        display: flex;
+    }
+
+    .attachment-links .attachment {
+        background: #dcdcdf;
+        padding: 10px;
+        margin-bottom: 5px;
+        margin-right: 10px;
+        min-width: 200px;
+        border-radius: 10px;
+    }
+
+    .attachment-links a {
+        color: black;
+    }
+
+    .attachment-links svg {
+        cursor: pointer;
+    }
+
+.collapsible-container {
+    margin: 0 10px;
+}
+
+.collapsible {
+    padding: 10px 10px;
+    background: #dadaca;
+    width: 100%;
+    color: #484848;
+    margin-bottom: 0;
+    cursor: pointer;
+}
+
+.collapse-body {
+    padding: 15px;
+    background: #e7e9e7;
+}
+
+.collapsible-icon {
+    float: right;
+    font-weight: bold;
+}
+
+.collapse-item.active {
+    background: #37748b;
+    color: #ffffff !important;
+}
+    .collapse-item.active:hover {
+        color: #333 !important;
+    }
+.sticky-footer {
+    background: #37748b;
+    color: white;
+    min-height: 38px !important;
+    margin-top: 10px;
+    padding: 1.5rem 0;
+}
+
+.small-box {
+    border-radius: 10px;
+}
+
+    .small-box .table th {
+        border-top: none;
+    }
+    .small-box .table th a {
+        color: white !important;
+    }
+
+.breadcrumb-button {
+    width: 70px;
+    color: white;
+    cursor: pointer;
+    margin-left: 0.5rem;
+}
+
+.grid-row-100 .ui-grid-canvas {
+    height: auto !important;
+}
+    .grid-row-100 .ui-grid-canvas .ui-grid-row {
+        height: 100px !important;
+        border-bottom: 1px solid #d4d4d4;
+    }
+
+        .grid-row-100 .ui-grid-canvas .ui-grid-row .ui-grid-cell {
+            height: auto !important;
+        }
+
+       /*tabs*/
+.tabs {
+    padding: 0;
+    list-style: none;
+    position: relative;
+    border-bottom: 1px solid #ccc;
+}
+
+    .tabs .active-tab {
+        border-top: 1px solid #ccc;
+        border-left: 1px solid #ccc;
+        border-right: 1px solid #ccc;
+        border-bottom: none;
+        position: relative;
+        color: #367288;
+        font-weight: bold;
+    }
+
+        .tabs .active-tab:after {
+            width: 100%;
+            height: 2px;
+            position: absolute;
+            content: "";
+            bottom: -0.1em;
+            left: 0;
+            background: white;
+        }
+
+    .tabs li {
+        display: inline-block;
+        cursor: pointer;
+        color: #757575;
+        padding: 5px 5px;
+    }
+
+        .tabs li:first-child {
+            margin-left: 10px;
+        }
+
+.tabs-content {
+    padding: 15px;
+    list-style: none;
+    border: 1px solid #ccc;
+    border-top: none;
+}
+
+    .tabs-content li {
+        display: none;
+    }
+
+footer.sticky-footer {
+    padding: 1rem 0 !important;
+}
+
+input {
+    height: 30px !important;
+}
+select {
+    height: 30px !important;
+}

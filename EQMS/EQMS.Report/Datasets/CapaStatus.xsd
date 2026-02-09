@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="CapaStatus" targetNamespace="http://tempuri.org/CapaStatus.xsd" xmlns:mstns="http://tempuri.org/CapaStatus.xsd" xmlns="http://tempuri.org/CapaStatus.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="CapaStatus" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_UserDSName="CapaStatus" msprop:Generator_DataSetName="CapaStatus">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="CapaStatusReview" msprop:Generator_RowEvHandlerName="CapaStatusReviewRowChangeEventHandler" msprop:Generator_RowDeletedName="CapaStatusReviewRowDeleted" msprop:Generator_RowDeletingName="CapaStatusReviewRowDeleting" msprop:Generator_RowEvArgName="CapaStatusReviewRowChangeEvent" msprop:Generator_TablePropName="CapaStatusReview" msprop:Generator_RowChangedName="CapaStatusReviewRowChanged" msprop:Generator_RowChangingName="CapaStatusReviewRowChanging" msprop:Generator_TableClassName="CapaStatusReviewDataTable" msprop:Generator_RowClassName="CapaStatusReviewRow" msprop:Generator_TableVarName="tableCapaStatusReview" msprop:Generator_UserTableName="CapaStatusReview">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="COMPLAINT_NO" msprop:Generator_ColumnPropNameInRow="COMPLAINT_NO" msprop:Generator_ColumnPropNameInTable="COMPLAINT_NOColumn" msprop:Generator_ColumnVarNameInTable="columnCOMPLAINT_NO" msprop:Generator_UserColumnName="COMPLAINT_NO" type="xs:string" minOccurs="0" />
+              <xs:element name="CA_REVIEW_COMMENT" msprop:Generator_ColumnPropNameInRow="CA_REVIEW_COMMENT" msprop:Generator_ColumnPropNameInTable="CA_REVIEW_COMMENTColumn" msprop:Generator_ColumnVarNameInTable="columnCA_REVIEW_COMMENT" msprop:Generator_UserColumnName="CA_REVIEW_COMMENT" type="xs:string" minOccurs="0" />
+              <xs:element name="CA_STATUS" msprop:Generator_ColumnPropNameInRow="CA_STATUS" msprop:Generator_ColumnPropNameInTable="CA_STATUSColumn" msprop:Generator_ColumnVarNameInTable="columnCA_STATUS" msprop:Generator_UserColumnName="CA_STATUS" type="xs:string" minOccurs="0" />
+              <xs:element name="CA_REMARKS" msprop:Generator_ColumnPropNameInRow="CA_REMARKS" msprop:Generator_ColumnPropNameInTable="CA_REMARKSColumn" msprop:Generator_ColumnVarNameInTable="columnCA_REMARKS" msprop:Generator_UserColumnName="CA_REMARKS" type="xs:string" minOccurs="0" />
+              <xs:element name="CA_CLOSER_DATE" msprop:Generator_ColumnPropNameInRow="CA_CLOSER_DATE" msprop:Generator_ColumnPropNameInTable="CA_CLOSER_DATEColumn" msprop:Generator_ColumnVarNameInTable="columnCA_CLOSER_DATE" msprop:Generator_UserColumnName="CA_CLOSER_DATE" type="xs:string" minOccurs="0" />
+              <xs:element name="PA_REVIEW_COMMENT" msprop:Generator_ColumnPropNameInRow="PA_REVIEW_COMMENT" msprop:Generator_ColumnPropNameInTable="PA_REVIEW_COMMENTColumn" msprop:Generator_ColumnVarNameInTable="columnPA_REVIEW_COMMENT" msprop:Generator_UserColumnName="PA_REVIEW_COMMENT" type="xs:string" minOccurs="0" />
+              <xs:element name="PA_STATUS" msprop:Generator_ColumnPropNameInRow="PA_STATUS" msprop:Generator_ColumnPropNameInTable="PA_STATUSColumn" msprop:Generator_ColumnVarNameInTable="columnPA_STATUS" msprop:Generator_UserColumnName="PA_STATUS" type="xs:string" minOccurs="0" />
+              <xs:element name="PA_REMARKS" msprop:Generator_ColumnPropNameInRow="PA_REMARKS" msprop:Generator_ColumnPropNameInTable="PA_REMARKSColumn" msprop:Generator_ColumnVarNameInTable="columnPA_REMARKS" msprop:Generator_UserColumnName="PA_REMARKS" type="xs:string" minOccurs="0" />
+              <xs:element name="PA_CLOSER_DATE" msprop:Generator_ColumnPropNameInRow="PA_CLOSER_DATE" msprop:Generator_ColumnPropNameInTable="PA_CLOSER_DATEColumn" msprop:Generator_ColumnVarNameInTable="columnPA_CLOSER_DATE" msprop:Generator_UserColumnName="PA_CLOSER_DATE" type="xs:string" minOccurs="0" />
+              <xs:element name="REVIEWED_BY_NAME" msprop:Generator_ColumnPropNameInRow="REVIEWED_BY_NAME" msprop:Generator_ColumnPropNameInTable="REVIEWED_BY_NAMEColumn" msprop:Generator_ColumnVarNameInTable="columnREVIEWED_BY_NAME" msprop:Generator_UserColumnName="REVIEWED_BY_NAME" type="xs:string" minOccurs="0" />
+              <xs:element name="REVIEWED_DATE" msprop:Generator_ColumnPropNameInRow="REVIEWED_DATE" msprop:Generator_ColumnPropNameInTable="REVIEWED_DATEColumn" msprop:Generator_ColumnVarNameInTable="columnREVIEWED_DATE" msprop:Generator_UserColumnName="REVIEWED_DATE" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

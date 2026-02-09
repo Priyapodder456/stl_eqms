@@ -1,0 +1,124 @@
+﻿<div class="card-body">
+    <form>
+        <div class="row" style="margin:10px">
+            <div class="col-md-12 space-bottom">
+                <div class="row">
+                    <div class="col-8 space-bottom">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <label for="DEVIATION_NO">Deviation No<sup class="text-danger">*</sup></label>
+                            </div>
+                            <div class="col-md-9">
+                                <input type="text" class="form-control" id="DEVIATION_NO" ng-model="model.DEVIATION_NO" disabled />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-4 space-bottom">
+                        <div class="row">
+                            <label class="col-3" for="RAISE_BY_NAME">
+                                <span class="float-left">Assessment By.</span>
+                            </label>
+                            <div class="col-9">
+                                <input type="text" class="form-control" id="RAISE_BY_NAME" ng-model="initialAssessment.RAISE_BY_NAME" disabled />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="row" style="margin:10px">
+            <div class="col-12">
+                <div class="row">
+                    <div class="col-md-4 space-bottom">
+                        <div class="row">
+                            <label class="col-6" for="REPEAT_OCCURRENCE">
+                                <span class="float-left">Whether Repeat Occurance<sup class="text-danger">*</sup></span>
+                            </label>
+                            <div class="col-6">
+                                <input type="text" class="form-control" id="REPEAT_OCCURRENCE" ng-model="initialAssessment.REPEAT_OCCURRENCE" disabled />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 space-bottom" ng-show="model.REPEAT_OCCURRENCE === 'Yes'">
+                        <div class="row">
+                            <label class="col-6" for="PREVIOUS_DEVIATION_NO">
+                                <span class="float-left">Previous CAPA refference (If repeated occurance)<sup class="text-danger">*</sup></span>
+                            </label>
+                            <div class="col-6">
+                                <input type="text" class="form-control" id="PREVIOUS_DEVIATION_NO" ng-model="initialAssessment.PREVIOUS_DEVIATION_NO" disabled />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 space-bottom">
+                        <div class="row">
+                            <label class="col-3 p-0" for="CATEGORIZATION">
+                                <span class="float-left">Categorization<sup class="text-danger">*</sup></span>
+                            </label>
+                            <div class="col-9">
+                                <input type="text" class="form-control" id="CATEGORIZATION" ng-model="initialAssessment.CATEGORIZATION" disabled />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row" style="margin:10px">
+            <div class="col-md-12 space-bottom">
+                <div class="row">
+                    <div class="col-md-2">
+                        <label for="IMPACT_ASSESSMENT">Impact Assessment<sup class="text-danger">*</sup></label>
+                    </div>
+                    <div class="col-md-10">
+                        <textarea class="form-control" ng-model="initialAssessment.IMPACT_ASSESSMENT" id="IMPACT_ASSESSMENT" rows="10" disabled></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-12 space-bottom">
+                <div class="row">
+                    <div class="col-md-2">
+                        <label for="RECOMMENDATION">Recommendation</label>
+                    </div>
+                    <div class="col-md-10">
+                        <textarea class="form-control" ng-model="initialAssessment.RECOMMENDATION" id="RECOMMENDATION" rows="10" disabled></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="row" style="margin:10px">
+            <div class="col-md-12 space-bottom">
+                <div class="row">
+                    <div class="col-md-6 space-bottom">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <label for="ASSESS_BY" class="col-form-label">Assessed By</label>
+                            </div>
+                            <div class="col-8">
+                                <input type="text" class="form-control" id="ASSESS_BY" ng-model="initialAssessment.ASSESS_BY" disabled />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 space-bottom">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <label for="ASSESS_DATE" class="col-form-label">Assessment Date</label>
+                            </div>
+                            <div class="col-8">
+                                <input type="text" class="form-control" id="ASSESS_DATE" ng-model="initialAssessment.ASSESS_DATE" disabled />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

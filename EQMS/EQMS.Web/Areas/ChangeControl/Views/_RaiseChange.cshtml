@@ -1,0 +1,170 @@
+﻿<div class="row">
+
+    <div class="col-md-6 space-bottom">
+        <div class="row">
+            <div class="col-md-4">
+                <label for="CC_RAISE_NO" class="float-right">CC Record No.</label>
+            </div>
+            <div class="col-md-8">
+                <input type="text" class="form-control" ng-model="CCRaise.CC_RAISE_NO" id="CC_RAISE_NO" disabled />
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 space-bottom">
+        <div class="row">
+            <div class="col-md-4">
+                <label for="CC_RAISE_DATE_VW" class="float-right">Date Raised</label>
+            </div>
+            <div class="col-md-8 simple-date2">
+                <div class="input-group date">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text"><i class="fas fa-calendar"></i></span>
+                    </div>
+                    <input type="text" autocomplete="off" class="form-control" readonly ng-model="CCRaise.CC_RAISE_DATE_VW">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-12 space-bottom">
+        <div class="row">
+            <div class="col-md-2">
+                <label for="CC_TITLE" class="float-right">Title of change</label>
+            </div>
+            <div class="col-md-10">
+                <input type="text" class="form-control" ng-model="CCRaise.CC_TITLE" id="CC_TITLE" disabled />
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 space-bottom">
+        <div class="row">
+            <div class="col-md-4">
+                <label class="float-right">Site</label>
+            </div>
+            <div class="col-md-8">
+                <input type="text" class="form-control" ng-model="CCRaise.MANUFACTURING_SITE_NAME" id="SITE.NAME" disabled />
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 space-bottom">
+        <div class="row">
+            <div class="col-md-4">
+                <label class="float-right">Location of Change</label>
+            </div>
+            <div class="col-md-8">
+                <input type="text" class="form-control" ng-model="CCRaise.LOCATION_OF_CHANGE" id="LOCATION_OF_CHANGE" disabled />
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 space-bottom">
+        <div class="row">
+            <div class="col-md-4">
+                <label class="float-right">Product</label>
+            </div>
+            <div class="col-md-8">
+                <input class="form-control" ng-model="CCRaise.PRODUCT" style="width:100%" disabled />
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 space-bottom">
+        <div class="row">
+            <div class="col-md-4">
+                <label class="float-right">Type of Change</label>
+            </div>
+            <div class="col-md-8">
+                <input type="text" class="form-control" ng-model="CCRaise.TYPE_OF_CHANGE" disabled />
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 space-bottom">
+        <div class="row">
+            <div class="col-md-4">
+                <label class="float-right">Nature of Change</label>
+            </div>
+            <div class="col-md-8">
+                <input type="text" class="form-control" ng-model="CCRaise.NATURE_OF_CHANGE" disabled />
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 space-bottom">
+        <div class="row">
+            <div class="col-md-4">
+                <label class="float-right">Rasied By</label>
+            </div>
+            <div class="col-md-8">
+                <input type="text" class="form-control" ng-model="CCRaise.RISER_NAME" disabled />
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-12 space-bottom">
+        <div class="row">
+            <div class="col-md-2">
+                <label class="float-right">Description of the change</label>
+            </div>
+            <div class="col-md-10">
+                <textarea class="form-control" ng-model="CCRaise.DESCRIPTION_OF_THE_CHANGE" rows="8" disabled></textarea>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-12 space-bottom">
+        <div class="row">
+            <div class="col-md-2">
+                <label class="float-right">Justification of change</label>
+            </div>
+            <div class="col-md-10">
+                <textarea class="form-control" ng-model="CCRaise.JUSTIFICATION_OF_CHANGS" rows="8" disabled></textarea>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-12 space-bottom">
+        <div class="row">
+            <div class="col-md-2">
+                <label class="float-right">Milestone</label>
+            </div>
+            <div class="col-md-10">
+                <input type="text" class="form-control" ng-model="CCRaise.MILESTONE" disabled />
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-12 space-bottom">
+        <div class="row">
+            <div class="col-md-2">
+                <label class="float-right">Reviewer</label>
+            </div>
+            <div class="col-md-10">
+                <input class="form-control" id="REVIEWER_NAME" required
+                       name="SEND_TO" ng-model="CCRaise.REVIEWER_NAME" style="width:100%" disabled />
+            </div>
+        </div>
+    </div>
+    <div class="col-md-12">
+        <div class="row">
+            <div class="col-md-2">
+                <label class="float-right mt-3">Attachment</label>
+            </div>
+            <div class="col-md-10">
+                <div id="attachments" class="attachment-links mt-3">
+                    <div class="row attachment-container">
+                        <div class="d-flex">
+                            <div class="attachment" ng-repeat="e in CCRaise.CC_ATTACHMENTs | filter: {ATTACHMENT_FROM: 'Raise'}">
+                                <a href={{e.ATTACHMENT_LINK}} target="_blank">{{e.ATTACHMENT_NAME}}</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</div>

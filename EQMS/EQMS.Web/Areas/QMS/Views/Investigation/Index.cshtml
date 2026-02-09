@@ -1,0 +1,252 @@
+﻿@using System.Reflection
+@{
+    ViewData["Title"] = "Investigation";
+    var buildNumber = Assembly.GetEntryAssembly().GetName().Version.ToString();
+    Layout = "_Layout";
+}
+<link href="/Design/vendor/select2/dist/css/select2.min.css" rel="stylesheet" type="text/css">
+<div class="container-fluid" id="container-wrapper" ng-app="ngApp" ng-controller="ngGridCtrl">
+    <div ng-show="!listBlockShow">
+        <div class="d-sm-flex align-items-center justify-content-between mb-4 sm-breadcrumb">
+            <h4 class="h3 mb-0 text-gray-600">
+                @ViewData["Title"]?.ToString()
+                <span ng-show="model.ID > 0">
+                    <strong>({{model.IS_SUBMIT == 'Y'? 'Submitted': 'Draft'}})</strong>
+                </span>
+            </h4>
+            <ol class="breadcrumb">
+                <li>
+                    <button class="breadcrumb-button btn btn-danger mb-1" ng-click="ClearForm()">Reset</button>
+                </li>
+                <li ng-hide="disableSubmitBtn">
+                    <button class="breadcrumb-button btn btn-success mb-1" type="button" name="btnSubmit" ng-click="SaveData()">{{SaveBtnText}}</button>
+                </li>
+                <li ng-show="!(model.ID == 0 || disableSubmitBtn)">
+                    <button class="breadcrumb-button btn btn-warning mb-1" type="button" name="btnSubmit" ng-click="Submit()">Submit</button>
+                </li>
+                <li ng-show="model.ID !== 0">
+                    <button class="breadcrumb-button btn btn-info mb-1" ng-click="Print()">Print</button>
+                </li>
+                <li>
+                    <button class="breadcrumb-button btn btn-primary mb-1" ng-click="Search()">Search</button>
+                </li>
+            </ol>
+        </div>
+        <fieldset>
+            @*<legend style="width:140px">Investigation</legend>*@
+            <div class="col-8 mt-3">
+                <div class="row">
+                    <label class="col-2" for="COMPLAINT_NO">
+                        <span class="float-left">Complaint No<sup class="text-danger">*</sup></span>
+                    </label>
+                    <div class="col-10">
+                        <select class="form-control" ng-change="OnComplaintChange()"
+                                name="COMPLAINT_NO" ng-model="model.COMPLAINT_NO" style="width:100%">
+
+                            <option ng-repeat="item in Complaints" value="{{item.COMPLAINT_NO}}"
+                                    ng-selected="item.COMPLAINT_NO == model.COMPLAINT_NO">
+                                {{item.COMPLAINT_NO}} -- {{item.TITLE_OF_COMPLAINT}} -- (Came from: {{item.CAME_FROM}})
+                            </option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12 mt-2">
+                <ul class="tabs m-0">
+                    <li class="active-tab"><strong class="m-2">Complaint Details</strong></li>
+                    <li><strong class="m-2">Initial Assessment</strong></li>
+                    <li><strong class="m-2">Review of Initial Assessment</strong></li>
+                    <li ng-show="functionalApprovals.length > 0"><strong class="m-2">Functional Approval</strong></li>
+                    <li ng-hide="qualityApproval.COMPLAINT_STATUS == undefined"><strong class="m-2">Quality Approval</strong></li>
+                </ul>
+                <ul class="tabs-content m-0">
+                    <li class="active-tab">
+                        @await Html.PartialAsync("../_ComplaintDetails.cshtml")
+                    </li>
+                    <li>
+                        @await Html.PartialAsync("../_InitialAssessment.cshtml")
+                    </li>
+                    <li>
+                        @await Html.PartialAsync("../_InitialReview.cshtml")
+                    </li>
+                    <li ng-hide="reviewInvestigation.COMPLAINT_STATUS == undefined">
+                        @await Html.PartialAsync("../_FunctionalApproval.cshtml")
+                    </li>
+                    <li ng-hide="qualityApproval.COMPLAINT_STATUS == undefined">
+                        @await Html.PartialAsync("../_QualityApproval.cshtml")
+                    </li>
+                </ul>
+            </div>
+
+            <div class="col-12 mt-3">
+                <label>Investigation Team</label>
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Sl</th>
+                            <th>Name</th>
+                            <th>Designation</th>
+                            <th>Type</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="item in Investigators">
+                            <td>{{item.ROW_NO}}</td>
+                            <td>{{item.EMPLOYEE_NAME}}</td>
+                            <td>{{item.DESIGNATION}}</td>
+                            <td>{{item.INVESTIGATOR_TYPE}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="col-12 mt-3">
+                <label>Investigation Details<sup class="text-danger">*</sup></label>
+                <textarea class="form-control" ng-model="model.INVESTIGATION_DETAILS" id="INVESTIGATION_DETAILS" rows="8"></textarea>
+            </div>
+
+            <div class="col-12">
+                <label for="INVESTIGATION_RESULT">Investigation Result<sup class="text-danger">*</sup></label>
+                <textarea class="form-control" ng-model="model.INVESTIGATION_RESULT" id="INVESTIGATION_RESULT" rows="8"></textarea>
+            </div>
+
+            <div class="col-12">
+                <label>Root Cause</label>
+                <textarea class="form-control" ng-model="model.ROOT_CAUSE" id="ROOT_CAUSE" rows="8"></textarea>
+            </div>
+
+            <div class="col-md-12 mt-5">
+                <label style="display: block">Corrective Action<sup class="text-danger">*</sup></label>
+            </div>
+            <div class="col-md-12">
+                <div ui-grid="caGridOptionsList"
+                     style="font-family: 'Open Sans', Arial, sans-serif; color: #252222 !important; height: 47vh;" class="grid grid-row-100">
+                </div>
+            </div>
+
+            <div class="col-12 mt-5">
+                <label class="float-left">Risk Assessment</label>
+                <textarea class="form-control" ng-model="model.RISK_ASSESSMENT" id="RISK_ASSESSMENT" rows="8"></textarea>
+            </div>
+
+            <div class="col-12 mt-5">
+                <label style="display: block">Preventive Action</label>
+            </div>
+            <div class="col-md-12">
+                <div ui-grid="paGridOptionsList"
+                     style="font-family: 'Open Sans', Arial, sans-serif; color: #252222 !important; height: 47vh;" class="grid grid-row-100">
+                </div>
+            </div>
+
+            <div class="mt-5">
+                <div class="col-12">
+                    <label for="files" class="float-left">Attachment</label>
+                    <input type="file" class="form-control" ng-model="model.FILES" id="FILES" multiple />
+                </div>
+                <div id="ATTACHMENTs" class="attachment-links mt-3 ml-3" ng-show="model.ATTACHMENTs.length > 0">
+                    <div class="row attachment-container">
+                        <div class="col-md-12 d-flex">
+                            <div class="attachment" ng-repeat="e in model.ATTACHMENTs | filter: {ATTACHMENT_FROM: 'Investigation'}">
+                                <a href={{e.ATTACHMENT_LINK}} target="_blank">{{e.ATTACHMENT_NAME}}</a>
+                                <i ng-show="!disableSubmitBtn" class="fa fa-trash float-right" ng-click="DeleteAttachment(e.ATTACHMENT_ID)"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12">
+                <div class="row">
+                    <div class="col-6 mt-3">
+                        <label class="float-left" for="INVESTIGATED_BY">Investigated By</label>
+                        <input type="text" class="form-control" ng-model="model.INVESTIGATED_BY" disabled>
+                    </div>
+
+                    <div class="col-6 mt-3">
+                        <label class="float-left" for="INVESTIGATED_DATE">Investigation Date</label>
+                        <input type="text" class="form-control" ng-model="model.INVESTIGATED_DATE" disabled>
+                    </div>
+                </div>
+            </div>
+
+            @* <div class="row mt-3" style="height: 50vh;">
+                <label class="ml-4">Reviewer: Investigation & CAPA</label>
+                <div class="col-lg-12 mb-4">
+                    <div class="card" style="margin: 10px">
+                        <div ui-grid="gridOptions1" ui-grid-exporter ui-grid-auto-fit-columns ui-grid-resize-columns ui-grid-auto-resize
+                             style="font-family: 'Open Sans', Arial, sans-serif; color: #252222 !important; height: 45vh;" class="grid">
+                        </div>
+                    </div>
+                </div>
+            </div> *@
+
+            <div class="row mt-5" style="height: 50vh;">
+                <label class="ml-4">Functional Approver<sup class="text-danger">*</sup></label>
+                <div class="col-lg-12 mb-4">
+                    <div class="card" style="margin: 10px">
+                        <div ui-grid="gridOptions1" ui-grid-exporter ui-grid-auto-fit-columns ui-grid-resize-columns ui-grid-auto-resize
+                             style="font-family: 'Open Sans', Arial, sans-serif; color: #252222 !important; height: 45vh;" class="grid">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-5 mb-5" style="height: 50vh;">
+                <label class="ml-4">Quality Approver<sup class="text-danger">*</sup></label>
+                <div class="col-lg-12 mb-4">
+                    <div class="card" style="margin: 10px">
+                        <div ui-grid="gridOptions2" ui-grid-exporter ui-grid-auto-fit-columns ui-grid-resize-columns ui-grid-auto-resize
+                             style="font-family: 'Open Sans', Arial, sans-serif; color: #252222 !important; height: 45vh;" class="grid">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </fieldset>
+    </div>
+
+    <div ng-show="listBlockShow">
+        <div class="d-sm-flex align-items-center justify-content-between mb-4 sm-breadcrumb">
+            <h4 class="h3 mb-0 text-gray-600">
+                Investigation List
+            </h4>
+            <ol class="breadcrumb">
+                <li><button class="breadcrumb-button btn btn-danger mb-1" ng-click="BackToForm()">Back</button></li>
+            </ol>
+        </div>
+        <fieldset style="margin-top:15px;">
+            <legend style="width:200px">Complaint List</legend>
+            <div class="container">
+                @await Html.PartialAsync("../_FilterPanel.cshtml")
+            </div>
+            <div class="row" style="height: 72vh;">
+                <div class="col-lg-12 mb-4">
+                    <div class="card" style="margin:20px">
+                        <div ui-grid="gridOptionsList" ui-grid-exporter ui-grid-auto-fit-columns ui-grid-resize-columns ui-grid-auto-resize
+                             style="font-family: 'Open Sans', Arial, sans-serif; color: #252222 !important; height: 67vh;" class="grid">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+    </div>
+
+    @*    <partial name="~/Views/Shared/_Loader.cshtml" ng-show="showloader" ></partial>*@
+    <div ng-show="showLoader" style="margin: 0px; padding: 0px; position: fixed; right: 0px; top: 0px; width: 100%; height: 100%; background-color: rgb(102, 102, 102); z-index: 30001; opacity: 0.8;">
+        <img src="~/img/loading.gif" alt="loading" style="width:100%;height:100%" />
+    </div>
+
+    <script src="~/scriptsng/qms/investigation/controller/InvestigationCtr.js?v=@buildNumber"></script>
+    <script src="~/scriptsng/qms/investigation/service/investigationservice.js?v=@buildNumber"></script>
+
+    <script src="~/ScriptsNg/Services/permissionProvider.js"></script>
+    <script src="~/scriptsng/qms/filterservice.js"></script>
+    @*<script src="~/ScriptsNg/Security/Notification/Service/LiveNotificationServices.js"></script>*@
+    <script src="~/ScriptsNg/Services/gridRegistrationService.js"></script>
+    <script src="~/Design/vendor/select2/dist/js/select2.min.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $(".select2-single").select2({
+                placeholder: "Select...."
+            });
+        });
+    </script>
+</div>

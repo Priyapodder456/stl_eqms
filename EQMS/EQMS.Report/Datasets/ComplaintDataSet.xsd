@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="ComplaintDataSet" targetNamespace="http://tempuri.org/ComplaintDataSet.xsd" xmlns:mstns="http://tempuri.org/ComplaintDataSet.xsd" xmlns="http://tempuri.org/ComplaintDataSet.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="ComplaintDataSet" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="ComplaintDataSet" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="ComplaintDataSet">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="Complaint" msprop:Generator_RowClassName="ComplaintRow" msprop:Generator_RowEvHandlerName="ComplaintRowChangeEventHandler" msprop:Generator_RowDeletedName="ComplaintRowDeleted" msprop:Generator_RowDeletingName="ComplaintRowDeleting" msprop:Generator_RowEvArgName="ComplaintRowChangeEvent" msprop:Generator_TablePropName="Complaint" msprop:Generator_RowChangedName="ComplaintRowChanged" msprop:Generator_UserTableName="Complaint" msprop:Generator_RowChangingName="ComplaintRowChanging" msprop:Generator_TableClassName="ComplaintDataTable" msprop:Generator_TableVarName="tableComplaint">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="COMPLAINT_NO" msprop:Generator_UserColumnName="COMPLAINT_NO" msprop:Generator_ColumnPropNameInTable="COMPLAINT_NOColumn" msprop:Generator_ColumnPropNameInRow="COMPLAINT_NO" msprop:Generator_ColumnVarNameInTable="columnCOMPLAINT_NO" type="xs:string" minOccurs="0" />
+              <xs:element name="COMPLAINT_DATE" msprop:Generator_UserColumnName="COMPLAINT_DATE" msprop:Generator_ColumnPropNameInTable="COMPLAINT_DATEColumn" msprop:Generator_ColumnPropNameInRow="COMPLAINT_DATE" msprop:Generator_ColumnVarNameInTable="columnCOMPLAINT_DATE" type="xs:string" minOccurs="0" />
+              <xs:element name="TITLE_OF_COMPLAINT" msprop:Generator_UserColumnName="TITLE_OF_COMPLAINT" msprop:Generator_ColumnPropNameInTable="TITLE_OF_COMPLAINTColumn" msprop:Generator_ColumnPropNameInRow="TITLE_OF_COMPLAINT" msprop:Generator_ColumnVarNameInTable="columnTITLE_OF_COMPLAINT" type="xs:string" minOccurs="0" />
+              <xs:element name="COMPLAINT_RECEIVE_DATE" msprop:Generator_UserColumnName="COMPLAINT_RECEIVE_DATE" msprop:Generator_ColumnPropNameInTable="COMPLAINT_RECEIVE_DATEColumn" msprop:Generator_ColumnPropNameInRow="COMPLAINT_RECEIVE_DATE" msprop:Generator_ColumnVarNameInTable="columnCOMPLAINT_RECEIVE_DATE" type="xs:string" minOccurs="0" />
+              <xs:element name="PRODUCT" msprop:Generator_UserColumnName="PRODUCT" msprop:Generator_ColumnPropNameInTable="PRODUCTColumn" msprop:Generator_ColumnPropNameInRow="PRODUCT" msprop:Generator_ColumnVarNameInTable="columnPRODUCT" type="xs:string" minOccurs="0" />
+              <xs:element name="BATCH_NO" msprop:Generator_UserColumnName="BATCH_NO" msprop:Generator_ColumnPropNameInTable="BATCH_NOColumn" msprop:Generator_ColumnPropNameInRow="BATCH_NO" msprop:Generator_ColumnVarNameInTable="columnBATCH_NO" type="xs:string" minOccurs="0" />
+              <xs:element name="NATURE_OF_COMPLAINT" msprop:Generator_UserColumnName="NATURE_OF_COMPLAINT" msprop:Generator_ColumnPropNameInTable="NATURE_OF_COMPLAINTColumn" msprop:Generator_ColumnPropNameInRow="NATURE_OF_COMPLAINT" msprop:Generator_ColumnVarNameInTable="columnNATURE_OF_COMPLAINT" type="xs:string" minOccurs="0" />
+              <xs:element name="MANUFACTURING_SITE" msprop:Generator_UserColumnName="MANUFACTURING_SITE" msprop:Generator_ColumnPropNameInTable="MANUFACTURING_SITEColumn" msprop:Generator_ColumnPropNameInRow="MANUFACTURING_SITE" msprop:Generator_ColumnVarNameInTable="columnMANUFACTURING_SITE" type="xs:string" minOccurs="0" />
+              <xs:element name="COMPLAINT_DETAILS" msprop:Generator_UserColumnName="COMPLAINT_DETAILS" msprop:Generator_ColumnPropNameInTable="COMPLAINT_DETAILSColumn" msprop:Generator_ColumnPropNameInRow="COMPLAINT_DETAILS" msprop:Generator_ColumnVarNameInTable="columnCOMPLAINT_DETAILS" type="xs:string" minOccurs="0" />
+              <xs:element name="RAISE_BY" msprop:Generator_UserColumnName="RAISE_BY" msprop:Generator_ColumnPropNameInTable="RAISE_BYColumn" msprop:Generator_ColumnPropNameInRow="RAISE_BY" msprop:Generator_ColumnVarNameInTable="columnRAISE_BY" type="xs:string" minOccurs="0" />
+              <xs:element name="COMPLAINT_RECEIVE_FROM" msprop:Generator_UserColumnName="COMPLAINT_RECEIVE_FROM" msprop:Generator_ColumnPropNameInTable="COMPLAINT_RECEIVE_FROMColumn" msprop:Generator_ColumnPropNameInRow="COMPLAINT_RECEIVE_FROM" msprop:Generator_ColumnVarNameInTable="columnCOMPLAINT_RECEIVE_FROM" type="xs:string" minOccurs="0" />
+              <xs:element name="REVIEW_STATUS" msprop:Generator_UserColumnName="REVIEW_STATUS" msprop:Generator_ColumnPropNameInTable="REVIEW_STATUSColumn" msprop:Generator_ColumnPropNameInRow="REVIEW_STATUS" msprop:Generator_ColumnVarNameInTable="columnREVIEW_STATUS" type="xs:string" minOccurs="0" />
+              <xs:element name="PACK_SIZE" msprop:Generator_ColumnPropNameInRow="PACK_SIZE" msprop:Generator_ColumnPropNameInTable="PACK_SIZEColumn" msprop:Generator_ColumnVarNameInTable="columnPACK_SIZE" msprop:Generator_UserColumnName="PACK_SIZE" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

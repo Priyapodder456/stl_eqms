@@ -1,0 +1,287 @@
+﻿@using System.Reflection
+@{
+    ViewData["Title"] = "Deviation Sataus";
+    Layout = "_Layout";
+    var buildNumber = Assembly.GetEntryAssembly().GetName().Version.ToString();
+}
+<link href="/Design/vendor/select2/dist/css/select2.min.css" rel="stylesheet" type="text/css">
+
+
+<div class="container-fluid" id="container-wrapper" ng-app="ngApp" ng-controller="ngGridCtrl">
+    <div class="d-sm-flex align-items-center justify-content-between mb-4 sm-breadcrumb">
+        <h4 class="h3 mb-0 text-gray-600">
+            Deviation List
+        </h4>
+    </div>
+    <div style="margin-top:15px;" ng-show="!showDetails">
+        <div class="container">
+            <div class="row mt-3">
+                <div class="col-md-4 space-bottom">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label for="DEVIATION_NO" class="float-right">Deviation No</label>
+                        </div>
+                        <div class="col-md-8 simple-date2">
+                            <select class="select2-single form-control"
+                                    name="DEVIATION_NO" ng-model="filterData.DEVIATION_NO" style="width:100%">
+                                <option value=" ">All</option>
+                                <option ng-repeat="item in Deviations" value="{{item.DEVIATION_NO}}" ng-selected="item.DEVIATION_NO == filterData.DEVIATION_NO">{{item.DEVIATION_NO}} -- {{item.TITLE_OF_DEVIATION}}</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 space-bottom">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <label for="START_DATE_VW" class="float-right">Start Date</label>
+                        </div>
+                        <div class="col-md-9 simple-date2">
+                            <div class="input-group date">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text"><i class="fas fa-calendar"></i></span>
+                                </div>
+                                <input type="text" class="form-control" ng-model="filterData.START_DATE_VW">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 space-bottom">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label for="END_DATE_VW" class="float-right">End Date</label>
+                        </div>
+                        <div class="col-md-8 simple-date2">
+                            <div class="input-group date">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text"><i class="fas fa-calendar"></i></span>
+                                </div>
+                                <input type="text" class="form-control" ng-model="filterData.END_DATE_VW">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 space-bottom">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label for="CLASSIFICATION" class="float-right">Classification</label>
+                        </div>
+                        <div class="col-md-8">
+                            <select class="form-control" required
+                                    name="CLASSIFICATION" ng-model="filterData.CLASSIFICATION" style="width:100%">
+                                <option value=" ">Select</option>
+                                <option value="Planned">Planned</option>
+                                <option value="Unplanned">Unplanned</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 space-bottom">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <label for="SUBMIT_STATUS" class="float-right">Status</label>
+                        </div>
+                        <div class="col-md-9">
+                            <select class="form-control" required
+                                    name="SUBMIT_STATUS" ng-model="filterData.SUBMIT_STATUS" style="width:100%">
+                                <option value=" ">All</option>
+                                <option value="N">Draft</option>
+                                <option value="Y">Submitted</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="offset-4">
+                        <button class="btn btn-primary mb-1" style="width: 70px;color:white;cursor:pointer" type="button" ng-click="Filter()">Filter</button>
+                        <button class="btn btn-primary mb-1" style="color:white;cursor:pointer" type="button" ng-click="GetCAPADeviationList()">My CAPA Responsibility</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row" style="height: 72vh;">
+            <div class="col-lg-12 mb-4">
+                <div class="card" style="margin:20px">
+                    <div ui-grid="gridOptionsList" ui-grid-exporter ui-grid-auto-fit-columns ui-grid-resize-columns ui-grid-auto-resize
+                         style="font-family: 'Open Sans', Arial, sans-serif; color: #252222 !important; height: 67vh;" class="grid">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* Deviation Details *@
+    <fieldset style="margin-top: 15px; margin-bottom: 15px" ng-show="showDetails">
+        <legend style="width:180px">Deviation Details</legend>
+        <div class="col-12">
+            <div class="row">
+                <div class="col-5 mt-3">
+                    <div class="row">
+                        <label class="col-3" for="DEVIATION_NO">
+                            <span class="float-left">Deviation No</span>
+                        </label>
+                        <div class="col-9">
+                            <input class="form-control" ng-model="model.DEVIATION_NO" disabled />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-7 mt-3">
+                    <button class="breadcrumb-button btn btn-warning float-right" ng-click="Back()">Back</button>
+                    <button class="breadcrumb-button btn btn-info float-right" ng-click="Print(model.DEVIATION_NO)">Print</button>
+                </div>
+            </div>
+        </div>
+        <div class="collapsible-container mt-3">
+            <label class="collapsible" ng-modal=collapse ng-click="collapse = collapse == true?false:true">
+                Deviation Details <strong>{{deviation.IS_SUBMIT == 'Y' ? '(Submitted)' : '(Pending)' }}</strong>
+                <span class="collapsible-icon">{{collapse==true?'-':'+'}}</span>
+            </label>
+            <div class="collapse-body" ng-show=collapse>
+                @await Html.PartialAsync("../_DeviationDetails.cshtml")
+            </div>
+        </div>
+
+        <div class="collapsible-container mt-3">
+            <label class="collapsible" ng-modal=rCollapse ng-click="rCollapse = rCollapse == true?false:true">
+                Initial Assessment <strong>{{ initialAssessment.STATUS == 'Close with Comments' ? '(Closed)' : (initialAssessment.IS_SUBMIT == 'Y' ? '(Submitted)' : '(Pending)') }}</strong>
+                <span class="collapsible-icon">{{rCollapse==true?'-':'+'}}</span>
+            </label>
+            <div class="collapse-body" ng-show=rCollapse>
+                @await Html.PartialAsync("../_InitialAssessment.cshtml")
+            </div>
+        </div>
+
+         <div class="collapsible-container mt-3">
+            <label class="collapsible" ng-modal=irCollapse ng-click="irCollapse = irCollapse == true?false:true">
+                Investigation & CAPA
+                <strong>
+                    {{investigation.IS_SUBMIT == 'Y' ? ' (Submitted)' : ' (Pending)'}}
+                </strong>
+                <span class="collapsible-icon">{{irCollapse==true?'-':'+'}}</span>
+            </label>
+            <div class="collapse-body" ng-show=irCollapse>
+                @await Html.PartialAsync("../_InvestigationCAPA.cshtml")
+            </div>
+        </div>
+        
+        <div class="collapsible-container mt-3">
+            <label class="collapsible" ng-modal=iCollapse ng-click="iCollapse = iCollapse == true?false:true">
+                Functional Approval
+                @* <strong>
+                    {{(functionalApproval[0]?.STATUS == 'Close with Comments' || functionalApproval[0]?.STATUS == 'Close with Comments') ? '': (functionalApproval[0]?.IS_SUBMIT == 'Y' ? ' (Submitted)' : ' (Pending)') }}
+                </strong> *@
+                <span class="collapsible-icon">{{iCollapse==true?'-':'+'}}</span>
+            </label>
+            <div class="collapse-body" ng-show=iCollapse>
+                @await Html.PartialAsync("../_FunctionalApproval.cshtml")
+            </div>
+        </div>
+
+        <div class="collapsible-container mt-3">
+            <label class="collapsible" ng-modal=ijCollapse ng-click="ijCollapse = ijCollapse == true?false:true">
+                Quality Approval
+                <strong>
+                    {{qualityApproval.IS_SUBMIT == 'Y' ? ' (Submitted)' : ' (Pending)' }}
+                </strong>
+                <span class="collapsible-icon">{{ijCollapse==true?'-':'+'}}</span>
+            </label>
+            <div class="collapse-body" ng-show=ijCollapse>
+                @await Html.PartialAsync("../_QualityApproval.cshtml")
+            </div>
+        </div>
+
+        <div class="collapsible-container mt-3">
+            <label class="collapsible" ng-modal=kCollapse ng-click="kCollapse = kCollapse == true?false:true">
+                CAPA Execution
+                <strong>
+                    {{finalReview.IS_SUBMIT == 'Y' ? ' (Submitted)' : ' (Pending)' }}
+                </strong>
+                <span class="collapsible-icon">{{kCollapse==true?'-':'+'}}</span>
+            </label>
+            <div class="collapse-body" ng-show=kCollapse>
+                @await Html.PartialAsync("../_CapaExecution.cshtml")
+            </div>
+        </div>
+
+        <div class="collapsible-container mt-3 mb-3">
+            <label class="collapsible" ng-modal=lcollapse ng-click="lcollapse = lcollapse == true?false:true">
+                QA Final Review 
+                <strong>{{finalApproval.IS_SUBMIT == 'Y' ? '(Submitted)' : '(Pending)' }}</strong>
+                <span class="collapsible-icon">{{lcollapse==true?'-':'+'}}</span>
+            </label>
+            <div class="collapse-body" ng-show=lcollapse>
+                @await Html.PartialAsync("../_FinalApproval.cshtml")
+            </div>
+        </div>
+        @*
+        <div class="collapsible-container mt-3">
+            <label class="collapsible" ng-modal=capaCollapse ng-click="capaCollapse = capaCollapse == true?false:true">
+                CAPA <strong>
+                    {{(initialAssessment.STATUS == 'Close with Comments' || initialReview.STATUS == 'Close with Comments') ? '': (investigation.IS_SUBMIT == 'Y' ? ' (Submitted)' : ' (Pending)') }}
+                </strong>
+                <span class="collapsible-icon">{{capaCollapse==true?'-':'+'}}</span>
+            </label>
+            <div class="collapse-body" ng-show=capaCollapse>
+                @await Html.PartialAsync("../_CAPA.cshtml")
+            </div>
+        </div>
+
+        <div class="collapsible-container mt-3">
+            <label class="collapsible" ng-modal=faCollapse ng-click="faCollapse = faCollapse == true?false:true">
+                Functional Approval
+                <span class="collapsible-icon">{{faCollapse==true?'-':'+'}}</span>
+            </label>
+            <div class="collapse-body" ng-show=faCollapse>
+                @await Html.PartialAsync("../_FunctionalApproval.cshtml")
+            </div>
+        </div>
+
+        <div class="collapsible-container mt-3 mb-3">
+            <label class="collapsible" ng-modal=qaCollapse ng-click="qaCollapse = qaCollapse == true?false:true">
+                Quality Approval
+                <strong>
+                    {{(initialAssessment.STATUS == 'Close with Comments' || initialReview.STATUS == 'Close with Comments')? '': (qualityApproval.IS_SUBMIT == 'Y' ? ' (Submitted)' : ' (Pending)')}}
+                </strong>
+                <span class="collapsible-icon">{{qaCollapse==true?'-':'+'}}</span>
+            </label>
+            <div class="collapse-body" ng-show=qaCollapse>
+                @await Html.PartialAsync("../_QualityApproval.cshtml")
+            </div>
+        </div>
+
+
+        <div class="collapsible-container mt-3 mb-3">
+            <label class="collapsible" ng-modal=csCollapse ng-click="csCollapse = csCollapse == true?false:true">
+                CAPA Status Review
+                <strong>
+                    {{(initialAssessment.STATUS == 'Close with Comments' || initialReview.STATUS == 'Close with Comments') ? '': (capaStatus.IS_SUBMIT == 'Y' ? '(Closed)' : '(Pending)')}}
+                </strong>
+                <span class="collapsible-icon">{{csCollapse==true?'-':'+'}}</span>
+            </label>
+            <div class="collapse-body" ng-show=csCollapse>
+                @await Html.PartialAsync("../_CapaStatusReview.cshtml")
+            </div>
+        </div> *@
+
+    </fieldset>
+
+    @*    <partial name="~/Views/Shared/_Loader.cshtml" ng-show="showloader" ></partial>*@
+    <div ng-show="showLoader" style="margin: 0px; padding: 0px; position: fixed; right: 0px; top: 0px; width: 100%; height: 100%; background-color: rgb(102, 102, 102); z-index: 30001; opacity: 0.8;">
+        <img src="~/img/loading.gif" alt="loading" style="width:100%;height:100%" />
+    </div>
+    <script src="~/scriptsng/deviation/deviationstatus/deviationstatusctrl.js?v=@buildNumber"></script>
+    <script src="~/scriptsng/deviation/deviationstatus/deviationstatusservice.js?v=@buildNumber"></script>
+    <script src="~/ScriptsNg/Services/permissionProvider.js"></script>
+    <script src="~/ScriptsNg/Deviation/FilterService.js"></script>
+    @*<script src="~/ScriptsNg/Security/Notification/Service/LiveNotificationServices.js"></script>*@
+    <script src="~/ScriptsNg/Services/gridRegistrationService.js"></script>
+    <script src="~/Design/vendor/select2/dist/js/select2.min.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $(".select2-single").select2({
+                placeholder: "Select...."
+            });
+        });
+    </script>
+</div>

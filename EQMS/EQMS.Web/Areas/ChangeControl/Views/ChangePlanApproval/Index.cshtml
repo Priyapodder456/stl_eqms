@@ -1,0 +1,241 @@
+﻿@using System.Reflection
+
+@{
+    var buildNumber = Assembly.GetEntryAssembly().GetName().Version.ToString();
+    ViewData["Title"] = "Quality Approval"; 
+    Layout = "_Layout";
+}
+<link href="/Design/vendor/select2/dist/css/select2.min.css" rel="stylesheet" type="text/css">
+<div class="container-fluid" id="container-wrapper" ng-app="ngApp" ng-controller="ngGridCtrl">
+    <div ng-show="!listBlockShow">
+        <div class="d-sm-flex align-items-center justify-content-between mb-4 sm-breadcrumb">
+            <h4 class="h3 mb-0 text-gray-600">
+                @ViewData["Title"]?.ToString()
+
+                <span ng-show="model.IS_SUBMIT != undefined">
+                    <strong>({{model.IS_SUBMIT == 'Y'? 'Submitted': 'Draft'}})</strong>
+                </span>
+
+            </h4>
+            <ol class="breadcrumb">
+                <li>
+                    <button class="breadcrumb-button btn btn-danger mb-1" ng-click="ClearForm()">Reset</button>
+                </li>
+                <li ng-show="!(model.IS_SUBMIT =='Y')">
+                    <button class="breadcrumb-button btn btn-success mb-1" type="button" name="btnSubmit" ng-click="SaveData()">{{SaveBtnText}}</button>
+                </li>
+                <li ng-hide="model.CHANGE_PLAN_APPROVAL_ID == 0 || model.IS_SUBMIT == 'Y'">
+                    <button class="breadcrumb-button btn btn-warning mb-1" type="button" name="btnSubmit" ng-click="Submit()">Submit</button>
+                </li>
+                <li ng-show="model.CHANGE_PLAN_APPROVAL_ID !== 0">
+                    <button class="breadcrumb-button btn  btn-info mb-1" ng-click="Print()">Print</button>
+                </li>
+                <li>
+                    <button class="breadcrumb-button btn btn-primary mb-1" ng-click="Search()">Search</button>
+                </li>
+            </ol>
+        </div>
+        <fieldset style="margin-top:10px;">
+            <div class="row" style="margin:10px">
+                <div class="col-md-8 space-bottom">
+                    <label for="CC_RAISE_NO">CC Record No<sup class="text-danger">*</sup></label>
+                    <select class="form-control" ng-change="OnRaiseChange()" name="CC_RAISE_NO" ng-model="model.CC_RAISE_NO" style="width:100%">
+                        <option ng-repeat="item in FuncApprovalCC" value="{{item.CC_RAISE_NO}}" ng-selected="item.CC_RAISE_NO == model.CC_RAISE_NO">
+                            {{item.CC_RAISE_NO}} -- {{item.CC_TITLE}}
+                        </option>
+                    </select>
+                </div>
+                <div class="col-4">
+                    <label for="RAISE_DATE">Raise Date</label>
+                    <input class="form-control" type="text" readonly ng-model="FuncApprovalCC.CC_RAISE_DATE_VW" disabled />
+                </div>
+            </div>
+
+            <div class="col-md-12 mt-2">
+                <ul class="tabs m-0">
+                    <li class="active-tab"><strong class="m-2">Raise Change</strong></li>
+                    <li><strong class="m-2">Review of Proposed Change</strong></li>
+                    <li><strong class="m-2">Impact Assessment</strong></li>
+                    <li><strong class="m-2">Change Plan</strong></li>
+                    <li><strong class="m-2">Change Plan Functional Approval</strong></li>
+                    @* <li ng-hide="!PlanApproval.CHANGE_PLAN_APPROVAL_ID"><strong class="m-2">Change Plan Approval</strong></li> *@
+                </ul>
+                <ul class="tabs-content m-0">
+                    <li class="active-tab">
+                        @await Html.PartialAsync("../_RaiseChange.cshtml")
+                    </li>
+                    <li>
+                        @await Html.PartialAsync("../_ReviewChange.cshtml")
+                    </li>
+                    <li>
+                        @await Html.PartialAsync("../_ImpactAssessment.cshtml")
+                    </li>
+                    <li>
+                        @await Html.PartialAsync("../_ChangePlan.cshtml")
+                    </li>
+                    <li>
+                        @await Html.PartialAsync("../_ChangePlanFunctionalApproval.cshtml")
+                    </li>
+                    @* <li ng-hide="!PlanApproval.CHANGE_PLAN_APPROVAL_ID">
+                    @await Html.PartialAsync("../_ChangePlanApproval.cshtml")
+                    </li> *@
+                </ul>
+            </div>
+
+            @*  <div class="collapsible-container mt-3 mb-3">
+            <div class="row">
+            <div class="col-2">
+            <label class="collapsible" ng-modal=collapse[0] ng-click="SelectTab(0)">
+            Raise Change
+            <span class="collapsible-icon">{{collapse[0]==true?'-':'+'}}</span>
+            </label>
+            </div>
+            <div class="col-2">
+            <label class="collapsible" ng-modal="collapse[1]" ng-click="SelectTab(1)">
+            Change Review
+            <span class="collapsible-icon">{{collapse[1]==true?'-':'+'}}</span>
+            </label>
+            </div>
+            <div class="col-3">
+            <label class="collapsible" ng-modal="collapse[2]" ng-click="SelectTab(2)">
+            Impact Assessment
+            <span class="collapsible-icon">{{collapse[2]==true?'-':'+'}}</span>
+            </label>
+            </div>
+            <div class="col-2">
+            <label class="collapsible" ng-modal="collapse[3]" ng-click="SelectTab(3)">
+            Change Plan
+            <span class="collapsible-icon">{{collapse[3]==true?'-':'+'}}</span>
+            </label>
+            </div>
+            <div class="col-3">
+            <label class="collapsible" ng-modal="collapse[4]" ng-click="SelectTab(4)">
+            Change Plan Functional Approval
+            <span class="collapsible-icon">{{collapse[4]==true?'-':'+'}}</span>
+            </label>
+            </div>
+            </div>
+
+            <div class="collapse-body" ng-show="collapse[0]">
+            @await Html.PartialAsync("../_RaiseChange.cshtml")
+            </div>
+
+            <div class="collapse-body" ng-show="collapse[1]">
+            @await Html.PartialAsync("../_ReviewChange.cshtml")
+            </div>
+
+            <div class="collapse-body" ng-show="collapse[2]">
+            @await Html.PartialAsync("../_ImpactAssessment.cshtml")
+            </div>
+
+            <div class="collapse-body" ng-show="collapse[3]">
+            @await Html.PartialAsync("../_ChangePlan.cshtml")
+            </div>
+            <div class="collapse-body" ng-show="collapse[4]">
+            @await Html.PartialAsync("../_ChangePlanFunctionalApproval.cshtml")
+            </div>
+            </div>
+            *@
+            <div class="col-md-12 space-bottom">
+                <div class="row">
+                    <div class="col-md-6">
+                        <label for="COMMENT">
+                            Quality Approval Comment<sup class="text-danger">*</sup>
+                        </label>
+                    </div>
+                </div>
+
+                <textarea class="form-control" ng-model="model.QUALITY_APPROVAL_COMMENT" rows="8"></textarea>
+            </div>
+
+
+            <div class="col-md-6">
+                <div class="row mb-1">
+                    <div class="col-md-3"><label>Status<sup class="text-danger">*</sup></label></div>
+                    <div class="col-md-6">
+                        <select class="form-control" name="QUALITY_APPROVAL_STATUS" ng-model="model.QUALITY_APPROVAL_STATUS" style="width:100%">
+                            <option ng-repeat="item in Statuses" value="{{item}}" ng-selected="item == model.QUALITY_APPROVAL_STATUS">
+                                {{item}}
+                            </option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12">
+                <div class="row">
+                    <div class="col-md-6 space-bottom">
+                        <div class="row">
+                            <label class="col-3">
+                                <span class="float-left">Comment By</span>
+                            </label>
+                            <div class="col-6">
+                                <input type="text" class="form-control" ng-model="model.COMMENT_BY" disabled />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 space-bottom">
+                        <div class="row">
+                            <label class="col-5" for="COMMENT_DATE_VW">
+                                <span class="float-right">Comment Date</span>
+                            </label>
+                            <div class="col-7 simple-date2">
+                                <div class="input-group date">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="fas fa-calendar"></i></span>
+                                    </div>
+                                    <input type="text" class="form-control" ng-model="model.CHANGE_PLAN_APPROVAL_DATE_VW" readonly>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+    </div>
+    <div ng-show="listBlockShow">
+        <div class="d-sm-flex align-items-center justify-content-between mb-4 sm-breadcrumb">
+            <h4 class="h3 mb-0 text-gray-600">
+                Change Plan Approval List
+            </h4>
+            <ol class="breadcrumb">
+                <li><button class="breadcrumb-button btn  btn-danger mb-1" ng-click="BackToForm()">Back</button></li>
+            </ol>
+        </div>
+        <fieldset style="margin-top:15px;">
+            <legend style="width:200px">List</legend>
+            <div class="container-fluid">
+                @await Html.PartialAsync("../_FilterPanel.cshtml")
+            </div>
+            <div class="row" style="height: 72vh;">
+                <div class="col-lg-12 mb-4">
+                    <div class="card" style="margin:20px">
+                        <div ui-grid="gridOptionsList" ui-grid-exporter ui-grid-auto-fit-columns ui-grid-resize-columns ui-grid-auto-resize
+                             style="font-family: 'Open Sans', Arial, sans-serif; color: #252222 !important; height: 67vh;" class="grid">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+    </div>
+    <div ng-show="showLoader" style="margin: 0px; padding: 0px; position: fixed; right: 0px; top: 0px; width: 100%; height: 100%; background-color: rgb(102, 102, 102); z-index: 30001; opacity: 0.8;">
+        <img src="~/img/loading.gif" alt="loading" style="width:100%;height:100%" />
+    </div>
+
+    <script src="~/scriptsng/changecontrol/changeplanapproval/changeplanapprovalCtrl.js?v=@buildNumber"></script>
+    <script src="~/scriptsng/changecontrol/changeplanapproval/changeplaneapprovalservice.js?v=@buildNumber"></script>
+
+    <script src="~/ScriptsNg/Services/permissionProvider.js?v=@buildNumber"></script>
+    <script src="~/scriptsng/changecontrol/filterservice.js"></script>
+    @*<script src="~/ScriptsNg/Security/Notification/Service/LiveNotificationServices.js"></script>*@
+    <script src="~/ScriptsNg/Services/gridRegistrationService.js"></script>
+    @* <script src="~/Design/vendor/select2/dist/js/select2.min.js"></script> *@
+    @* <script type="text/javascript">
+    $(document).ready(function () {
+    $(".select2-single").select2({
+    placeholder: "Select...."
+    });
+    });
+    </script>*@
+</div>
+<script src="~/scriptsng/directives/enterpress.js"></script>

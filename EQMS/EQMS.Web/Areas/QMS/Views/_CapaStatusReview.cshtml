@@ -1,0 +1,66 @@
+﻿<div class="col-12 mt2">
+    <label>Review Result</label>
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped" style="border: 1px solid #367288 !important;">
+            <thead>
+                <tr>
+                    <th style="border: 1px solid #999">Action Type</th>
+                    <th style="border: 1px solid #999">Action</th>
+                    <th style="border: 1px solid #999">Responsibility</th>
+                    <th style="border: 1px solid #999">Target Date</th>
+                    <th style="border: 1px solid #999">Review Comment</th>
+                    <th style="border: 1px solid #999">Status</th>
+                    <th style="border: 1px solid #999">Closer Date</th>
+                    <th style="border: 1px solid #999">Remarks</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-repeat="item in capaStatus">
+                    <td style="border: 1px solid #999"><b>{{item.TYPE == "ca"? "Corrective Action": "Preventive Action"}}</b></td>
+                    <td style="border: 1px solid #999">{{item.ACTION}}</td>
+                    <td style="border: 1px solid #999">{{item.RESPONSIBILITY_NAME}}</td>
+                    <td style="border: 1px solid #999">{{item.TARGET_DATE}}</td>
+                    <td style="border: 1px solid #999">{{item.REVIEW_COMMENT}}</td>
+                    <td style="border: 1px solid #999">{{item.STATUS}}</td>
+                    <td style="border: 1px solid #999">{{item.CLOSER_DATE}}</td>
+                    <td style="border: 1px solid #999">{{item.REMARKS}}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="row m-2">
+        <div class="col-md-6 space-bottom">
+            <label for="REVIEWED_BY_NAME">
+                <span class="float-left">Reviewed By</span>
+            </label>
+            <input type="text" class="form-control" ng-model="capaStatusReview.UPDATED_BY_NAME" disabled />
+        </div>
+        <div class="col-md-6 space-bottom">
+            <label for="REVIEWED_DATE">
+                <span class="float-right">Reviewed Date</span>
+            </label>
+            <input type="text" class="form-control" ng-model="capaStatusReview.REVIEW_DATE" disabled />
+        </div>
+    </div>
+
+    <div class="col-md-12 space-bottom">
+        <div class="row">
+            <div class="col-md-1">
+                <label for="files">Attachment</label>
+            </div>
+            <div class="col-md-11">
+                <div id="attachments" class="attachment-links">
+                    <div class="row attachment-container">
+                        <div class="col-md-12 d-flex">
+                            <div class="attachment" ng-repeat="e in complaint.Attachments | filter: {ATTACHMENT_FROM: 'CAPA'}">
+                                <a href={{e.ATTACHMENT_LINK}} target="_blank">{{e.ATTACHMENT_NAME}}</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,98 @@
+﻿@model List<EQMS.Domain.ViewModels.DashboardStatsVM>;
+@* @using Microsoft.AspNetCore.Http
+@using EQMS.Domain.Entities;
+@using System.Text.Json
+@using EQMS.Domain.ViewModels.Security *@
+
+@{
+    ViewData["Title"] = "Home Page";
+    Layout = "_Layout";
+
+    // MenuDistribution menus = new MenuDistribution();
+    // menus.PermittedMenus = new List<PermittedMenu>();
+    // menus.PermittedModules = new List<PermittedModule>();
+    // string data = Context.Session.GetString("RolePermission");
+    // if (data != null)
+    // {
+    //     menus = JsonSerializer.Deserialize<MenuDistribution>(data);
+    // }
+    // else
+    // {
+    //     Context.Response.Redirect("/Security/Login/Index");
+    // }
+}
+
+<div class="text-center">
+    <h1 class="display-4">Electronic Quality Management System</h1>
+    <h3>(Deviation Dashboard)</h3>
+    <div class="container mt-3">
+
+        <div class="row" style="margin-top:10px">
+            @* Deviation Raise *@
+            @if (Model.Any(e => e.Link == "/Deviation/RaiseDeviation/Index"))
+            {
+                <div class="col-lg-3 col-6 mb-3">
+                    <div class="small-box targetBlock" style=" background-color: #38768E">
+                        <table class="table" style="margin-bottom:-5px;color:white">
+                            <tr>
+                                <th colspan="2" class="text-center font-weight-bold">
+                                    <a href="/Deviation/RaiseDeviation/Index">Deviation Raise</a>
+                                </th>
+                            </tr>
+                            <tr>
+                                <td class="text-left"><a href="/Deviation/RaiseDeviation/Index?submit_status=draft" class="text-white">Draft:</a></td>
+                                <td><a href="/Deviation/RaiseDeviation/Index?submit_status=draft" class="text-white">@Model[0].Draft</a></td>
+                            </tr>
+                            <tr>
+                                <td class="text-left"><a href="/Deviation/RaiseDeviation/Index?submit_status=submitted" class="text-white">Submitted:</a></td>
+                                <td><a href="/Deviation/RaiseDeviation/Index?submit_status=submitted" class="text-white">@Model[0].Submitted</a></td>
+                            </tr>
+                            <tr>
+                                <td class="text-left"><a href="/Deviation/RaiseDeviation/Index?submit_status=all" class="text-white">Total:</a></td>
+                                <td><a href="/Deviation/RaiseDeviation/Index?submit_status=all" class="text-white">@(Model[0].Draft + Model[0].Submitted)</a></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            }
+
+            @foreach (var item in Model.Where(e => e.Link != "/Deviation/RaiseDeviation/Index"))
+            {
+                <div class="col-lg-3 col-6 mb-3">
+                    <div class="small-box targetBlock" style=" background-color: #38768E">
+                        <table class="table" style="margin-bottom:-5px;color:white">
+                            <tr>
+                                <th colspan="2" class="text-center font-weight-bold">
+                                    <a href="@item.Link">@item.Title</a>
+                                </th>
+                            </tr>
+                            <tr>
+                                <td class="text-left"><a href="@item.Link" class="text-white">Pending:</a></td>
+                                <td><a href="@item.Link" class="text-white">@item.Pending</a></td>
+                            </tr>
+                            <tr>
+                                <td class="text-left"><a href='@(item.Link + "?submit_status=draft")' class="text-white">Draft:</a></td>
+                                <td><a href='@(item.Link + "?submit_status=draft")' class="text-white">@item.Draft</a></td>
+                            </tr>
+                            <tr>
+                                <td class="text-left"><a href='@(item.Link + "?submit_status=submitted")' class="text-white">Submitted:</a></td>
+                                <td><a href='@(item.Link + "?submit_status=submitted")' class="text-white">@item.Submitted</a></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            }
+
+        </div>
+    </div>
+
+    <br />
+    <br />
+    <br />
+    <br />
+    <br />
+    <br />
+    <br />
+    <br />
+
+</div>

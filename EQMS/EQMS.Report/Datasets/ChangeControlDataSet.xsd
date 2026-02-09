@@ -1,0 +1,115 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="ChangeControlDataSet" targetNamespace="http://tempuri.org/ChangeControlDataSet.xsd" xmlns:mstns="http://tempuri.org/ChangeControlDataSet.xsd" xmlns="http://tempuri.org/ChangeControlDataSet.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="ChangeControlDataSet" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="ChangeControlDataSet" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="ChangeControlDataSet">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="CC_RAISE" msprop:Generator_RowEvHandlerName="CC_RAISERowChangeEventHandler" msprop:Generator_RowDeletedName="CC_RAISERowDeleted" msprop:Generator_RowDeletingName="CC_RAISERowDeleting" msprop:Generator_RowEvArgName="CC_RAISERowChangeEvent" msprop:Generator_TablePropName="CC_RAISE" msprop:Generator_RowChangedName="CC_RAISERowChanged" msprop:Generator_UserTableName="CC_RAISE" msprop:Generator_RowChangingName="CC_RAISERowChanging" msprop:Generator_RowClassName="CC_RAISERow" msprop:Generator_TableClassName="CC_RAISEDataTable" msprop:Generator_TableVarName="tableCC_RAISE">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="CC_RAISE_NO" msprop:Generator_ColumnPropNameInTable="CC_RAISE_NOColumn" msprop:Generator_ColumnPropNameInRow="CC_RAISE_NO" msprop:Generator_UserColumnName="CC_RAISE_NO" msprop:Generator_ColumnVarNameInTable="columnCC_RAISE_NO" type="xs:string" minOccurs="0" />
+              <xs:element name="CC_RAISE_DATE" msprop:Generator_ColumnPropNameInTable="CC_RAISE_DATEColumn" msprop:Generator_ColumnPropNameInRow="CC_RAISE_DATE" msprop:Generator_UserColumnName="CC_RAISE_DATE" msprop:Generator_ColumnVarNameInTable="columnCC_RAISE_DATE" type="xs:string" minOccurs="0" />
+              <xs:element name="CC_TITLE" msprop:Generator_ColumnPropNameInTable="CC_TITLEColumn" msprop:Generator_ColumnPropNameInRow="CC_TITLE" msprop:Generator_UserColumnName="CC_TITLE" msprop:Generator_ColumnVarNameInTable="columnCC_TITLE" type="xs:string" minOccurs="0" />
+              <xs:element name="MANUFACTURING_SITE" msprop:Generator_ColumnPropNameInTable="MANUFACTURING_SITEColumn" msprop:Generator_ColumnPropNameInRow="MANUFACTURING_SITE" msprop:Generator_UserColumnName="MANUFACTURING_SITE" msprop:Generator_ColumnVarNameInTable="columnMANUFACTURING_SITE" type="xs:string" minOccurs="0" />
+              <xs:element name="LOCATION_OF_CHANGE" msprop:Generator_ColumnPropNameInTable="LOCATION_OF_CHANGEColumn" msprop:Generator_ColumnPropNameInRow="LOCATION_OF_CHANGE" msprop:Generator_UserColumnName="LOCATION_OF_CHANGE" msprop:Generator_ColumnVarNameInTable="columnLOCATION_OF_CHANGE" type="xs:string" minOccurs="0" />
+              <xs:element name="PRODUCT" msprop:Generator_ColumnPropNameInTable="PRODUCTColumn" msprop:Generator_ColumnPropNameInRow="PRODUCT" msprop:Generator_UserColumnName="PRODUCT" msprop:Generator_ColumnVarNameInTable="columnPRODUCT" type="xs:string" minOccurs="0" />
+              <xs:element name="TYPE_OF_CHANGE" msprop:Generator_ColumnPropNameInTable="TYPE_OF_CHANGEColumn" msprop:Generator_ColumnPropNameInRow="TYPE_OF_CHANGE" msprop:Generator_UserColumnName="TYPE_OF_CHANGE" msprop:Generator_ColumnVarNameInTable="columnTYPE_OF_CHANGE" type="xs:string" minOccurs="0" />
+              <xs:element name="NATURE_OF_CHANGE" msprop:Generator_ColumnPropNameInTable="NATURE_OF_CHANGEColumn" msprop:Generator_ColumnPropNameInRow="NATURE_OF_CHANGE" msprop:Generator_UserColumnName="NATURE_OF_CHANGE" msprop:Generator_ColumnVarNameInTable="columnNATURE_OF_CHANGE" type="xs:string" minOccurs="0" />
+              <xs:element name="DESCRIPTION_OF_THE_CHANGE" msprop:Generator_ColumnPropNameInTable="DESCRIPTION_OF_THE_CHANGEColumn" msprop:Generator_ColumnPropNameInRow="DESCRIPTION_OF_THE_CHANGE" msprop:Generator_UserColumnName="DESCRIPTION_OF_THE_CHANGE" msprop:Generator_ColumnVarNameInTable="columnDESCRIPTION_OF_THE_CHANGE" type="xs:string" minOccurs="0" />
+              <xs:element name="JUSTIFICATION_OF_CHANGS" msprop:Generator_ColumnPropNameInTable="JUSTIFICATION_OF_CHANGSColumn" msprop:Generator_ColumnPropNameInRow="JUSTIFICATION_OF_CHANGS" msprop:Generator_UserColumnName="JUSTIFICATION_OF_CHANGS" msprop:Generator_ColumnVarNameInTable="columnJUSTIFICATION_OF_CHANGS" type="xs:string" minOccurs="0" />
+              <xs:element name="MILESTONE" msprop:Generator_ColumnPropNameInTable="MILESTONEColumn" msprop:Generator_ColumnPropNameInRow="MILESTONE" msprop:Generator_UserColumnName="MILESTONE" msprop:Generator_ColumnVarNameInTable="columnMILESTONE" type="xs:string" minOccurs="0" />
+              <xs:element name="RAISED_BY" msprop:Generator_ColumnPropNameInTable="RAISED_BYColumn" msprop:Generator_ColumnPropNameInRow="RAISED_BY" msprop:Generator_UserColumnName="RAISED_BY" msprop:Generator_ColumnVarNameInTable="columnRAISED_BY" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="CC_REVIEW" msprop:Generator_RowEvHandlerName="CC_REVIEWRowChangeEventHandler" msprop:Generator_RowDeletedName="CC_REVIEWRowDeleted" msprop:Generator_RowDeletingName="CC_REVIEWRowDeleting" msprop:Generator_RowEvArgName="CC_REVIEWRowChangeEvent" msprop:Generator_TablePropName="CC_REVIEW" msprop:Generator_RowChangedName="CC_REVIEWRowChanged" msprop:Generator_UserTableName="CC_REVIEW" msprop:Generator_RowChangingName="CC_REVIEWRowChanging" msprop:Generator_RowClassName="CC_REVIEWRow" msprop:Generator_TableClassName="CC_REVIEWDataTable" msprop:Generator_TableVarName="tableCC_REVIEW">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="REVIEW_COMMENT" msprop:Generator_ColumnPropNameInTable="REVIEW_COMMENTColumn" msprop:Generator_ColumnPropNameInRow="REVIEW_COMMENT" msprop:Generator_UserColumnName="REVIEW_COMMENT" msprop:Generator_ColumnVarNameInTable="columnREVIEW_COMMENT" type="xs:string" minOccurs="0" />
+              <xs:element name="REVIEW_STATUS" msprop:Generator_ColumnPropNameInTable="REVIEW_STATUSColumn" msprop:Generator_ColumnPropNameInRow="REVIEW_STATUS" msprop:Generator_UserColumnName="REVIEW_STATUS" msprop:Generator_ColumnVarNameInTable="columnREVIEW_STATUS" type="xs:string" minOccurs="0" />
+              <xs:element name="REVIEWER" msprop:Generator_ColumnPropNameInTable="REVIEWERColumn" msprop:Generator_ColumnPropNameInRow="REVIEWER" msprop:Generator_UserColumnName="REVIEWER" msprop:Generator_ColumnVarNameInTable="columnREVIEWER" type="xs:string" minOccurs="0" />
+              <xs:element name="COORDINATOR" msprop:Generator_ColumnPropNameInTable="COORDINATORColumn" msprop:Generator_ColumnPropNameInRow="COORDINATOR" msprop:Generator_UserColumnName="COORDINATOR" msprop:Generator_ColumnVarNameInTable="columnCOORDINATOR" type="xs:string" minOccurs="0" />
+              <xs:element name="REVIEW_DATE" msprop:Generator_ColumnPropNameInTable="REVIEW_DATEColumn" msprop:Generator_ColumnPropNameInRow="REVIEW_DATE" msprop:Generator_UserColumnName="REVIEW_DATE" msprop:Generator_ColumnVarNameInTable="columnREVIEW_DATE" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="IMPACT_ASSESSMENT" msprop:Generator_RowEvHandlerName="IMPACT_ASSESSMENTRowChangeEventHandler" msprop:Generator_RowDeletedName="IMPACT_ASSESSMENTRowDeleted" msprop:Generator_RowDeletingName="IMPACT_ASSESSMENTRowDeleting" msprop:Generator_RowEvArgName="IMPACT_ASSESSMENTRowChangeEvent" msprop:Generator_TablePropName="IMPACT_ASSESSMENT" msprop:Generator_RowChangedName="IMPACT_ASSESSMENTRowChanged" msprop:Generator_UserTableName="IMPACT_ASSESSMENT" msprop:Generator_RowChangingName="IMPACT_ASSESSMENTRowChanging" msprop:Generator_RowClassName="IMPACT_ASSESSMENTRow" msprop:Generator_TableClassName="IMPACT_ASSESSMENTDataTable" msprop:Generator_TableVarName="tableIMPACT_ASSESSMENT">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="ASSESSMENT_BY" msprop:Generator_ColumnPropNameInTable="ASSESSMENT_BYColumn" msprop:Generator_ColumnPropNameInRow="ASSESSMENT_BY" msprop:Generator_UserColumnName="ASSESSMENT_BY" msprop:Generator_ColumnVarNameInTable="columnASSESSMENT_BY" type="xs:string" minOccurs="0" />
+              <xs:element name="ASSESSMENT_DATE" msprop:Generator_ColumnPropNameInTable="ASSESSMENT_DATEColumn" msprop:Generator_ColumnPropNameInRow="ASSESSMENT_DATE" msprop:Generator_UserColumnName="ASSESSMENT_DATE" msprop:Generator_ColumnVarNameInTable="columnASSESSMENT_DATE" type="xs:string" minOccurs="0" />
+              <xs:element name="RISK_ASSESSMENT" msprop:Generator_ColumnPropNameInTable="RISK_ASSESSMENTColumn" msprop:Generator_ColumnPropNameInRow="RISK_ASSESSMENT" msprop:Generator_UserColumnName="RISK_ASSESSMENT" msprop:Generator_ColumnVarNameInTable="columnRISK_ASSESSMENT" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="CHANGE_PLAN" msprop:Generator_RowEvHandlerName="CHANGE_PLANRowChangeEventHandler" msprop:Generator_RowDeletedName="CHANGE_PLANRowDeleted" msprop:Generator_RowDeletingName="CHANGE_PLANRowDeleting" msprop:Generator_RowEvArgName="CHANGE_PLANRowChangeEvent" msprop:Generator_TablePropName="CHANGE_PLAN" msprop:Generator_RowChangedName="CHANGE_PLANRowChanged" msprop:Generator_UserTableName="CHANGE_PLAN" msprop:Generator_RowChangingName="CHANGE_PLANRowChanging" msprop:Generator_RowClassName="CHANGE_PLANRow" msprop:Generator_TableClassName="CHANGE_PLANDataTable" msprop:Generator_TableVarName="tableCHANGE_PLAN">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="CHANGE_PLAN_DATE" msprop:Generator_ColumnPropNameInTable="CHANGE_PLAN_DATEColumn" msprop:Generator_ColumnPropNameInRow="CHANGE_PLAN_DATE" msprop:Generator_UserColumnName="CHANGE_PLAN_DATE" msprop:Generator_ColumnVarNameInTable="columnCHANGE_PLAN_DATE" type="xs:string" minOccurs="0" />
+              <xs:element name="RISK_ASSESSMENT_COMMENT" msprop:Generator_ColumnPropNameInTable="RISK_ASSESSMENT_COMMENTColumn" msprop:Generator_ColumnPropNameInRow="RISK_ASSESSMENT_COMMENT" msprop:Generator_UserColumnName="RISK_ASSESSMENT_COMMENT" msprop:Generator_ColumnVarNameInTable="columnRISK_ASSESSMENT_COMMENT" type="xs:string" minOccurs="0" />
+              <xs:element name="QUALITY_APPROVER" msprop:Generator_ColumnPropNameInTable="QUALITY_APPROVERColumn" msprop:Generator_ColumnPropNameInRow="QUALITY_APPROVER" msprop:Generator_UserColumnName="QUALITY_APPROVER" msprop:Generator_ColumnVarNameInTable="columnQUALITY_APPROVER" type="xs:string" minOccurs="0" />
+              <xs:element name="ACTION_COMPLETION_DATE" msprop:Generator_ColumnPropNameInTable="ACTION_COMPLETION_DATEColumn" msprop:Generator_ColumnPropNameInRow="ACTION_COMPLETION_DATE" msprop:Generator_UserColumnName="ACTION_COMPLETION_DATE" msprop:Generator_ColumnVarNameInTable="columnACTION_COMPLETION_DATE" type="xs:string" minOccurs="0" />
+              <xs:element name="PLANNED_BY" msprop:Generator_ColumnPropNameInTable="PLANNED_BYColumn" msprop:Generator_ColumnPropNameInRow="PLANNED_BY" msprop:Generator_UserColumnName="PLANNED_BY" msprop:Generator_ColumnVarNameInTable="columnPLANNED_BY" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="ChangePlanSummary" msprop:Generator_RowEvHandlerName="ChangePlanSummaryRowChangeEventHandler" msprop:Generator_RowDeletedName="ChangePlanSummaryRowDeleted" msprop:Generator_RowDeletingName="ChangePlanSummaryRowDeleting" msprop:Generator_RowEvArgName="ChangePlanSummaryRowChangeEvent" msprop:Generator_TablePropName="ChangePlanSummary" msprop:Generator_RowChangedName="ChangePlanSummaryRowChanged" msprop:Generator_UserTableName="ChangePlanSummary" msprop:Generator_RowChangingName="ChangePlanSummaryRowChanging" msprop:Generator_RowClassName="ChangePlanSummaryRow" msprop:Generator_TableClassName="ChangePlanSummaryDataTable" msprop:Generator_TableVarName="tableChangePlanSummary">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="ACTION" msprop:Generator_ColumnPropNameInTable="ACTIONColumn" msprop:Generator_ColumnPropNameInRow="ACTION" msprop:Generator_UserColumnName="ACTION" msprop:Generator_ColumnVarNameInTable="columnACTION" type="xs:string" minOccurs="0" />
+              <xs:element name="RESPONSIBILITY" msprop:Generator_ColumnPropNameInTable="RESPONSIBILITYColumn" msprop:Generator_ColumnPropNameInRow="RESPONSIBILITY" msprop:Generator_UserColumnName="RESPONSIBILITY" msprop:Generator_ColumnVarNameInTable="columnRESPONSIBILITY" type="xs:string" minOccurs="0" />
+              <xs:element name="TARGET_DATE" msprop:Generator_ColumnPropNameInTable="TARGET_DATEColumn" msprop:Generator_ColumnPropNameInRow="TARGET_DATE" msprop:Generator_UserColumnName="TARGET_DATE" msprop:Generator_ColumnVarNameInTable="columnTARGET_DATE" type="xs:string" minOccurs="0" />
+              <xs:element name="STATUS" msprop:Generator_ColumnPropNameInTable="STATUSColumn" msprop:Generator_ColumnPropNameInRow="STATUS" msprop:Generator_UserColumnName="STATUS" msprop:Generator_ColumnVarNameInTable="columnSTATUS" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="CHANGE_PLAN_APPROVAL" msprop:Generator_RowEvHandlerName="CHANGE_PLAN_APPROVALRowChangeEventHandler" msprop:Generator_RowDeletedName="CHANGE_PLAN_APPROVALRowDeleted" msprop:Generator_RowDeletingName="CHANGE_PLAN_APPROVALRowDeleting" msprop:Generator_RowEvArgName="CHANGE_PLAN_APPROVALRowChangeEvent" msprop:Generator_TablePropName="CHANGE_PLAN_APPROVAL" msprop:Generator_RowChangedName="CHANGE_PLAN_APPROVALRowChanged" msprop:Generator_UserTableName="CHANGE_PLAN_APPROVAL" msprop:Generator_RowChangingName="CHANGE_PLAN_APPROVALRowChanging" msprop:Generator_RowClassName="CHANGE_PLAN_APPROVALRow" msprop:Generator_TableClassName="CHANGE_PLAN_APPROVALDataTable" msprop:Generator_TableVarName="tableCHANGE_PLAN_APPROVAL">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="APPROVAL_DATE" msprop:Generator_ColumnPropNameInTable="APPROVAL_DATEColumn" msprop:Generator_ColumnPropNameInRow="APPROVAL_DATE" msprop:Generator_UserColumnName="APPROVAL_DATE" msprop:Generator_ColumnVarNameInTable="columnAPPROVAL_DATE" type="xs:string" minOccurs="0" />
+              <xs:element name="APPROVER" msprop:Generator_ColumnPropNameInTable="APPROVERColumn" msprop:Generator_ColumnPropNameInRow="APPROVER" msprop:Generator_UserColumnName="APPROVER" msprop:Generator_ColumnVarNameInTable="columnAPPROVER" type="xs:string" minOccurs="0" />
+              <xs:element name="APPROVAL_STATUS" msprop:Generator_ColumnPropNameInTable="APPROVAL_STATUSColumn" msprop:Generator_ColumnPropNameInRow="APPROVAL_STATUS" msprop:Generator_UserColumnName="APPROVAL_STATUS" msprop:Generator_ColumnVarNameInTable="columnAPPROVAL_STATUS" type="xs:string" minOccurs="0" />
+              <xs:element name="APPROVAL_COMMENT" msprop:Generator_ColumnPropNameInTable="APPROVAL_COMMENTColumn" msprop:Generator_ColumnPropNameInRow="APPROVAL_COMMENT" msprop:Generator_UserColumnName="APPROVAL_COMMENT" msprop:Generator_ColumnVarNameInTable="columnAPPROVAL_COMMENT" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="IMPLEMENTATION" msprop:Generator_RowEvHandlerName="IMPLEMENTATIONRowChangeEventHandler" msprop:Generator_RowDeletedName="IMPLEMENTATIONRowDeleted" msprop:Generator_RowDeletingName="IMPLEMENTATIONRowDeleting" msprop:Generator_RowEvArgName="IMPLEMENTATIONRowChangeEvent" msprop:Generator_TablePropName="IMPLEMENTATION" msprop:Generator_RowChangedName="IMPLEMENTATIONRowChanged" msprop:Generator_UserTableName="IMPLEMENTATION" msprop:Generator_RowChangingName="IMPLEMENTATIONRowChanging" msprop:Generator_RowClassName="IMPLEMENTATIONRow" msprop:Generator_TableClassName="IMPLEMENTATIONDataTable" msprop:Generator_TableVarName="tableIMPLEMENTATION">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="IMPLEMENTATION_DATE" msprop:Generator_ColumnPropNameInTable="IMPLEMENTATION_DATEColumn" msprop:Generator_ColumnPropNameInRow="IMPLEMENTATION_DATE" msprop:Generator_UserColumnName="IMPLEMENTATION_DATE" msprop:Generator_ColumnVarNameInTable="columnIMPLEMENTATION_DATE" type="xs:string" minOccurs="0" />
+              <xs:element name="QUALITY_APPROVER" msprop:Generator_ColumnPropNameInTable="QUALITY_APPROVERColumn" msprop:Generator_ColumnPropNameInRow="QUALITY_APPROVER" msprop:Generator_UserColumnName="QUALITY_APPROVER" msprop:Generator_ColumnVarNameInTable="columnQUALITY_APPROVER" type="xs:string" minOccurs="0" />
+              <xs:element name="IMPLEMENTED_BY" msprop:Generator_ColumnPropNameInTable="IMPLEMENTED_BYColumn" msprop:Generator_ColumnPropNameInRow="IMPLEMENTED_BY" msprop:Generator_UserColumnName="IMPLEMENTED_BY" msprop:Generator_ColumnVarNameInTable="columnIMPLEMENTED_BY" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="QUALITY_APPROVAL" msprop:Generator_RowEvHandlerName="QUALITY_APPROVALRowChangeEventHandler" msprop:Generator_RowDeletedName="QUALITY_APPROVALRowDeleted" msprop:Generator_RowDeletingName="QUALITY_APPROVALRowDeleting" msprop:Generator_RowEvArgName="QUALITY_APPROVALRowChangeEvent" msprop:Generator_TablePropName="QUALITY_APPROVAL" msprop:Generator_RowChangedName="QUALITY_APPROVALRowChanged" msprop:Generator_UserTableName="QUALITY_APPROVAL" msprop:Generator_RowChangingName="QUALITY_APPROVALRowChanging" msprop:Generator_RowClassName="QUALITY_APPROVALRow" msprop:Generator_TableClassName="QUALITY_APPROVALDataTable" msprop:Generator_TableVarName="tableQUALITY_APPROVAL">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="REVIEW_SUMMARY" msprop:Generator_ColumnPropNameInTable="REVIEW_SUMMARYColumn" msprop:Generator_ColumnPropNameInRow="REVIEW_SUMMARY" msprop:Generator_UserColumnName="REVIEW_SUMMARY" msprop:Generator_ColumnVarNameInTable="columnREVIEW_SUMMARY" type="xs:string" minOccurs="0" />
+              <xs:element name="REVIEW_DATE" msprop:Generator_ColumnPropNameInTable="REVIEW_DATEColumn" msprop:Generator_ColumnPropNameInRow="REVIEW_DATE" msprop:Generator_UserColumnName="REVIEW_DATE" msprop:Generator_ColumnVarNameInTable="columnREVIEW_DATE" type="xs:string" minOccurs="0" />
+              <xs:element name="REVIEW_STATUS" msprop:Generator_ColumnPropNameInTable="REVIEW_STATUSColumn" msprop:Generator_ColumnPropNameInRow="REVIEW_STATUS" msprop:Generator_UserColumnName="REVIEW_STATUS" msprop:Generator_ColumnVarNameInTable="columnREVIEW_STATUS" type="xs:string" minOccurs="0" />
+              <xs:element name="REVIEWER" msprop:Generator_ColumnPropNameInTable="REVIEWERColumn" msprop:Generator_ColumnPropNameInRow="REVIEWER" msprop:Generator_UserColumnName="REVIEWER" msprop:Generator_ColumnVarNameInTable="columnREVIEWER" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="CC_Impact_Assessors" msprop:Generator_RowEvHandlerName="CC_Impact_AssessorsRowChangeEventHandler" msprop:Generator_RowDeletedName="CC_Impact_AssessorsRowDeleted" msprop:Generator_RowDeletingName="CC_Impact_AssessorsRowDeleting" msprop:Generator_RowEvArgName="CC_Impact_AssessorsRowChangeEvent" msprop:Generator_TablePropName="CC_Impact_Assessors" msprop:Generator_RowChangedName="CC_Impact_AssessorsRowChanged" msprop:Generator_RowChangingName="CC_Impact_AssessorsRowChanging" msprop:Generator_TableClassName="CC_Impact_AssessorsDataTable" msprop:Generator_RowClassName="CC_Impact_AssessorsRow" msprop:Generator_TableVarName="tableCC_Impact_Assessors" msprop:Generator_UserTableName="CC_Impact_Assessors">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="EMPLOYEE_NAME" msprop:Generator_ColumnPropNameInRow="EMPLOYEE_NAME" msprop:Generator_ColumnPropNameInTable="EMPLOYEE_NAMEColumn" msprop:Generator_ColumnVarNameInTable="columnEMPLOYEE_NAME" msprop:Generator_UserColumnName="EMPLOYEE_NAME" type="xs:string" minOccurs="0" />
+              <xs:element name="DESIGNATION" msprop:Generator_ColumnPropNameInRow="DESIGNATION" msprop:Generator_ColumnPropNameInTable="DESIGNATIONColumn" msprop:Generator_ColumnVarNameInTable="columnDESIGNATION" msprop:Generator_UserColumnName="DESIGNATION" type="xs:string" minOccurs="0" />
+              <xs:element name="EMAIL" msprop:Generator_ColumnPropNameInRow="EMAIL" msprop:Generator_ColumnPropNameInTable="EMAILColumn" msprop:Generator_ColumnVarNameInTable="columnEMAIL" msprop:Generator_UserColumnName="EMAIL" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

@@ -1,0 +1,15 @@
+D:\projects\eqms\EQMS\EQMS.Domain\bin\Release\net6.0\EQMS.Domain.deps.json
+D:\projects\eqms\EQMS\EQMS.Domain\bin\Release\net6.0\EQMS.Domain.runtimeconfig.json
+D:\projects\eqms\EQMS\EQMS.Domain\bin\Release\net6.0\EQMS.Domain.dll
+D:\projects\eqms\EQMS\EQMS.Domain\bin\Release\net6.0\EQMS.Domain.pdb
+D:\projects\eqms\EQMS\EQMS.Domain\obj\Release\net6.0\EQMS.Domain.csproj.AssemblyReference.cache
+D:\projects\eqms\EQMS\EQMS.Domain\obj\Release\net6.0\EQMS.Domain.GeneratedMSBuildEditorConfig.editorconfig
+D:\projects\eqms\EQMS\EQMS.Domain\obj\Release\net6.0\EQMS.Domain.AssemblyInfoInputs.cache
+D:\projects\eqms\EQMS\EQMS.Domain\obj\Release\net6.0\EQMS.Domain.AssemblyInfo.cs
+D:\projects\eqms\EQMS\EQMS.Domain\obj\Release\net6.0\EQMS.Domain.csproj.CoreCompileInputs.cache
+D:\projects\eqms\EQMS\EQMS.Domain\obj\Release\net6.0\EQMS.Domain.sourcelink.json
+D:\projects\eqms\EQMS\EQMS.Domain\obj\Release\net6.0\EQMS.Domain.dll
+D:\projects\eqms\EQMS\EQMS.Domain\obj\Release\net6.0\refint\EQMS.Domain.dll
+D:\projects\eqms\EQMS\EQMS.Domain\obj\Release\net6.0\EQMS.Domain.pdb
+D:\projects\eqms\EQMS\EQMS.Domain\obj\Release\net6.0\EQMS.Domain.genruntimeconfig.cache
+D:\projects\eqms\EQMS\EQMS.Domain\obj\Release\net6.0\ref\EQMS.Domain.dll

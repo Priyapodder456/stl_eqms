@@ -1,0 +1,61 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.4.33205.214
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "EQMS.Web", "EQMS.Web\EQMS.Web.csproj", "{632A530E-9FC6-47D7-A085-DBE99071AE85}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "EQMS.Domain", "EQMS.Domain\EQMS.Domain.csproj", "{94DCF4E2-1500-4EA1-AB39-491150EE747E}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "EQMS.IOC", "EQMS.IOC\EQMS.IOC.csproj", "{2411045A-1B81-43D2-97CE-0E48F45F9C48}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "EQMS.Service", "EQMS.Service\EQMS.Service.csproj", "{3896ACFD-EF74-4CE5-8441-73756F35344E}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "EQMS.Repository", "EQMS.Repository\EQMS.Repository.csproj", "{6EC682B4-401D-423A-8CE6-150989B705A9}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "EQMS.Utility", "EQMS.Utility\EQMS.Utility.csproj", "{94CA65AC-F3A0-4599-BD71-00BF35324CAE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EQMS.Report", "EQMS.Report\EQMS.Report.csproj", "{E0D71085-F26B-4118-AC51-ACC5592983AC}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{632A530E-9FC6-47D7-A085-DBE99071AE85}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{632A530E-9FC6-47D7-A085-DBE99071AE85}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{632A530E-9FC6-47D7-A085-DBE99071AE85}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{632A530E-9FC6-47D7-A085-DBE99071AE85}.Release|Any CPU.Build.0 = Release|Any CPU
+		{94DCF4E2-1500-4EA1-AB39-491150EE747E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{94DCF4E2-1500-4EA1-AB39-491150EE747E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{94DCF4E2-1500-4EA1-AB39-491150EE747E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{94DCF4E2-1500-4EA1-AB39-491150EE747E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2411045A-1B81-43D2-97CE-0E48F45F9C48}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2411045A-1B81-43D2-97CE-0E48F45F9C48}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2411045A-1B81-43D2-97CE-0E48F45F9C48}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2411045A-1B81-43D2-97CE-0E48F45F9C48}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3896ACFD-EF74-4CE5-8441-73756F35344E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3896ACFD-EF74-4CE5-8441-73756F35344E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3896ACFD-EF74-4CE5-8441-73756F35344E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3896ACFD-EF74-4CE5-8441-73756F35344E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6EC682B4-401D-423A-8CE6-150989B705A9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6EC682B4-401D-423A-8CE6-150989B705A9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6EC682B4-401D-423A-8CE6-150989B705A9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6EC682B4-401D-423A-8CE6-150989B705A9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{94CA65AC-F3A0-4599-BD71-00BF35324CAE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{94CA65AC-F3A0-4599-BD71-00BF35324CAE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{94CA65AC-F3A0-4599-BD71-00BF35324CAE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{94CA65AC-F3A0-4599-BD71-00BF35324CAE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E0D71085-F26B-4118-AC51-ACC5592983AC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E0D71085-F26B-4118-AC51-ACC5592983AC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E0D71085-F26B-4118-AC51-ACC5592983AC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E0D71085-F26B-4118-AC51-ACC5592983AC}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {3797C44D-B7D9-430A-8CCB-C56D02EE6B11}
+	EndGlobalSection
+EndGlobal

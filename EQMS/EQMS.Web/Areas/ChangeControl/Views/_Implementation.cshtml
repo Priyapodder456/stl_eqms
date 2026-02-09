@@ -1,0 +1,57 @@
+﻿<div class="col-12 mt2">
+    <label>Change Plan Status</label>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped" style="border: 1px solid #367288 !important;">
+                <thead>
+                    <tr>
+                        <th>Sl</th>
+                        <th>Action</th>
+                        <th>Responsible</th>
+                        <th>Target Date</th>
+                        <th>Status</th>
+                        <th>Remarks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                <tr ng-repeat="item in changePlanStatus">
+                        <td>{{item.sl}}</td>
+                        <td>{{item.ACTION}}</td>
+                        <td>{{item.RESPONSIBLE}}</td>
+                        <td>{{item.TARGET_DATE}}</td>
+                        <td>{{item.STATUS}}</td>
+                        <td>{{item.REMARKS}}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="row space-bottom">
+            <!-- First set of label and input field -->
+            <div class="col-md-6">
+                <label>Implemented By</label>
+                <input type="text" class="form-control" ng-model="implementation.USER_NAME" id="STATUS" disabled />
+            </div>
+
+            <!-- Second set of label and input field -->
+            <div class="col-md-6">
+                <label>Implementation Date</label>
+                <input type="text" class="form-control" ng-model="implementation.IMPLEMENTATION_DATE_VW" id="IMPLEMENTATION_DATE_VW" disabled />
+            </div>
+        </div>
+    </div>
+    <div class="row attachment-container mt-3">
+        <div class="col-md-12">
+            <div id="attachments" class="attachment-links">
+                <div class="d-flex">
+                    <div class="attachment" ng-repeat="e in implementation.CC_ATTACHMENTs | filter: {ATTACHMENT_FROM: 'Implementation'}">
+                        <a href={{e.ATTACHMENT_LINK}} target="_blank">{{e.ATTACHMENT_NAME}}</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

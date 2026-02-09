@@ -1,0 +1,182 @@
+﻿
+<div class="row">
+    <div class="col-md-12 space-bottom">
+        <div class="row">
+            <div class="col-md-2">
+                <label for="COMPLAINT_NO">Complaint No</label>
+            </div>
+            <div class="col-md-2">
+                <input type="text" class="form-control" ng-model="complaint.COMPLAINT_NO" id="COMPLAINT_NO" disabled />
+            </div>
+
+            <div class="col-md-1">
+                <label for="RAISE_BY" class="float-right">Raise By</label>
+            </div>
+            <div class="col-md-3">
+                <input type="text" class="form-control" ng-model="complaint.RAISE_BY" id="RAISE_BY" disabled />
+            </div>
+
+            <div class="col-md-1 p-0">
+                <label for="ASSIGNED_TO" class="float-right">Assigned To</label>
+            </div>
+            <div class="col-md-3">
+                <input type="text" class="form-control" ng-model="complaint.ASSIGNED_TO" id="ASSIGNED_TO" disabled />
+            </div>
+        </div>
+    </div>
+
+    @* <div class="col-md-6 space-bottom">
+        <div class="row">
+            <div class="col-md-4">
+                <label for="RAISE_BY" class="float-right">Raise By</label>
+            </div>
+            <div class="col-md-8">
+                <input type="text" class="form-control" ng-model="complaint.RAISE_BY" id="RAISE_BY" disabled />
+            </div>
+        </div>
+    </div> *@
+
+    <div class="col-md-12 space-bottom">
+        <div class="row">
+            <div class="col-md-2">
+                <label for="TITLE_OF_COMPLAINT">Title of Complaint</label>
+            </div>
+            <div class="col-md-10">
+                <input type="text" class="form-control" ng-model="complaint.TITLE_OF_COMPLAINT" id="TITLE_OF_COMPLAINT" disabled />
+            </div>
+        </div>
+    </div>
+    
+
+
+    <div class="col-md-8 space-bottom">
+        <div class="row">
+            <div class="col-md-3">
+                <label for="PRODUCT_NAME">Product</label>
+            </div>
+            <div class="col-md-9">
+                <input type="text" class="form-control" ng-model="complaint.PRODUCT_NAME" disabled />
+            </div>
+        </div>
+    </div>
+
+
+    <div class="col-md-4 space-bottom">
+        <div class="row">
+            <div class="col-md-6">
+                <label for="COMPLAINT_DATE">Complaint Entry Date</label>
+            </div>
+            <div class="col-md-6 simple-date2">
+                <div class="input-group date">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text"><i class="fas fa-calendar"></i></span>
+                    </div>
+                    <input type="text" class="form-control" ng-model="complaint.COMPLAINT_DATE" disabled />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 space-bottom">
+        <div class="row">
+            <div class="col-md-6">
+                <label for="BATCH_NO">Batch No</label>
+            </div>
+            <div class="col-md-6">
+                <input type="text" class="form-control" ng-model="complaint.BATCH_NO" id="BATCH_NO" disabled />
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 space-bottom">
+        <div class="row">
+            <div class="col-md-4">
+                <label for="PACK_SIZE">Pack Size</label>
+            </div>
+            <div class="col-md-8">
+                <input type="text" class="form-control" ng-model="complaint.PACK_SIZE" id="PACK_SIZE" disabled />
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 space-bottom">
+        <div class="row">
+            <div class="col-md-6">
+                <label for="COMPLAINT_RECEIVE_DATE">Complaint Recieve Date</label>
+            </div>
+            <div class="col-md-6 simple-date2">
+                <div class="input-group date">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text"><i class="fas fa-calendar"></i></span>
+                    </div>
+                    <input type="text" class="form-control" ng-model="complaint.COMPLAINT_RECEIVE_DATE" disabled />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 space-bottom">
+        <div class="row">
+            <div class="col-md-6">
+                <label for="NATURE_OF_COMPLAINT_CODE">Nature of Complaint</label>
+            </div>
+            <div class="col-md-6">
+                <input type="text" class="form-control" ng-model="complaint.NATURE_OF_COMPLAINT" disabled />
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-8 space-bottom">
+        <div class="row">
+            <div class="col-md-2">
+                <label for="COMPLAINT_RECEIVE_FROM">Receive From</label>
+            </div>
+            <div class="col-md-10">
+                <input type="text" class="form-control" ng-model="complaint.COMPLAINT_RECEIVE_FROM" id="COMPLAINT_RECEIVE_FROM" disabled />
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-12 space-bottom">
+        <div class="row">
+            <div class="col-md-2">
+                <label for="MANUFACTURING_SITE_CODE">Manufacturing Site</label>
+            </div>
+            <div class="col-md-10">
+                <input type="text" class="form-control" ng-model="complaint.MANUFACTURING_SITE" id="MANUFACTURING_SITE" disabled />
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-12 space-bottom">
+        <div class="row">
+            <div class="col-md-2">
+                <label for="COMPLAINT_DETAILS">Complaint Details</label>
+            </div>
+            <div class="col-md-10">
+                <textarea class="form-control" ng-model="complaint.COMPLAINT_DETAILS" id="COMPLAINT_DETAILS" rows="6" disabled></textarea>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="col-md-12 space-bottom">
+        <div class="row">
+            <div class="col-md-2">
+                <label for="files">Attachment</label>
+            </div>
+            <div class="col-md-10">
+                <div id="attachments" class="attachment-links">
+                    <div class="row attachment-container">
+                        <div class="col-md-12 d-flex">
+                            <div class="attachment" ng-repeat="e in complaint.Attachments | filter: {ATTACHMENT_FROM: 'Raise'}">
+                                <a href={{e.ATTACHMENT_LINK}} target="_blank">{{e.ATTACHMENT_NAME}}</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

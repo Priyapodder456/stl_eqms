@@ -1,0 +1,185 @@
+﻿<div>
+    <!-- Deviation No and Raise By -->
+    <div class="col-12 mt-3">
+        <div class="row">
+            <div class="col-6">
+                <label>Deviation No<sup class="text-danger">*</sup></label>
+                <input type="text" class="form-control" ng-model="model.DEVIATION_NO" disabled />
+            </div>
+            <div class="col-6">
+                <label>Raise By</label>
+                <input type="text" class="form-control" ng-model="investigation.RAISE_BY_NAME" disabled />
+            </div>
+        </div>
+    </div>
+
+    <!-- Investigation Details -->
+    <div class="col-12 mt-3">
+        <label class="float-left">Investigation Details<sup class="text-danger">*</sup></label>
+        <textarea class="form-control" ng-model="investigation.INVESTIGATION_DETAILS" id="INVESTIGATION_DETAILS" rows="8" disabled></textarea>
+    </div>
+
+    <!-- Investigation Findings -->
+    <div class="col-12 mt-3">
+        <label class="float-left">Investigation Findings</label>
+        <textarea class="form-control" ng-model="investigation.INVESTIGATION_FINDINGS" id="INVESTIGATION_FINDINGS" rows="8" disabled></textarea>
+    </div>
+
+    <!-- Root Cause Analysis -->
+    <div class="col-12 mt-3">
+        <label class="float-left">Root Cause Analysis</label>
+        <textarea class="form-control" ng-model="investigation.ROOT_CAUSE_ANALYSIS" id="ROOT_CAUSE_ANALYSIS" rows="8" disabled></textarea>
+    </div>
+
+    <!-- Risk Assessment -->
+    <div class="col-12 mt-3">
+        <label class="float-left">Risk Assessment</label>
+        <textarea class="form-control" ng-model="investigation.RISK_ASSESSMENT" id="RISK_ASSESSMENT" rows="8" disabled></textarea>
+    </div>
+
+    <!-- CAPA Plan: Correction -->
+    <div class="col-12 mt-3">
+        <label>Correction</label>
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th style="width: 10%">Sl</th>
+                        <th style="width: 40%">Action</th>
+                        <th style="width: 30%">Responsible Person</th>
+                        <th style="width: 20%">Target Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="item in investigation.qualityActions" ng-if="investigation.qualityActions && investigation.qualityActions.length > 0">
+                        <td>{{$index + 1}}</td>
+                        <td>{{item.ACTION || '&nbsp;'}}</td>
+                        <td>{{item.RESPONSIBILITY_NAME || '&nbsp;'}}</td>
+                        <td>{{item.TARGET_DATE || '&nbsp;'}}</td>
+                    </tr>
+                    <tr ng-if="!investigation.qualityActions || investigation.qualityActions.length === 0">
+                        <td colspan="4" class="text-center">No preventive actions available</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- CAPA Plan: Corrective Action -->
+    <div class="col-12 mt-3">
+        <label>Corrective Action</label>
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th style="width: 10%">Sl</th>
+                        <th style="width: 40%">Action</th>
+                        <th style="width: 30%">Responsible Person</th>
+                        <th style="width: 20%">Target Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="item in investigation.correctiveActions" ng-if="investigation.correctiveActions && investigation.correctiveActions.length > 0">
+                        <td>{{$index + 1}}</td>
+                        <td>{{item.ACTION || '&nbsp;'}}</td>
+                        <td>{{item.RESPONSIBILITY_NAME || '&nbsp;'}}</td>
+                        <td>{{item.TARGET_DATE || '&nbsp;'}}</td>
+                    </tr>
+                    <tr ng-if="!investigation.correctiveActions || investigation.correctiveActions.length === 0">
+                        <td colspan="4" class="text-center">No correction actions available</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- CAPA Plan: Preventive Action -->
+    <div class="col-12 mt-3">
+        <label>Preventive Action</label>
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th style="width: 10%">Sl</th>
+                        <th style="width: 40%">Action</th>
+                        <th style="width: 30%">Responsible Person</th>
+                        <th style="width: 20%">Target Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="item in investigation.preventiveActions" ng-if="investigation.preventiveActions && investigation.preventiveActions.length > 0">
+                        <td>{{$index + 1}}</td>
+                        <td>{{item.ACTION || '&nbsp;'}}</td>
+                        <td>{{item.RESPONSIBILITY_NAME || '&nbsp;'}}</td>
+                        <td>{{item.TARGET_DATE || '&nbsp;'}}</td>
+                    </tr>
+                    <tr ng-if="!investigation.preventiveActions || investigation.preventiveActions.length === 0">
+                        <td colspan="4" class="text-center">No corrective actions available</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Functional Approver -->
+    <div class="col-12 mt-3">
+        <label>Functional Approver</label>
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th style="width: 10%">Sl</th>
+                        <th style="width: 40%">Name</th>
+                        <th style="width: 30%">Designation</th>
+                        <th style="width: 20%">Department</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="item in functionalApprovers" ng-if="functionalApprovers && functionalApprovers.length > 0">
+                        <td>{{$index + 1}}</td>
+                        <td>{{item.EMPLOYEE_NAME || '&nbsp;'}}</td>
+                        <td>{{item.DESIGNATION || '&nbsp;'}}</td>
+                        <td>{{item.DEPARTMENT || '&nbsp;'}}</td>
+                    </tr>
+                    <tr ng-if="!functionalApprovers || functionalApprovers.length === 0">
+                        <td colspan="4" class="text-center">No functional approvers available</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Quality Approver -->
+    <div class="col-12 mt-3">
+        <label>Quality Approver</label>
+        <input type="text" class="form-control" ng-model="investigation.QUALITY_APPROVER_NAME" disabled />
+    </div>
+
+    <!-- Investigation Led By and Completion Date -->
+    <div class="col-12 mt-3">
+        <div class="row">
+            <div class="col-6">
+                <label>Investigation Led By</label>
+                <input type="text" class="form-control" ng-model="investigation.INVESTIGATOR_NAME" disabled />
+            </div>
+            <div class="col-6">
+                <label>Completion Date</label>
+                <input type="text" class="form-control" ng-model="investigation.INVESTIGATION_DATE_VW" disabled />
+            </div>
+        </div>
+    </div>
+
+    <!-- Attachments -->
+    <div class="col-12 mt-3">
+        <label>Attachment</label>
+        <div id="attachments" class="attachment-links">
+            <div class="row attachment-container">
+                <div class="col-md-12 d-flex">
+                    <div class="attachment" ng-repeat="e in model.Attachments">
+                        <a href={{e.ATTACHMENT_LINK}} target="_blank">{{e.ATTACHMENT_NAME}}</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

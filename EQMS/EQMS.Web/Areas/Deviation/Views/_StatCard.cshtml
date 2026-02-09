@@ -1,0 +1,26 @@
+﻿@model EQMS.Domain.ViewModels.DashboardStatsVM
+
+
+<div class="col-lg-3 col-6 mb-3">
+    <div class="small-box targetBlock" style=" background-color: #037B48">
+        <table class="table" style="margin-bottom:-5px;color:white">
+            <tr>
+                <th colspan="2" class="text-center font-weight-bold">
+                    <a href="@Model.Link">@Model.Title</a>
+                </th>
+            </tr>
+            <tr>
+                <td class="text-left"><a href="@Model.Link" class="text-white">Pending:</a></td>
+                <td><a href="@Model.Link" class="text-white">@Model.Pending</a></td>
+            </tr>
+            <tr>
+                <td class="text-left"><a href='@(Model.Link + "?submit_status=draft")' class="text-white">Draft:</a></td>
+                <td><a href='@(Model.Link + "?submit_status=draft")' class="text-white">@Model.Draft</a></td>
+            </tr>
+            <tr>
+                <td class="text-left"><a href='@(Model.Link + "?submit_status=submitted")' class="text-white">Submitted:</a></td>
+                <td><a href='@(Model.Link + "?submit_status=submitted")' class="text-white">@Model.Submitted</a></td>
+            </tr>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,95 @@
+﻿<div class="row mt-3">
+    <div class="col-md-4 space-bottom">
+        <div class="row">
+            <div class="col-md-3">
+                <label for="START_DATE_VW" class="float-right">Start Date</label>
+            </div>
+            <div class="col-md-9 simple-date2">
+                <div class="input-group date">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text"><i class="fas fa-calendar"></i></span>
+                    </div>
+                    <input type="text" class="form-control" ng-model="filterData.START_DATE_VW">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 space-bottom">
+        <div class="row">
+            <div class="col-md-4">
+                <label for="END_DATE_VW" class="float-right">End Date</label>
+            </div>
+            <div class="col-md-8 simple-date2">
+                <div class="input-group date">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text"><i class="fas fa-calendar"></i></span>
+                    </div>
+                    <input type="text" class="form-control" ng-model="filterData.END_DATE_VW">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 space-bottom">
+        <div class="row">
+            <div class="col-md-2">
+                <label for="BRAND_ID" class="float-right">Brand</label>
+            </div>
+            <div class="col-md-10">
+                <select class="select2-single form-control" id="BRAND_ID" required ng-change="OnBrandChange()"
+                        name="BRAND_ID" ng-model="filterData.BRAND_ID" style="width:100%">
+                        <option value="0">All</option>
+                    <option ng-repeat="item in brands" value="{{item.BRAND_ID}}" ng-selected="item.BRAND_ID == filterData.BRAND_ID">{{item.BRAND_NAME}}</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 space-bottom">
+        <div class="row">
+            <div class="col-md-3">
+                <label for="PRODUCT_CODE" class="float-right">Product</label>
+            </div>
+            <div class="col-md-9">
+                <select class="select2-single form-control" required
+                        name="PRODUCT_CODE" ng-model="filterData.PRODUCT_CODE" style="width:100%">
+
+                    <option value=" ">All</option>
+                    <option ng-repeat="item in products" value="{{item.PRODUCT_CODE}}" ng-selected="item.PRODUCT_CODE == filterData.PRODUCT_CODE">{{item.PRODUCT_CODE}} -- {{item.PRODUCT_NAME}}</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 space-bottom">
+        <div class="row">
+            <div class="col-md-5">
+                <label for="NATURE_OF_COMPLAINT_CODE" class="float-right">Nature of Complaint</label>
+            </div>
+            <div class="col-md-7">
+                <select class="select2-single form-control" id="NATURE_OF_COMPLAINT_CODE" required
+                        name="NATURE_OF_COMPLAINT_CODE" ng-model="filterData.NATURE_OF_COMPLAINT_CODE" style="width:100%">
+
+                    <option value=" ">All</option>
+                    <option ng-repeat="item in ComplainNatures" value="{{item.NATURE_OF_COMPLAINT_CODE}}" ng-selected="item.NATURE_OF_COMPLAINT_CODE == filterData.NATURE_OF_COMPLAINT_CODE">{{item.NATURE_OF_COMPLAINT_NAME}}</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 space-bottom">
+        <div class="row">
+            <div class="col-md-2">
+                <label for="SUBMIT_STATUS" class="float-right">Status</label>
+            </div>
+            <div class="col-md-7">
+                <select class="form-control" required
+                        name="SUBMIT_STATUS" ng-model="filterData.SUBMIT_STATUS" style="width:100%">
+                    <option value=" ">All</option>
+                    <option value="N">Draft</option>
+                    <option value="Y">Submitted</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <button class="btn btn-primary mb-1" style="width: 70px;color:white;cursor:pointer" type="button" ng-click="Filter()">Filter</button>
+            </div>
+        </div>
+    </div>
+</div>

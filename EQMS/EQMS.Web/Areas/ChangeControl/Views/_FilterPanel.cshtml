@@ -1,0 +1,43 @@
+﻿<div class="row mt-2">
+    <div class="col-md-3 simple-date2">
+        <label for="START_DATE_VW">Start Date</label>
+        <div class="input-group date">
+            <div class="input-group-prepend">
+                <span class="input-group-text"><i class="fas fa-calendar"></i></span>
+            </div>
+            <input type="text" class="form-control" ng-model="filterData.START_DATE_VW">
+        </div>
+    </div>
+
+    <div class="col-md-3 simple-date2">
+        <label for="END_DATE_VW">End Date</label>
+        <div class="input-group date">
+            <div class="input-group-prepend">
+                <span class="input-group-text"><i class="fas fa-calendar"></i></span>
+            </div>
+            <input type="text" class="form-control" ng-model="filterData.END_DATE_VW">
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <label for="NATURE_OF_CHANGE">Nature of Change</label>
+        <select class="select2-single form-control" required ng-model="filterData.NATURE_OF_CHANGE" style="width:100%">
+            <option ng-repeat="item in NatureOfChanges" value="{{item.NAME}}">
+                {{item.NAME}}
+            </option>
+        </select>
+    </div>
+
+    <div class="col-md-2">
+        <label for="SUBMIT_STATUS">Status</label>
+        <select class="form-control"
+                name="SUBMIT_STATUS" ng-model="filterData.SUBMIT_STATUS" style="width:100%">
+            <option value=" ">All</option>
+            <option value="N">Draft</option>
+            <option value="Y">Submitted</option>
+        </select>
+    </div>
+    <div class="col-md-1 mt-5">
+        <button class="btn btn-primary mb-1" style="width: 70px;color:white;cursor:pointer" type="button" ng-click="Filter()">Filter</button>
+    </div>
+</div>

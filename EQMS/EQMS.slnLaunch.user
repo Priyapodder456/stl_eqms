@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "EQMS.Web\\EQMS.Web.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "EQMS.Report\\EQMS.Report.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

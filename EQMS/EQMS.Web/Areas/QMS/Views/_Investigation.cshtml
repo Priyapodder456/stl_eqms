@@ -1,0 +1,130 @@
+﻿<div>
+    <div class="col-12 mt-3">
+        <label>Investigation Team</label>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Sl</th>
+                    <th>Name</th>
+                    <th>Designation</th>
+                    <th>Type</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-repeat="item in Investigators">
+                    <td>{{item.ROW_NO}}</td>
+                    <td>{{item.EMPLOYEE_NAME}}</td>
+                    <td>{{item.DESIGNATION}}</td>
+                    <td>{{item.INVESTIGATOR_TYPE}}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="col-12 mt-3">
+        <label class="float-left">Investigation Details</label>
+        <textarea class="form-control" ng-model="investigation.INVESTIGATION_DETAILS" id="INVESTIGATION_DETAILS" rows="8" disabled></textarea>
+    </div>
+
+    <div class="col-12">
+        <label class="float-left" for="INVESTIGATION_RESULT">Investigation Result</label>
+        <textarea class="form-control" ng-model="investigation.INVESTIGATION_RESULT" id="INVESTIGATION_RESULT" rows="8" disabled></textarea>
+    </div>
+
+    <div class="col-12">
+        <label class="float-left">Root Cause</label>
+        <textarea class="form-control" ng-model="investigation.ROOT_CAUSE" id="ROOT_CAUSE" rows="8" disabled></textarea>
+    </div>
+
+
+    <div class="col-12 mt-5">
+        <label class="float-left">Risk Assessment</label>
+        <textarea class="form-control" ng-model="investigation.RISK_ASSESSMENT" id="RISK_ASSESSMENT" rows="8" disabled></textarea>
+    </div>
+
+
+    <div class="col-12 mt-3 space-bottom">
+        <div class="row">
+            <div class="col-4">
+                <label class="float-left" for="INVESTIGATED_BY">Investigated Date</label>
+                <input type="text" class="form-control" ng-model="investigation.INVESTIGATION_DATE" disabled />
+            </div>
+            <div class="col-8">
+                <label class="float-left" for="INVESTIGATED_BY">Investigated By</label>
+                <input type="text" class="form-control" ng-model="investigation.INVESTIGATED_BY" disabled />
+            </div>
+        </div>
+    </div>
+
+
+    <div class="col-12 mt2">
+        <label>Functional Approver</label>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped" style="border: 1px solid #367288 !important;">
+                <thead>
+                    <tr>
+                        <th>Sl</th>
+                        <th>Name</th>
+                        <th>Designation</th>
+                        <th>Department</th>
+                        <th>Approver Type</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="item in functionalApprovers">
+                        <td>{{item.sl}}</td>
+                        <td>{{item.EMPLOYEE_NAME}}</td>
+                        <td>{{item.DESIGNATION}}</td>
+                        <td>{{item.DEPARTMENT}}</td>
+                        <td>{{item.REVIEWER_TYPE}}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="col-12 mt2">
+        <label>Quality Approver</label>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped" style="border: 1px solid #367288 !important;">
+                <thead>
+                    <tr>
+                        <th>Sl</th>
+                        <th>Name</th>
+                        <th>Designation</th>
+                        <th>Department</th>
+                        <th>Approver Type</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="item in qualityApprovers">
+                        <td>{{item.sl}}</td>
+                        <td>{{item.EMPLOYEE_NAME}}</td>
+                        <td>{{item.DESIGNATION}}</td>
+                        <td>{{item.DEPARTMENT}}</td>
+                        <td>{{item.REVIEWER_TYPE}}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+
+    <div class="col-md-12 space-bottom">
+        <div class="row">
+            <div class="col-md-1">
+                <label for="files">Attachment</label>
+            </div>
+            <div class="col-md-11">
+                <div id="attachments" class="attachment-links">
+                    <div class="row attachment-container">
+                        <div class="col-md-12 d-flex">
+                            <div class="attachment" ng-repeat="e in investigation.Attachments | filter: {ATTACHMENT_FROM: 'Investigation'}">
+                                <a href={{e.ATTACHMENT_LINK}} target="_blank">{{e.ATTACHMENT_NAME}}</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> 

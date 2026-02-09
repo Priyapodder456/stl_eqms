@@ -1,0 +1,249 @@
+﻿@model EQMS.Domain.ViewModels.ComplaintStatsVM;
+@using Microsoft.AspNetCore.Http
+@using EQMS.Domain.Entities;
+@using System.Text.Json
+@using EQMS.Domain.ViewModels.Security
+
+@{
+    ViewData["Title"] = "Customer Complaint Dashboard";
+    Layout = "_Layout";
+    MenuDistribution menus = new MenuDistribution();
+    menus.PermittedMenus = new List<PermittedMenu>();
+    menus.PermittedModules = new List<PermittedModule>();
+    string data = Context.Session.GetString("RolePermission");
+    if (data != null)
+    {
+        menus = JsonSerializer.Deserialize<MenuDistribution>(data);
+    }
+    else
+    {
+        Context.Response.Redirect("/Security/Login/Index");
+    }
+}
+
+
+<div class="text-center">
+    <h1 class="display-4">Electronic Quality Management System</h1>
+    <h3>(Complaint Management Dashboard)</h3>
+    <div class="container mt-3">
+
+        <div class="row" style="margin-top:10px">
+            @* Complaint Raise *@
+            @if (menus.PermittedMenus.Any(e => e.HREF == "QMS/Complaint/Index"))
+            {
+                <div class="col-lg-3 col-6 mb-3">
+                    <div class="small-box targetBlock" style=" background-color: #38768E">
+                        <table class="table" style="margin-bottom:-5px;color:white">
+                            <tr>
+                                <th colspan="2" class="text-center font-weight-bold">
+                                    <a href="/QMS/Complaint/Index">Complaint Raise</a>
+                                </th>
+                            </tr>
+                            <tr>
+                                <td class="text-left"><a href="/QMS/Complaint/Index?submit_status=draft" class="text-white">Draft:</a></td>
+                                <td><a href="/QMS/Complaint/Index?submit_status=draft" class="text-white">@Model.ComplaintRaiseDraft</a></td>
+                            </tr>
+                            <tr>
+                                <td class="text-left"><a href="/QMS/Complaint/Index?submit_status=submitted" class="text-white">Submitted:</a></td>
+                                <td><a href="/QMS/Complaint/Index?submit_status=submitted" class="text-white">@Model.ComplaintRaiseSubmitted</a></td>
+                            </tr>
+                            <tr>
+                                <td class="text-left"><a href="/QMS/Complaint/Index" class="text-white">Total:</a></td>
+                                <td><a href="/QMS/Complaint/Index" class="text-white">@(Model.ComplaintRaiseDraft + Model.ComplaintRaiseSubmitted)</a></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            }
+
+            @* Complaint Assessment *@
+            @if (menus.PermittedMenus.Any(e => e.HREF == "QMS/InitialAssessment/ComplaintAssessment"))
+            {
+                <div class="col-lg-3 col-6 mb-3">
+                    <div class="small-box targetBlock" style=" background-color: #38768E">
+                        <table class="table" style="margin-bottom:-5px;color:white">
+                            <tr>
+                                <th colspan="2" class="text-center font-weight-bold">
+                                    <a href="/QMS/InitialAssessment/ComplaintAssessment">Complaint Assessment</a>
+                                </th>
+                            </tr>
+                            <tr>
+                                <td class="text-left"><a href="/QMS/InitialAssessment/ComplaintAssessment" class="text-white">Pending:</a></td>
+                                <td><a href="/QMS/InitialAssessment/ComplaintAssessment" class="text-white">@Model.AssessmentPending</a></td>
+                            </tr>
+                            <tr>
+                                <td class="text-left"><a href="/QMS/InitialAssessment/ComplaintAssessment?submit_status=draft" class="text-white">Draft:</a></td>
+                                <td><a href="/QMS/InitialAssessment/ComplaintAssessment?submit_status=draft" class="text-white">@Model.AssessmentDraft</a></td>
+                            </tr>
+                            <tr>
+                                <td class="text-left"><a href="/QMS/InitialAssessment/ComplaintAssessment?submit_status=submitted" class="text-white">Submitted:</a></td>
+                                <td><a href="/QMS/InitialAssessment/ComplaintAssessment?submit_status=submitted" class="text-white">@Model.AssessmentSubmitted</a></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            }
+
+            @* Initial Review *@
+            @if (menus.PermittedMenus.Any(e => e.HREF == "QMS/ComplaintReview/Index"))
+            {
+                <div class="col-lg-3 col-6 mb-3">
+                    <!-- small box -->
+                    <div class="small-box targetBlock" style=" background-color: #38768E">
+                        <table class="table" style="margin-bottom:-5px;color:white">
+                            <tr>
+                                <th colspan="2" class="text-center font-weight-bold">
+                                    <a href="/QMS/ComplaintReview/Index">Initial Review</a>
+                                </th>
+                            </tr>
+                            <tr>
+                                <td class="text-left"><a href="/QMS/ComplaintReview/Index" class="text-white">Pending:</a></td>
+                                <td><a href="/QMS/ComplaintReview/Index" class="text-white">@Model.InitReviewPending</a></td>
+                            </tr>
+                            <tr>
+                                <td class="text-left"><a href="/QMS/ComplaintReview/Index?submit_status=draft" class="text-white">Draft:</a></td>
+                                <td><a href="/QMS/ComplaintReview/Index?submit_status=draft" class="text-white">@Model.InitReviewDraft</a></td>
+                            </tr>
+                            <tr>
+                                <td class="text-left"><a href="/QMS/ComplaintReview/Index?submit_status=submitted" class="text-white">Submitted:</a></td>
+                                <td><a href="/QMS/ComplaintReview/Index?submit_status=submitted" class="text-white">@Model.InitReviewSubmitted</a></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            }
+
+
+            @* Investigtion *@
+            @if (menus.PermittedMenus.Any(e => e.HREF == "QMS/Investigation/Index"))
+            {
+                <div class="col-lg-3 col-6 mb-3">
+                    <div class="small-box targetBlock" style=" background-color: #38768E">
+                        <table class="table" style="margin-bottom:-5px;color:white">
+                            <tr>
+                                <th colspan="2" class="text-center font-weight-bold">
+                                    <a href="/QMS/Investigation/Index">Investigation</a>
+                                </th>
+                            </tr>
+                            <tr>
+                                <td class="text-left"><a href="/QMS/Investigation/Index" class="text-white">Pending:</a></td>
+                                <td><a href="/QMS/Investigation/Index" class="text-white">@Model.InvestigationPending</a></td>
+                            </tr>
+                            <tr>
+                                <td class="text-left"><a href="/QMS/Investigation/Index?submit_status=draft" class="text-white">Draft:</a></td>
+                                <td><a href="/QMS/Investigation/Index?submit_status=draft" class="text-white">@Model.InvestigationDraft</a></td>
+                            </tr>
+                            <tr>
+                                <td class="text-left"><a href="/QMS/Investigation/Index?submit_status=submitted" class="text-white">Submitted:</a></td>
+                                <td><a href="/QMS/Investigation/Index?submit_status=submitted" class="text-white">@Model.InvestigationSubmitted</a></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            }
+
+
+            @* Review Investigation *@
+            @*      @if (menus.PermittedMenus.Any(e => e.HREF == "QMS/ReviewInvestigation/Index"))
+            {
+                <div class="col-lg-3 col-6 mb-3">
+                    <div class="small-box targetBlock" style=" background-color: #38768E">
+                        <table class="table" style="margin-bottom:-5px;color:white">
+                            <tr>
+                                <th colspan="2" class="text-center font-weight-bold">
+                                    <a href="/QMS/ReviewInvestigation/Index">Review Investigation</a>
+                                </th>
+                            </tr>
+                            <tr>
+                                <td class="text-left"><a href="/QMS/ReviewInvestigation/Index" class="text-white">Pending:</a></td>
+                                <td><a href="/QMS/ReviewInvestigation/Index" class="text-white">@Model.ReviewPending</a></td>
+                            </tr>
+                            <tr>
+                                <td class="text-left"><a href="/QMS/ReviewInvestigation/Index?submit_status=draft" class="text-white">Draft:</a></td>
+                                <td><a href="/QMS/ReviewInvestigation/Index?submit_status=draft" class="text-white">@Model.ReviewDraft</a></td>
+                            </tr>
+                            <tr>
+                                <td class="text-left"><a href="/QMS/ReviewInvestigation/Index?submit_status=submitted" class="text-white">Submitted:</a></td>
+                                <td><a href="/QMS/ReviewInvestigation/Index?submit_status=submitted" class="text-white">@Model.ReviewSubmitted</a></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            } *@
+
+
+            @* Functional Investigation *@
+            @if (menus.PermittedMenus.Any(e => e.HREF == "QMS/FunctionalApproval/Index"))
+            {
+                <div class="col-lg-3 col-6 mb-3">
+                    <div class="small-box targetBlock" style=" background-color: #38768E">
+                        <table class="table" style="margin-bottom:-5px;color:white">
+                            <tr>
+                                <th colspan="2" class="text-center font-weight-bold">
+                                    <a href="/QMS/FunctionalApproval/Index">Functional Approval</a>
+                                </th>
+                            </tr>
+                            <tr>
+                                <td class="text-left"><a href="/QMS/FunctionalApproval/Index" class="text-white">Pending:</a></td>
+                                <td><a href="/QMS/FunctionalApproval/Index" class="text-white">@Model.FunctionalPending</a></td>
+                            </tr>
+                            <tr>
+                                <td class="text-left"><a href="/QMS/FunctionalApproval/Index?submit_status=draft" class="text-white">Draft:</a></td>
+                                <td><a href="/QMS/FunctionalApproval/Index?submit_status=draft" class="text-white">@Model.FunctionalDraft</a></td>
+                            </tr>
+                            <tr>
+                                <td class="text-left"><a href="/QMS/FunctionalApproval/Index?submit_status=submitted" class="text-white">Submitted:</a></td>
+                                <td><a href="/QMS/FunctionalApproval/Index?submit_status=submitted" class="text-white">@Model.FunctionalSubmitted</a></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+            }
+
+            @* Quality Investigation *@
+            @if (menus.PermittedMenus.Any(e => e.HREF == "QMS/QualityApproval/Index"))
+            {
+                <div class="col-lg-3 col-6 mb-3">
+                    <div class="small-box targetBlock" style=" background-color: #38768E">
+                        <table class="table" style="margin-bottom:-5px;color:white">
+                            <tr>
+                                <th colspan="2" class="text-center font-weight-bold">
+                                    <a href="/QMS/QualityApproval/Index">Quality Approval</a>
+                                </th>
+                            </tr>
+                            <tr>
+                                <td class="text-left"><a href="/QMS/QualityApproval/Index" class="text-white">Pending:</a></td>
+                                <td><a href="/QMS/QualityApproval/Index" class="text-white">@Model.QualityPending</a></td>
+                            </tr>
+                            <tr>
+                                <td class="text-left"><a href="/QMS/QualityApproval/Index?submit_status=draft" class="text-white">Draft:</a></td>
+                                <td><a href="/QMS/QualityApproval/Index?submit_status=draft" class="text-white">@Model.QualityDraft</a></td>
+                            </tr>
+                            <tr>
+                                <td class="text-left"><a href="/QMS/QualityApproval/Index?submit_status=submitted" class="text-white">Submitted:</a></td>
+                                <td><a href="/QMS/QualityApproval/Index?submit_status=submitted" class="text-white">@Model.QualitySubmitted</a></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            }
+
+
+
+
+        </div>
+
+
+    </div>
+
+    <br />
+    <br />
+    <br />
+    <br />
+    <br />
+    <br />
+    <br />
+    <br />
+
+</div>

@@ -1,0 +1,153 @@
+﻿@{
+    ViewData["Title"] = "Role";
+}
+<link href="/css/site.css" rel="stylesheet">
+<link href="/Design/vendor/select2/dist/css/select2.min.css" rel="stylesheet" type="text/css">
+
+<div class="container-fluid" id="container-wrapper" ng-app="ngApp" ng-controller="ngGridCtrl">
+    <div class="d-sm-flex align-items-center justify-content-between mb-4 sm-breadcrumb">
+        <h4 class="h4 mb-0 text-gray-600">@ViewData["Title"].ToString()</h4>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a class="btn btn-primary mb-1" href="/Security/Role/index">Refresh</a></li>
+            <li class="breadcrumb-item"><button class="btn btn-success mb-1" style="color:white" ng-disabled="formMenuCategoryAdd.$invalid" ng-show="model.ADD_PERMISSION == 'Active'" ng-click="SaveData(model)">Save</button></li>
+        </ol>
+    </div>
+    <div class="card mb-4">
+        <div class="card-body">
+            <form name="formMenuCategoryAdd">
+                <fieldset>
+                    <legend style="width:140px">Role Entry</legend>
+
+                    <div class="row" style="margin:20px">
+
+
+
+                        <div class="col-md-12 space-bottom">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <label for="COMPANY_ID" hidden>Company</label>
+                                </div>
+                                <div class="col-md-8" hidden>
+                                    <select class="select2-single form-control" id="COMPANY_ID" ng-disabled="model.USER_TYPE != 'SuperAdmin'"
+                                            name="COMPANY_ID" ng-model="model.COMPANY_ID" ng-change="DataLoad(model.COMPANY_ID) || DepotsLoad(model.COMPANY_ID)" style="width:100%">
+                                        <option ng-repeat="item in Companies" ng-selected="model.COMPANY_ID == item.COMPANY_ID" value="{{item.COMPANY_ID}}">{{item.COMPANY_NAME}}</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+
+
+
+                        <div class="col-md-12 space-bottom">
+                            <div class="row">
+                                <div class="col-md-2">
+                                    <label for="DEPOT_ID" hidden>Depot</label>
+                                </div>
+                                <div class="col-md-10" hidden>
+                                    <select class="select2-single form-control" id="DEPOT_ID"
+                                            name="DEPOT_ID" ng-model="model.DEPOT_ID" style="width:100%">
+                                        <option ng-repeat="item in Depots" value="{{item.DEPOT_ID}}">{{item.DEPOT_NAME}}</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="col-md-6 space-bottom">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <label for="ROLE_ID">Role ID</label>
+                                </div>
+                                <div class="col-md-8">
+                                    <input type="text" disabled class="form-control" autocomplete="off" data-val="true"
+                                           name="ROLE_ID" ng-model="model.ROLE_ID" required placeholder="">
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="col-md-6 space-bottom">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <label for="EMPLOYEE_STATUS">Status</label>
+                                </div>
+                                <div class="col-md-8">
+                                    <select class="form-control" id="STATUS"
+                                            name="STATUS" ng-model="model.STATUS" style="width:100%">
+                                        <option ng-repeat="item in Statuses" ng-selected="item == model.STATUS" value="{{item}}">{{item}}</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-12 space-bottom">
+                            <div class="row">
+                                <div class="col-md-2">
+                                    <label for="ROLE_NAME">Role Name</label>
+                                </div>
+                                <div class="col-md-10">
+                                    <input type="text" class="form-control" autocomplete="off" data-val="true"
+                                           name="ROLE_NAME" ng-model="model.ROLE_NAME" required placeholder="">
+                                </div>
+                            </div>
+                        </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    </div>
+                </fieldset>
+            </form>
+        </div>
+    </div>
+    <div class="card mb-4">
+
+        <div class="card-body">
+
+            <fieldset>
+                <legend style="width:140px">Role List</legend>
+                <div class="row" style="height: 57vh;">
+                    <div class="col-lg-12 mb-4">
+                        <div class="card" ng-show="model.LIST_VIEW == 'Active'" style="margin: 10px">
+                            <div ui-grid="gridOptionsList" ui-grid-exporter ui-grid-auto-fit-columns ui-grid-resize-columns ui-grid-auto-resize
+                                 style="font-family: 'Open Sans', Arial, sans-serif; color: #252222 !important; height: 50vh;" class="grid">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+
+    <partial name="~/Views/Shared/_Loader.cshtml" ng-show="showloader"></partial>
+
+    <script src="~/ScriptsNg/Security/Role/Controller/RolesCtr.js"></script>
+    <script src="~/ScriptsNg/Security/Role/Service/RolesServices.js"></script>
+    <script src="~/ScriptsNg/Services/gridRegistrationService.js"></script>
+    <script src="~/ScriptsNg/Services/permissionProvider.js"></script>
+    <script src="~/Design/vendor/select2/dist/js/select2.min.js"></script>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $(".select2-single").select2({
+                placeholder: "Select...."
+            });
+
+        });
+    </script>
+</div>

@@ -1,0 +1,188 @@
+﻿<div class="row" style="margin:10px">
+    <div class="col-md-12 space-bottom">
+        <div class="row">
+            <div class="col-8 space-bottom">
+                <div class="row">
+                    <div class="col-md-3">
+                        <label for="DEVIATION_NO">Deviation No<sup class="text-danger">*</sup></label>
+                    </div>
+                    <div class="col-md-9">
+                        <input type="text" class="form-control" id="DEVIATION_NO" ng-model="model.DEVIATION_NO" disabled />
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-4 space-bottom">
+                <div class="row">
+                    <label class="col-3" for="RAISE_BY_NAME">
+                        <span class="float-left">Raise By.</span>
+                    </label>
+                    <div class="col-9">
+                        <input type="text" class="form-control" id="RAISE_BY_NAME" ng-model="model.RAISE_BY_NAME" disabled />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Correction Grid -->
+<div class="col-12 mt-3">
+    <label>Correction (Lead investigator will update):</label>
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th style="width: 5%">Sl</th>
+                    <th style="width: 20%">Action</th>
+                    <th style="width: 15%">Responsibility</th>
+                    <th style="width: 15%">Target Date</th>
+                    <th style="width: 15%">Status</th>
+                    <th style="width: 15%">Remarks</th>
+                    <th style="width: 15%">Date Completed</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-repeat="item in investigation.correctiveActions" ng-if="investigation.correctiveActions && investigation.correctiveActions.length > 0">
+                    <td>{{$index + 1}}</td>
+                    <td>{{item.ACTION || '&nbsp;'}}</td>
+                    <td>{{item.RESPONSIBILITY_NAME || '&nbsp;'}}</td>
+                    <td>{{item.TARGET_DATE || '&nbsp;'}}</td>
+                    <td>{{item.STATUS || '&nbsp;'}}</td>
+                    <td>{{item.REMARKS || '&nbsp;'}}</td>
+                    <td>{{item.COMPLETION_DATE || '&nbsp;'}}</td>
+                </tr>
+                <tr ng-if="!investigation.correctiveActions || investigation.correctiveActions.length === 0">
+                    <td colspan="7" class="text-center">No correction actions available</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Corrective Action Grid -->
+<div class="col-12 mt-3">
+    <label>Corrective Action:</label>
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th style="width: 5%">Sl</th>
+                    <th style="width: 20%">Action</th>
+                    <th style="width: 15%">Responsibility</th>
+                    <th style="width: 15%">Target Date</th>
+                    <th style="width: 15%">Status</th>
+                    <th style="width: 15%">Remarks</th>
+                    <th style="width: 15%">Date Completed</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-repeat="item in investigation.preventiveActions" ng-if="investigation.preventiveActions && investigation.preventiveActions.length > 0">
+                    <td>{{$index + 1}}</td>
+                    <td>{{item.ACTION || '&nbsp;'}}</td>
+                    <td>{{item.RESPONSIBILITY_NAME || '&nbsp;'}}</td>
+                    <td>{{item.TARGET_DATE || '&nbsp;'}}</td>
+                    <td>{{item.STATUS || '&nbsp;'}}</td>
+                    <td>{{item.REMARKS || '&nbsp;'}}</td>
+                    <td>{{item.COMPLETION_DATE || '&nbsp;'}}</td>
+                </tr>
+                <tr ng-if="!investigation.preventiveActions || investigation.preventiveActions.length === 0">
+                    <td colspan="7" class="text-center">No corrective actions available</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Preventive Action Grid -->
+<div class="col-12 mt-3">
+    <label>Preventive Action:</label>
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th style="width: 5%">Sl</th>
+                    <th style="width: 20%">Action</th>
+                    <th style="width: 15%">Responsibility</th>
+                    <th style="width: 15%">Target Date</th>
+                    <th style="width: 15%">Status</th>
+                    <th style="width: 15%">Remarks</th>
+                    <th style="width: 15%">Date Completed</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-repeat="item in investigation.qualityActions" ng-if="investigation.qualityActions && investigation.qualityActions.length > 0">
+                    <td>{{$index + 1}}</td>
+                    <td>{{item.ACTION || '&nbsp;'}}</td>
+                    <td>{{item.RESPONSIBILITY_NAME || '&nbsp;'}}</td>
+                    <td>{{item.TARGET_DATE || '&nbsp;'}}</td>
+                    <td>{{item.STATUS || '&nbsp;'}}</td>
+                    <td>{{item.REMARKS || '&nbsp;'}}</td>
+                    <td>{{item.COMPLETION_DATE || '&nbsp;'}}</td>
+                </tr>
+                <tr ng-if="!investigation.qualityActions || investigation.qualityActions.length === 0">
+                    <td colspan="7" class="text-center">No preventive actions available</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Attachments -->
+<div class="row" style="margin:10px">
+    <div class="col-md-12 space-bottom mt-3">
+        <label for="files">Attachment</label>
+        <div id="attachments" class="attachment-links mt-3">
+            <div class="row attachment-container">
+                <div class="col-md-12 d-flex">
+                    <div class="attachment" ng-repeat="e in Attachments | filter: {ATTACHMENT_FROM: 'DV_CAPA_EXECUTION'}">
+                        <a href={{e.ATTACHMENT_LINK}} target="_blank">{{e.ATTACHMENT_NAME}}</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Status Updated By and Date -->
+<div class="row" style="margin:10px">
+    <div class="col-md-12 space-bottom">
+        <div class="row">
+            <div class="col-md-6 space-bottom">
+                <div class="row">
+                    <div class="col-md-4">
+                        <label for="UPDATED_BY" class="col-form-label">Status Updated by</label>
+                    </div>
+                    <div class="col-8">
+                        <input type="text" class="form-control" id="UPDATED_BY" ng-model="finalReview.UPDATED_BY" disabled />
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 space-bottom">
+                <div class="row">
+                    <div class="col-md-4">
+                        <label for="UPDATED_DATE_VW" class="col-form-label">Date</label>
+                    </div>
+                    <div class="col-8">
+                        <input type="text" class="form-control" id="UPDATED_DATE_VW" ng-model="finalReview.UPDATED_DATE_VW" disabled />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- QA Final Reviewer -->
+<div class="row" style="margin:10px">
+    <div class="col-6 space-bottom">
+        <div class="row">
+            <div class="col-md-4">
+                <label for="FINAL_REVIWER_NAME">QA Final Reviewer<sup class="text-danger">*</sup></label>
+            </div>
+            <div class="col-md-8">
+                <input type="text" class="form-control" id="FINAL_REVIWER_NAME" ng-model="finalReview.FINAL_REVIWER_NAME" disabled />
+            </div>
+        </div>
+    </div>
+</div>

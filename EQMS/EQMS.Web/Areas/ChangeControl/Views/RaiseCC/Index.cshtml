@@ -1,0 +1,286 @@
+﻿@using System.Reflection
+@{
+    var buildNumber = Assembly.GetEntryAssembly().GetName().Version.ToString();
+    ViewData["Title"] = "Raise Change Control";
+    Layout = "_Layout";
+}
+<link href="/Design/vendor/select2/dist/css/select2.min.css" rel="stylesheet" type="text/css">
+
+
+<div class="container-fluid" id="container-wrapper" ng-app="ngApp" ng-controller="ngGridCtrl">
+
+    <div ng-show="!listBlockShow">
+        <div class="d-sm-flex align-items-center justify-content-between mb-4 sm-breadcrumb">
+            <h4 class="h3 mb-0 text-gray-600">
+                @ViewData["Title"]?.ToString()
+                <span ng-show="model.CC_RAISE_ID != 0"><strong>({{model.IS_CANCELED == 'Y' ? "Canceled" : model.IS_SUBMIT == 'Y'? 'Submitted': 'Draft'}})</strong></span>
+            </h4>
+            <ol class="breadcrumb">
+                <li ng-show="!(disableSubmitBtn)">
+                    <button class="breadcrumb-button btn btn-success mb-1" type="button" ng-click="SaveData()">{{SaveBtnText}}</button>
+                </li>
+                <li ng-show="!(model.CC_RAISE_ID == 0 || disableSubmitBtn)">
+                    <button class="breadcrumb-button btn btn-warning mb-1" type="button" ng-click="Submit()">Submit</button>
+                </li>
+                <li>
+                    <button class="breadcrumb-button btn btn-danger mb-1" type="button" ng-click="ResetForm()">Reset</button>
+                </li>
+                <li ng-show="model.CC_RAISE_ID !== 0">
+                    <button class="breadcrumb-button btn btn-info mb-1" ng-click="Print()">Print</button>
+                </li>
+                <li>
+                    <button class="breadcrumb-button btn btn-primary mb-1" ng-click="Search()">Search</button>
+                </li>
+            </ol>
+        </div>
+
+        <fieldset>
+            @*<legend style="width:300px">PM Wise Allocation Modification</legend>*@
+
+            <div class="row" style="margin:20px">
+
+                <div class="col-md-6 space-bottom">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label for="CC_RAISE_NO" class="float-right">CC Record No.</label>
+                        </div>
+                        <div class="col-md-8">
+                            <input type="text" class="form-control" ng-model="model.CC_RAISE_NO" id="CC_RAISE_NO" disabled />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 space-bottom">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label for="CC_RAISE_DATE_VW" class="float-right">Date Raised</label>
+                        </div>
+                        <div class="col-md-8 simple-date2">
+                            <div class="input-group date">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text"><i class="fas fa-calendar"></i></span>
+                                </div>
+                                <input type="text" autocomplete="off" class="form-control" readonly ng-model="model.CC_RAISE_DATE_VW">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-12 space-bottom">
+                    <div class="row">
+                        <div class="col-md-2">
+                            <label for="CC_TITLE" class="float-right">Title of change<sup class="text-danger">*</sup></label>
+                        </div>
+                        <div class="col-md-10">
+                            <input type="text" class="form-control" ng-model="model.CC_TITLE" id="CC_TITLE" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 space-bottom">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label for="MANUFACTURING_SITE" class="float-right">Site</label>
+                        </div>
+                        <div class="col-md-8">
+                            <select class="select2-single form-control" id="MANUFACTURING_SITE" required
+                                    name="MANUFACTURING_SITE" ng-model="model.MANUFACTURING_SITE" style="width:100%">
+
+                                <option ng-repeat="item in ManufacturingSites" value="{{item.MANUFACTURING_SITE_CODE}}" ng-selected="item.MANUFACTURING_SITE_NAME == model.MANUFACTURING_SITE">{{item.MANUFACTURING_SITE_NAME}}</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 space-bottom">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label for="LOCATION_OF_CHANGE" class="float-right">Location of Change</label>
+                        </div>
+                        <div class="col-md-8">
+                            <select class="select2-single form-control"  ng-change="OnLocationChange()"
+                                    name="LOCATION_OF_CHANGE" ng-model="model.LOCATION_OF_CHANGE" style="width:100%">
+
+                                <option ng-repeat="item in Locations" value="{{item.NAME}}">{{item.NAME}}</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-12 space-bottom">
+                    <div class="row">
+                        <div class="col-md-2">
+                            <label for="PRODUCT_CODE" class="float-right">Product</label>
+                        </div>
+                        <div class="col-md-10">
+                            <textarea class="form-control" ng-model="model.PRODUCT" rows="2" id="PRODUCT"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 space-bottom">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label for="TYPE_OF_CHANGE" class="float-right">Type of Change</label>
+                        </div>
+                        <div class="col-md-8">
+                            <select class="select2-single form-control" id="TYPE_OF_CHANGE" ng-change="OnTypeChange()"
+                                    name="TYPE_OF_CHANGE" ng-model="model.TYPE_OF_CHANGE" style="width:100%">
+
+                                <option ng-repeat="item in Types" value="{{item.NAME}}">{{item.NAME}}</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 space-bottom">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label for="NATURE_OF_CHANGE" class="float-right">Nature of Change<sup class="text-danger">*</sup></label>
+                        </div>
+                        <div class="col-md-8">
+                            <select class="select2-single form-control" id="NATURE_OF_CHANGE" required
+                                    name="NATURE_OF_CHANGE" ng-model="model.NATURE_OF_CHANGE" style="width:100%">
+
+                                <option ng-repeat="item in NatureOfChanges" value="{{item.NAME}}">{{item.NAME}}</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-12 space-bottom">
+                    <div class="row">
+                        <div class="col-md-2">
+                            <label for="DESCRIPTION_OF_THE_CHANGE" class="float-right">Description of the change</label>
+                        </div>
+                        <div class="col-md-10">
+                            <textarea class="form-control" ng-model="model.DESCRIPTION_OF_THE_CHANGE" rows="8" id="DESCRIPTION_OF_THE_CHANGE"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-12 space-bottom">
+                    <div class="row">
+                        <div class="col-md-2">
+                            <label for="JUSTIFICATION_OF_CHANGS" class="float-right">Justification of change</label>
+                        </div>
+                        <div class="col-md-10">
+                            <textarea class="form-control" ng-model="model.JUSTIFICATION_OF_CHANGS" rows="8" id="JUSTIFICATION_OF_CHANGS"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-12 space-bottom">
+                    <div class="row">
+                        <div class="col-md-2">
+                            <label for="MILESTONE" class="float-right">Milestone</label>
+                        </div>
+                        <div class="col-md-10">
+                            <input type="text" class="form-control" ng-model="model.MILESTONE" id="MILESTONE" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 space-bottom">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label for="REVIEWER_ID" class="float-right">Reviewer<sup class="text-danger">*</sup></label>
+                        </div>
+                        <div class="col-md-8">
+                            <select class="form-control select2-single" id="REVIEWER_ID" required
+                                    name="REVIEWER_ID" ng-model="model.REVIEWER_ID" style="width:100%">
+
+                                <option ng-repeat="item in Reviewers" value="{{item.USER_ID}}" ng-selected="item.USER_ID == model.REVIEWER_ID">{{item.EMPLOYEE_NAME}} ({{item.DESIGNATION}})</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="col-md-6 space-bottom">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label for="RAISED_BY" class="float-right">Rasied By</label>
+                        </div>
+                        <div class="col-md-8">
+                            <input type="text" class="form-control" ng-model="model.RAISED_BY" id="RAISED_BY" disabled />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-12 space-bottom">
+                    <div class="row">
+                        <div class="col-md-2">
+                            <label for="files" class="float-right">Attachment</label>
+                        </div>
+                        <div class="col-md-10">
+                            <input type="file" class="form-control" ng-model="model.FILES" id="FILES" multiple />
+                        </div>
+                    </div>
+                    <div id="attachments" class="attachment-links mt-3">
+                        <div class="row attachment-container">
+                            <div class="offset-md-2 col-md-10 d-flex">
+                                <div class="attachment" ng-repeat="e in model.CC_ATTACHMENTs">
+                                    <a href={{e.ATTACHMENT_LINK}} target="_blank">{{e.ATTACHMENT_NAME}}</a>
+                                    <i ng-show="!disableSubmitBtn" class="fa fa-trash float-right" ng-click="DeleteAttachment(e.ATTACHMENT_ID)"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </fieldset>
+    </div>
+
+    <div ng-show="listBlockShow">
+        <div class="d-sm-flex align-items-center justify-content-between mb-4 sm-breadcrumb">
+            <h4 class="h3 mb-0 text-gray-600">
+                Raise Change Control List
+            </h4>
+            <ol class="breadcrumb">
+                <li><button class="btn  btn-danger mb-1" ng-click="BackToForm()">Back</button></li>
+            </ol>
+        </div>
+        <fieldset style="margin-top:15px;">
+            <legend style="width:200px">Raise Change Control</legend>
+            <div class="container"> 
+                @await Html.PartialAsync("../_FilterPanel.cshtml")
+            </div>
+
+            <div class="row" style="height: 72vh;">
+                <div class="col-lg-12 mb-4">
+                    <div class="card" style="margin:20px">
+                        <div ui-grid="gridOptionsList" ui-grid-exporter ui-grid-auto-fit-columns ui-grid-resize-columns ui-grid-auto-resize
+                             style="font-family: 'Open Sans', Arial, sans-serif; color: #252222 !important; height: 67vh;" class="grid">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+    </div>
+    @*    <partial name="~/Views/Shared/_Loader.cshtml" ng-show="showloader" ></partial>*@
+    <div ng-show="showLoader" style="margin: 0px; padding: 0px; position: fixed; right: 0px; top: 0px; width: 100%; height: 100%; background-color: rgb(102, 102, 102); z-index: 30001; opacity: 0.8;">
+        <img src="~/img/loading.gif" alt="loading" style="width:100%;height:100%" />
+    </div>
+    <script src="~/scriptsng/changecontrol/filterservice.js"></script>
+    @*<script src="~/ScriptsNg/Security/Notification/Service/LiveNotificationServices.js"></script>*@
+    <script src="~/ScriptsNg/Services/gridRegistrationService.js"></script>
+    <script src="~/Design/vendor/select2/dist/js/select2.min.js"></script>
+
+    @* <script src="~/scriptsng/changecontrol/raisecc/RaiseCCBundle.js"></script> *@
+    <script src="~/scriptsng/changecontrol/raisecc/raiseccctrl.js?v=@buildNumber"></script>
+    <script src="~/scriptsng/changecontrol/raisecc/raiseccservice.js?v=@buildNumber"></script>
+    <script src="~/ScriptsNg/Services/permissionProvider.js?v=@buildNumber"></script>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $(".select2-single").select2({
+                placeholder: "Select...."
+            });
+            $("#PRODUCT_CODE").select2({
+                placeholder: "Select...."
+            });
+        });
+    </script>
+</div>
